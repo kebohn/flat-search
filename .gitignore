@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+*.zip
+import/
+.env
+*.eml
+data/
