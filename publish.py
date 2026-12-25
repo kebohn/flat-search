@@ -13,6 +13,12 @@ def public(results, previous, at):
     stamp = at.isoformat(timespec="seconds")
     old = {x["url"]: x for x in previous.get("items", []) if x["seen"] > cutoff}
     items = old.copy()
+    excluded = {
+        link
+        for _, rows, _, _ in results
+        for link, r in rows.items()
+        if "Befristet" in r["Hinweise"]
+    }
     states = []
     for name, rows, status, count in results:
         note = status
@@ -22,7 +28,7 @@ def public(results, previous, at):
         states.append(dict(name=name, count=len(rows), pages=count, note=note))
         for link, r in rows.items():
             items.pop(link, None)
-            if not scan.matches(r) or "Import" in r["Hinweise"]:
+            if link in excluded or not scan.matches(r) or "Import" in r["Hinweise"]:
                 continue
             host = urlsplit(link).hostname or ""
             if not any(

@@ -29,3 +29,11 @@ python -m http.server 8000 -d docs
 ```
 
 `python scan.py` erzeugt zusätzlich ein lokales Archiv und CSV unter data/. Lokale HTML- oder EML-Dateien mit direkten Inseratelinks sind unter import/Portalname/ möglich, etwa import/Comparis/. Der öffentliche Lauf liest keine lokalen Importe ein.
+
+## Browser-Push einrichten
+
+In der [App](https://kebohn.github.io/flat-search/) auf **Push einrichten** und **Push aktivieren** tippen. Benachrichtigungen erlauben, den privaten Code kopieren und als [Repository-Secret WEB_PUSH](https://github.com/kebohn/flat-search/settings/secrets/actions/new) speichern. Der Code enthält das Browser-Abo und den zugehörigen privaten VAPID-Schlüssel. Er wird im Browser erzeugt. Weder öffentlich teilen noch als Datei oder Variable im Repository speichern. Für dieses Setup ist jeweils ein Browser aktiv. Nach einer Neuregistrierung das Secret aktualisieren.
+
+Für einen Test im Workflow Wohnungsradar unter **Run workflow** auf main die Option **Nur Push testen** wählen. Die lokale Testmeldung nach der Browserfreigabe bestätigt lediglich die Anzeige auf dem Gerät. Bei neuen Treffern sendet der Workflow eine Sammelmeldung. Inserate, die nach mehr als 48 Stunden wieder auftauchen, können erneut als neu gelten. Ohne WEB_PUSH läuft die Suche weiter. Zum Abschalten das Abo in der App deaktivieren und das Secret löschen.
+
+Erkannte Befristungen und Zwischenmieten werden ausgeschlossen. Wenn eine Befristung nur im vollständigen Inserat steht und auf der Suchseite fehlt, kann das Angebot trotzdem erscheinen.

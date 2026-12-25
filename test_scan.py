@@ -175,3 +175,40 @@ class PublicTests(unittest.TestCase):
         self.assertFalse(run(dict(x, Hinweise="Import"))["items"])
         self.assertFalse(publish.public([], feed, at + timedelta(hours=49))["items"])
         self.assertTrue(publish.public([], feed, at + timedelta(hours=8))["items"])
+
+
+class LeaseTests(unittest.TestCase):
+    def test_fixed(self):
+        for t in [
+            "Befristet bis März 2027",
+            "befristeter Vertrag",
+            "Zwischenmiete",
+            "MÖBLIERT, TEMPORÄR",
+            "MIETDAUER ab 10. März 2027 bis 10. Juni 2027",
+            "temporary flat",
+            "zu vermieten bis Ende Mai",
+        ]:
+            self.assertTrue(scan.fixed_term(t), t)
+            self.assertFalse(
+                scan.matches(
+                    scan.row(
+                        "Home",
+                        "https://www.homegate.ch/mieten/123",
+                        "8004 Zürich",
+                        5,
+                        3750,
+                        extra=t,
+                        area=130,
+                    )
+                )
+            )
+
+    def test_open(self):
+        for t in [
+            "unbefristet",
+            "nicht befristet",
+            "keine Befristung",
+            "Mindestmietdauer 12 Monate",
+            "Bewerbung bis 1. März",
+        ]:
+            self.assertFalse(scan.fixed_term(t), t)

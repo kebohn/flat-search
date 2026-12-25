@@ -64,17 +64,6 @@
   ],
   "items": [
     {
-      "url": "https://www.homegate.ch/mieten/4003574359",
-      "source": "Home",
-      "address": "Wehrlisteig 19",
-      "rooms": 5.5,
-      "area": 155.0,
-      "price": 3390,
-      "note": "Brutto prüfen, Bedingungen prüfen",
-      "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-25T22:49:55+00:00"
-    },
-    {
       "url": "https://www.homegate.ch/mieten/4003677060",
       "source": "Home",
       "address": "Regulastrasse 21B",
@@ -95,17 +84,6 @@
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:49:55+00:00",
       "seen": "2026-12-25T22:49:55+00:00"
-    },
-    {
-      "url": "https://www.homegate.ch/mieten/4003714508",
-      "source": "Home",
-      "address": "Zürich",
-      "rooms": 5.0,
-      "area": 120.0,
-      "price": 3240,
-      "note": "Brutto prüfen",
-      "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-25T22:54:29+00:00"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003717514",

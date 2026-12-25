@@ -6,6 +6,7 @@
 @media(max-width:800px){article{grid-template-columns:1fr auto auto;gap:12px}.lead{grid-column:1/3}.heart{grid-row:1;grid-column:3}.hero>svg{opacity:.68}.tools{margin-top:23px}.tools>.row{flex-wrap:wrap}header{height:72px}.brand{font-size:17px}.brand svg{width:26px}}
 @media(max-width:580px){main,header{padding:0 14px}.hero{padding:22px 18px 106px;border-radius:16px}.hero>svg{height:115px;width:100%;opacity:1}.tags span{font-size:13px;padding:5px 8px}.tags{gap:4px}h1{margin:6px 0 14px}.tools>.row{width:100%;justify-content:space-between}article{padding:16px;grid-template-columns:1fr 1fr auto}.price,.spec{font-size:16px}a.visit{padding:10px 12px}.sub,small{font-size:13px}#stamp{max-width:108px;text-align:right;line-height:1.3}.brand{gap:5px;letter-spacing:-.7px}header{gap:4px}.src{align-items:flex-start}.src span:last-child{max-width:60%}}
 @media(max-width:370px){article{grid-template-columns:1fr auto}.lead{grid-column:1}.heart{grid-column:2}.visit{grid-column:1/-1}.brand svg{display:none}}
+dialog{border:0;border-radius:18px;color:inherit;max-width:min(460px,94vw);padding:24px}dialog::backdrop{background:#073f3e99}dialog button{margin:4px 0}#enablePush,#copyPush{background:#125950;color:white}#pushStatus{font-size:15px}#keyStep{padding:12px;background:#eef5ed;border-radius:12px;margin-top:12px}#keyStep p{margin:6px 0}.pushbar{display:flex;align-items:center;justify-content:space-between;margin:14px 0;gap:8px}.pushbar button{flex-shrink:0}.tools{margin-top:18px}
 </style>
 <header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#126355" stroke-width="2.5"><path d="M3 15 16 4l13 11v13H3z"/><path d="M10 28V15h12v13M16 15v13"/></svg>Wohnungsradar</div><div class="row"><small id="stamp" role="status">Lade Ergebnisse …</small><button id="refresh" aria-label="Daten neu laden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1 6"/></svg></button></div></header>
 <main><section class="hero"><div class="kicker">Mietwohnungen</div><h1>Stadt Zürich</h1><div class="tags"><span>Ab 5 Zimmern</span><span>Ab 120 m²</span><span>Bis CHF 4’000</span></div>
@@ -16,6 +17,17 @@
 <path fill="#093e3e" d="M0 187V150h178v-9l27-15 26 15v21h12v-55l12-20 11 20v54h15v-54l11-20 12 20v52h17v-19l23-13 23 13v22h45v-61l11-64 11 64v61h23v-21l31-17 29 17v17h12v-32l21-13 22 13v30h28v42H0Z"/>
 <g fill="#f4cf89"><circle cx="423" cy="114" r="7"/><path d="M249 110h4v16h-4zm8 0h4v16h-4zm29 0h4v16h-4zm8 0h4v16h-4z"/></g><path fill="url(#windows)" d="M178 146h51v28h-51zm142 0h47v28h-47zm143 0h49v28h-49zm73-12h32v40h-32z"/>
 <path fill="#458f83" d="M0 184h600v46H0z"/><path d="M177 191h134m51 8h75m-25 16h44m-251-9h87m187-15h100m-83 16h54m-232 15h42m-87-26h42" stroke="#98cebc" stroke-width="2"/><path d="M445 189h48m-35 6h35m-42 7h31m-8 8h16" stroke="#fbd38c" stroke-width="2"/><path fill="url(#fade)" d="M0 0h215v230H0Z"/></svg></section>
+<div class="pushbar"><small>Erkannte Befristungen ausgeblendet</small><button id="bell">Push einrichten</button></div>
+<dialog id="setup" aria-labelledby="pushTitle">
+<div class="row"><h2 id="pushTitle">Neue Wohnungen</h2><button id="closePush" aria-label="Schliessen">✕</button></div>
+<p>Bei neuen Treffern bekommst du nach dem Suchlauf eine Nachricht mit Adresse, Grösse und Miete.</p>
+<p id="pushStatus" role="status">Erlaube Benachrichtigungen und speichere danach einmalig den privaten Code als GitHub Secret. Dafür brauchst du Adminrechte im Repository.</p>
+<button id="enablePush" disabled>Push aktivieren</button> <button id="stopPush" hidden>Deaktivieren</button>
+<div id="keyStep" hidden><button id="copyPush">Privaten Code kopieren</button>
+<p>Öffne <a href="https://github.com/kebohn/flat-search/settings/secrets/actions/new" target="_blank" rel="noopener">GitHub Secrets</a>. Trage als Name <b>WEB_PUSH</b> ein und füge den Code unter Secret ein. Wähle «Add secret». Ein vorhandenes Secret über «Update» ersetzen.</p>
+<small>Der Code ist privat und nur bis zum Schliessen dieses Dialogs verfügbar. Nicht teilen oder ins Repository schreiben.</small></div>
+<p><a href="https://github.com/kebohn/flat-search/actions/workflows/scan.yml" target="_blank" rel="noopener">Test über GitHub Actions</a> mit «Run workflow» und «Nur Push testen».</p>
+</dialog>
 <section class="tools"><h2 id="title">Wohnungen</h2><div class="row"><button id="saved" aria-pressed="false">Gemerkt (0)</button><select id="order" aria-label="Sortierung"><option value="first">Neueste zuerst</option><option value="price">Günstigste zuerst</option><option value="area">Grösste zuerst</option></select></div></section>
 <div id="list" class="list" aria-live="polite"></div>
 <details><summary id="summary">Quellen</summary><div id="sources"></div></details>
@@ -68,4 +80,4 @@ async function load(){
  finally{$('refresh').disabled=false}
 }
 $('order').onchange=render;$('saved').onclick=()=>{only=!only;render()};$('refresh').onclick=load;load();setInterval(load,900000);
-</script></html>
+</script><script src="./alerts.js"></script></html>

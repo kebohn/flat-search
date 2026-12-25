@@ -16,6 +16,29 @@ pages = int(os.getenv("PAGES", "12"))
 now = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def fixed_term(text):
+    text = (
+        " ".join(BeautifulSoup(str(text), "html.parser").stripped_strings)
+        if "<" in str(text)
+        else str(text)
+    )
+    text = " ".join(text.lower().split())
+    text = re.sub(
+        r"\b(?:nicht|kein(?:e|er|en)?)\s+(?:befrist\w*|zeitlich begrenzt|zwischenmiete)\b",
+        "",
+        text,
+    )
+    return bool(
+        re.search(
+            r"\b(?:befrist\w*|zeitmiet\w*|zwischenmiet\w*|temporär\w*|temporaer\w*|temporary|temporarily|temporary housing|fixed[- ]term|short[- ]term|zeitlich (?:limitiert|begrenzt)|auf zeit|durée déterminée|temporaire|tempo determinato)\b"
+            r"|\b(?:mietdauer|mietende|mietzeit|mietvertrag|vermietung|vermieten|mieten|verfügbar|mietbar|verfügbar ab|ab|vom|von)\b.{0,55}?\bbis (?:zum |ende |mitte |anfang |max\. )?(?:\d|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)"
+            r"|\b(?:nur|maximal|höchstens|für maximal|für genau) (?:für )?\d+ (?:monate|wochen|jahre)\b"
+            r"|\bmietdauer\s*:?\s*\d{1,2} (?:monate|wochen|jahre)\b",
+            text,
+        )
+    )
+
+
 def row(n, url, address, rooms, price, gross=False, extra="", area=None):
     if not rooms or urlsplit(url).scheme != "https":
         return
@@ -25,6 +48,8 @@ def row(n, url, address, rooms, price, gross=False, extra="", area=None):
     flags = []
     if not gross or not price:
         flags.append("Brutto prüfen")
+    if fixed_term(extra):
+        flags.append("Befristet")
     if re.search(
         r"\b(?:subventioniert\w*|wohnungstausch|tauschwohnung|befristet\w*|swap)\b",
         extra,
@@ -57,7 +82,10 @@ def parse(n, url, raw):
                     x["number_of_rooms"],
                     x["rent_gross"] or x["price_display"],
                     bool(x["rent_gross"]),
-                    str(x["description"])
+                    " ".join(
+                        str(x.get(k) or "")
+                        for k in ("description_title", "public_title", "description")
+                    )
                     + (" swap" if x.get("is_swap") else "")
                     + (" befristet" if x.get("is_temporary") else ""),
                     x["surface_living"],
@@ -87,9 +115,10 @@ def parse(n, url, raw):
                         x["gross_rent_monthly"],
                         True,
                         area=x["living_surface"],
+                        extra=x.get("short_description_html") or "",
                     )
                     if record:
-                        record["Hinweise"] = (
+                        record["Hinweise"] += (
                             "Suchseite · erfasst beim Anbieter "
                             + str(x.get("created_at") or "?")[:10]
                             + " · Aktualität prüfen"
@@ -228,6 +257,8 @@ def scan(n):
 
 
 def matches(r):
+    if "Befristet" in r["Hinweise"]:
+        return False
     try:
         area = float(str(r["m2"]).replace(",", "."))
         rooms = float(r["Zimmer"])

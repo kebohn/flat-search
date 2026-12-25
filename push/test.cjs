@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),msg=require('./send.cjs');
+const r={address:'Testweg 4',area:120,rooms:5,price:4000,first:'now',note:''};
+const run=(...items)=>msg({items,updated:'now'});
+assert.equal(run(),null);
+assert.equal(run({...r,note:'Befristet'}),null);
+assert.equal(run({...r,price:4100}),null);
+assert.equal(run(r,{...r,first:'earlier'}),null);
+assert.equal(run(r,r).title,'Neue Wohnung in Zürich');
+assert.equal(run(r,{...r,address:'Testweg 5'}).title,'2 neue Wohnungen in Zürich');
+assert.equal(msg({},true).tag,'radar-test');
