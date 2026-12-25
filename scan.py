@@ -177,7 +177,10 @@ def scan(n):
         else:
             urls = [url]
             status = "Erste Seite"
-            if n in ("Home", "Alle"):
+            if n in ("Home", "Alle") and os.getenv("BACKFILL"):
+                urls = [url, url + "?pageNum=2", url + "?pageNum=3"]
+                status = "Seiten 1–3"
+            elif n in ("Home", "Alle"):
                 page = int(
                     os.getenv(
                         "SEARCH_PAGE",
@@ -196,7 +199,7 @@ def scan(n):
             if n in PATHS:
                 status += " · Inseratekarten"
         for u in urls:
-            if n == "Flatfox":
+            if n == "Flatfox" or count:
                 time.sleep(delay)
             raw = fetch(u)
             count += 1
