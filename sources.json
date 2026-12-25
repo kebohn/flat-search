@@ -1,0 +1,12 @@
+{
+  "Flatfox": "https://flatfox.ch/api/v1/public-listing/?limit=100",
+  "Homegate": "https://www.homegate.ch/mieten/wohnung/ort-zuerich/trefferliste?ac=5.5",
+  "ImmoScout24": "https://www.immoscout24.ch/de/wohnung/mieten/ort-zuerich?nrf=5",
+  "Comparis": "https://www.comparis.ch/immobilien/marktplatz/zuerich/wohnung/5-zimmer/mieten",
+  "Home": "https://www.home.ch/de/mieten/wohnung/in-zuerich/zimmer-5.0-6.0",
+  "Immobilier": "https://www.immobilier.ch/de/mieten/wohnung/zurich/zurich/seite-1",
+  "ImmoYou": "https://www.immoyou.ch/wohnung-mieten-stadt-zurich",
+  "RealAdvisor": "https://realadvisor.ch/de/wohnung-mieten/stadt-zurich",
+  "Alle": "https://www.alle-immobilien.ch/de/mieten/wohnung/stadt-zuerich",
+  "Newhome": "https://www.newhome.ch/de/mieten/suchen/wohnung/ort-zuerich/liste"
+}
