@@ -1,4 +1,5 @@
 import csv, json, re, time, os
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from datetime import datetime, timezone
 from urllib.parse import urljoin, urlsplit
@@ -18,7 +19,9 @@ now = datetime.now(timezone.utc).isoformat(timespec="seconds")
 def row(n, url, address, rooms, price, gross=False, extra="", area=None):
     if not rooms or urlsplit(url).scheme != "https":
         return
-    price = int(float(price)) if price else None
+    price = float(price) if price else None
+    if price and price.is_integer():
+        price = int(price)
     flags = []
     if not gross or not price:
         flags.append("Brutto prüfen")
@@ -50,7 +53,7 @@ def parse(n, url, raw):
                 yield row(
                     n,
                     urljoin(url, x["url"]),
-                    x["public_address"],
+                    x["public_address"] or f'{x.get("zipcode","")} Zürich',
                     x["number_of_rooms"],
                     x["rent_gross"] or x["price_display"],
                     bool(x["rent_gross"]),
@@ -105,11 +108,16 @@ def parse(n, url, raw):
             r"(?<![\d.])(\d{1,2}(?:[.,]5)?)\s*[- ]?\s*(?:Zimmer|rooms|Zi\.)", t, re.I
         )
         alt = re.search(r"Zimmer\s+(\d+(?:[.,]5)?)\s+Preis", t)
+        if n == "Home" and a.find("span"):
+            specs = " ".join(s.get_text(" ", strip=True) for s in a.select("span"))
+            rooms = re.findall(r"(\d+(?:[.,]\d+)?)\s*(?:rooms|Zimmer)", specs, re.I)
         if not rooms and not alt:
             continue
         costs = re.findall(r"CHF\s*([0-9][’'., ]?\d{3,5}|\d{3})(?!\d)", t)
         price = re.sub(r"\D", "", costs[-1]) if costs else None
         area = re.findall(r"(\d+(?:[.,]\d+)?)\s*m(?:²| 2)", t)
+        if n == "Home" and a.find("span"):
+            area = re.findall(r"(\d+(?:[.,]\d+)?)\s*m(?:²| 2)", specs)
         addr = re.search("Adresse (.+?) (?:Fläche|Zimmer)", t)
         address = addr[1] if addr else (a.find("p") or a).get_text(" ", strip=True)[:95]
         if n == "Alle" and not re.search(r"\b80\d\d Zürich\b", address):
@@ -155,13 +163,31 @@ def scan(n):
         if n == "Flatfox":
             total = json.loads(fetch(url))["count"]
             offsets = list(range(max(0, total - 100), -1, -100))[:pages]
+            if os.getenv("BACKFILL") and total > 100 * pages:
+                # Also visit a different block of older results on each scheduled run.
+                day = datetime.now(ZoneInfo("Europe/Zurich"))
+                cycle = day.toordinal() * 3 + sum(day.hour >= h for h in (13, 19))
+                older = list(range(0, total - 100 * pages, 100))
+                offsets += [
+                    older[(cycle * 20 + i) % len(older)]
+                    for i in range(min(20, len(older)))
+                ]
             urls = [url + "&offset=" + str(o) for o in offsets]
-            status = f"Letzte bis zu {100*len(urls)} von {total} CH-Einträgen"
+            status = f"Bis zu {100*len(urls)} von {total} CH-Einträgen"
         else:
             urls = [url]
             status = "Erste Seite"
             if n in ("Home", "Alle"):
-                page = 1 + (int(time.time() // 14400) % 3)
+                page = int(
+                    os.getenv(
+                        "SEARCH_PAGE",
+                        1
+                        + sum(
+                            datetime.now(ZoneInfo("Europe/Zurich")).hour >= h
+                            for h in [13, 19]
+                        ),
+                    )
+                )
                 if page > 1:
                     urls = [url + "?pageNum=" + str(page)]
                     status = f"Seite {page} von 3 im Wechsel"
@@ -188,7 +214,7 @@ def scan(n):
             status += " · keine auswertbaren Inserate"
     except Exception as e:
         status = f"Unvollständig · {str(e)[:105]}"
-    if n in PATHS:
+    if n in PATHS and not os.getenv("PUBLIC_RUN"):
         local, files, errors = imports(n, url, row)
         if files:
             status += (
@@ -198,6 +224,28 @@ def scan(n):
     return n, rows, status, count
 
 
+def matches(r):
+    try:
+        area = float(str(r["m2"]).replace(",", "."))
+        rooms = float(r["Zimmer"])
+        rent = float(r["CHF"])
+    except (ValueError, TypeError):
+        return False
+    if not (rooms >= 5 and area >= 120 and 0 < rent <= limit):
+        return False
+    address = r["Adresse"]
+    if re.search(
+        r"Zürich[ -](?:Flughafen|Airport)|Zürichsee|Zürichstrasse.*\b(?!80)\d{4}\b",
+        address,
+        re.I,
+    ):
+        return False
+    # Home.ch supplies street-only addresses on the city-specific results page.
+    if r["Quelle"] == "Home" and not re.search(r"\b\d{4}\b", address):
+        return True
+    return bool(re.search(r"\b80\d\d\s+Z(?:ü|ue|u)rich\b", address, re.I))
+
+
 def report(results, out):
     out.mkdir(exist_ok=True)
     path = out / "archiv.json"
@@ -205,7 +253,7 @@ def report(results, out):
     seen = set()
     lines = [
         "# Wohnungsradar Zürich",
-        f"{now} · 5.5 Zimmer · bis CHF {limit}",
+        f"{now} · ab 5 Zimmer · ab 120 m² · bis CHF {limit}",
         "",
         "| Quelle | Seiten | Erkannt | Status |",
         "|---|---:|---:|---|",
@@ -239,14 +287,7 @@ def report(results, out):
         groups = {}
         for link, r in sorted(archive.items(), key=lambda i: i[1]["CHF"] or 999999):
             w.writerow([safe(r[k]) for k in cols])
-            if (
-                link not in seen
-                or (
-                    r["Zimmer"] != 5.5
-                    and "widersprüchliche Zimmerzahl" not in r["Hinweise"]
-                )
-                or (r["CHF"] or 0) > limit
-            ):
+            if link not in seen or not matches(r):
                 continue
             street = r["Adresse"].split(",")[0].lower().replace("str.", "strasse")
             key = (

@@ -1,53 +1,31 @@
 # Wohnungsradar Zürich
 
-Erfasst Mietangebote für die Stadt Zürich. Der Bericht zeigt 5.5 Zimmer bis CHF 4’000 und Kandidaten ohne Preis. Das CSV enthält alle erkannten Zimmergrössen und Preise. Die Werte sind Hinweise aus den Suchseiten. Nebenkosten, Subventionierung, Befristung und Verfügbarkeit direkt beim Anbieter prüfen.
+[App öffnen](https://kebohn.github.io/flat-search/) · [Läufe ansehen und starten](https://github.com/kebohn/flat-search/actions/workflows/scan.yml)
 
-## In diesem Repository
+Die Suche erfasst Mietwohnungen in der Stadt Zürich mit **mindestens 5 Zimmern, ab 120 m² und bis CHF 4’000 im Monat**. Fehlt einer dieser Zahlenwerte, erscheint das Angebot nicht. Wenn nur der ausgeschriebene Preis bekannt ist, steht beim Inserat «Brutto prüfen». Wohnung, Fläche und Preis vor einer Bewerbung bestätigen.
 
-Für einen lokalen Lauf das Repository klonen und die Python-Anleitung unten verwenden. Der Sammeljob in GitHub Actions läuft nur in privaten Repositories, weil er das Archiv im Repository speichert. In öffentlichen Repositories wird er übersprungen. Die lokalen Ordner `data/` und `import/` sind von Git ausgeschlossen.
+## Betrieb
 
-## Optional ein eigenes privates Repository erstellen
+GitHub Actions prüft täglich um 07:15, 13:15 und 19:15 Uhr (Europe/Zurich) alle zehn konfigurierten Quellen. GitHub kann den Start verzögern. Bei einem manuellen Start über Run workflow wird sofort gesammelt. Ein Push der App oder des Workflows veröffentlicht den letzten Datenstand ohne erneute Portalabfragen. Zur Veröffentlichung unter Settings → Pages → Source die Option GitHub Actions auswählen.
 
-In einem neuen Ordner ausserhalb bestehender Repositories entpacken. Git und GitHub CLI (gh) installieren. Im entpackten Projektordner mit Bash ausführen.
+Die statische App liegt in `docs/`. Der Workflow aktualisiert nur `docs/flats.json` mit gefilterten öffentlichen Inseratedaten und Quellenstatus. Ältere Stände bleiben in der Git-Historie. Die Merkliste liegt im lokalen Browser. Importdateien und das vollständige Archiv bleiben lokal.
 
-```bash
-bash start.sh
-```
+## Abdeckung
 
-Das Skript startet bei Bedarf den GitHub-Login, richtet gh als Git-Anmeldehilfe ein und erstellt im aktiven Konto das private Repository wohnungsradar-zh. Es lädt nur die Projektdateien hoch. Der erste Lauf startet über GitHub Actions. Falls nötig unter Actions → Wohnungsradar → Run workflow starten. Der Zeitplan läuft alle vier Stunden zur Minute 17. Unter Actions lässt er sich deaktivieren. Der Job benötigt Schreibzugriff auf den Standardbranch und verbraucht Actions-Minuten. Nur in privaten Repositories aktiv.
+- Flatfox liefert landesweite Seiten. Pro planmässigem Lauf werden bis zu 12 Seiten vom Listenende und 20 wechselnde ältere Seiten geprüft. Die Reihenfolge kann sich ändern.
+- Home.ch und Alle-Immobilien wechseln je nach Tageszeit zwischen den Seiten 1, 2 und 3. Bei Home.ch dient die auf die Stadt eingeschränkte Suche als Ortsnachweis, wenn nur die Strasse vorliegt. Bei den übrigen Quellen wird zusätzlich eine Zürcher Ortsangabe mit PLZ verlangt.
+- Die weiteren Portale liefern jeweils die erste Suchseite. ImmoYou verlinkt die Suchseite, Einträge ohne Erstellungsdatum oder älter als 90 Tage werden verworfen. Bei Homegate, ImmoScout24, Comparis, Newhome, RealAdvisor und Immobilier.ch können Abruf oder Auswertung scheitern. Der Quellenstatus zählt auswertbare Inserate vor dem Kriterienfilter. Die App umgeht keine Sperren.
+- 48 Stunden nach der letzten Sichtung verschwinden Einträge aus der Anzeige. Eine frühere Sichtung garantiert keine Verfügbarkeit. Der Filter entfernt ein erneut gesehenes Angebot sofort, wenn es die Kriterien nicht mehr erfüllt. Ähnliche Anzeigen mit übereinstimmender Strasse, Hausnummer, Fläche, Zimmerzahl und Miete werden gruppiert.
 
-Nach dem ersten Lauf im Repo den Ordner **data** öffnen. GitHub zeigt dort den Bericht mit Quellenstatus und Links. Das Archiv bleibt in der Git-Historie, auch wenn ein Angebot verschwindet. Für ausschliesslich lokale Speicherung die folgende Variante verwenden.
-
-## Lokal mit Python ab 3.11
+## Lokal testen
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python -m unittest
-python scan.py
+python publish.py
+python -m http.server 8000 -d docs
 ```
 
-MAX_CHF steuert das Preislimit, PAGES die Anzahl Flatfox-Seiten (Standard 12). Beide sind Umgebungsvariablen. sources.json enthält die Startseiten. Bei weiteren Anbietern die Funktion parse in scan.py und die Tests ergänzen.
-
-## Neu in Version 2
-
-Die sechs ergänzten Portalparser in `portals.py` verarbeiten öffentlich gelieferte Inseratekarten mit direktem Link, Zimmerzahl und Zürcher PLZ plus Ortsname. Der Status meldet HTTP-Fehler separat. Ein fehlgeschlagener Abruf ist kein Beleg für einen leeren Markt. Für Homegate, ImmoScout24 und Comparis wurden Linkformen und Textanordnung anhand von öffentlich sichtbaren Inseraten geprüft. Die drei weiteren Formate sind vorläufig. Der Scanner umgeht keine Zugriffssperren.
-
-### Lokale Dateien ergänzen
-
-Speichere eine Suchergebnisseite mit sichtbaren Inseraten als HTML oder exportiere eine Suchabo-Mail im EML-Format mit HTML-Inhalt. Lege diese im passenden Unterordner ab, zum Beispiel `import/Comparis/abo.eml` oder `import/Homegate/suche.html`. Weitere Ordnernamen sind `ImmoScout24`, `Newhome`, `Immobilier` und `RealAdvisor`. Starte danach `python scan.py`. Bei identischer URL haben Online-Daten Vorrang. Falls der Online-Abruf scheitert, werden die lokalen Dateien trotzdem verarbeitet. Nur direkte Links und unterstützte Kartenformate sind auswertbar. Reine Textmails und Weiterleitungslinks funktionieren nicht. Es gibt keinen automatischen Postfachzugriff.
-
-Verschiebe verarbeitete Dateien nach dem Lauf aus dem Importordner, sonst werden sie wieder eingelesen. Die Originaldateien werden von Git ignoriert. Das private GitHub-Repository enthält nur den Code beim Start. Die GitHub-Läufe sehen keine lokalen Importdateien. Die archivierten Datensätze können bei manueller Übernahme des data-Ordners im Repo erscheinen.
-
-### Bestehendes Projekt aktualisieren
-
-Ersetze im bestehenden Projekt scan.py, test_scan.py, .gitignore, README.md und start.sh und füge portals.py hinzu. Behalte deinen data-Ordner und eigene Anpassungen an sources.json. Für eine Neuinstallation gilt die Anleitung oben.
-
-## Abdeckung
-
-- Flatfox liefert bei dieser Abfrage schweizweite Daten. Der Scanner liest bis zu 1’200 Einträge vom Listenende und filtert nach Stadt, Miete und Wohnung. Die Sortierung kann sich ändern.
-- Home.ch und Alle-Immobilien wechseln alle vier Stunden zwischen den ersten drei Seiten, mit einem Seitenabruf pro Lauf. ImmoYou liefert die erste Seite mit interner ID und Suchseitenlink. Die Daten können stark veraltet sein.
-- Homegate, ImmoScout24, Comparis, Newhome, RealAdvisor und Immobilier sind experimentell. Beim ersten Test lieferten sie keine auswertbaren Seiten. Einige Inserate erscheinen indirekt über Home.ch. Die Parser erkennen nur bestimmte Link- und Textmuster. JavaScript, Anmeldungen oder Zugriffssperren können die Abdeckung einschränken. Vor dem Betrieb die Nutzungsbedingungen der Quellen prüfen. Unerwünschte Quellen aus sources.json entfernen.
-- Nur die im jeweiligen Lauf gesehenen Angebote stehen im Bericht. Das Archiv führt je URL den letzten Stand und die erste und letzte Sichtung in UTC. Der Bericht gruppiert mögliche Dubletten mit gleicher Strasse samt Hausnummer, Fläche und Preis. Das CSV behält unterschiedliche Links. Eine fehlende Sichtung belegt keine Vermietung.
-- **Neu** bedeutet erstmals vom Skript gesehen. Der Bericht kann auch subventionierte Wohnungen oder Tauschangebote enthalten. Die automatische Erkennung von Bedingungen ist unvollständig.
+`python scan.py` erzeugt zusätzlich ein lokales Archiv und CSV unter data/. Lokale HTML- oder EML-Dateien mit direkten Inseratelinks sind unter import/Portalname/ möglich, etwa import/Comparis/. Der öffentliche Lauf liest keine lokalen Importe ein.

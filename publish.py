@@ -1,0 +1,69 @@
+"""Generate the minimal public GitHub Pages feed from online results only."""
+
+import json, os, re
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from urllib.parse import urlsplit
+import scan
+
+
+def public(results, previous, at):
+    cutoff = (at - timedelta(hours=48)).isoformat(timespec="seconds")
+    stamp = at.isoformat(timespec="seconds")
+    old = {x["url"]: x for x in previous.get("items", []) if x["seen"] > cutoff}
+    items = old.copy()
+    states = []
+    for name, rows, status, count in results:
+        note = status
+        if status.startswith("Unvollständig"):
+            code = re.search(r"HTTP \d{3}|robots.txt", status)
+            note = code[0] if code else "Abruf fehlgeschlagen"
+        states.append(dict(name=name, count=len(rows), pages=count, note=note))
+        for link, r in rows.items():
+            items.pop(link, None)
+            if not scan.matches(r) or "Import" in r["Hinweise"]:
+                continue
+            host = urlsplit(link).hostname or ""
+            if not any(
+                host == d or host.endswith("." + d)
+                for d in [
+                    urlsplit(u).hostname.removeprefix("www.")
+                    for u in scan.sources.values()
+                ]
+            ):
+                continue
+            if not link.startswith("https://") or "?" in link or "@" in link:
+                continue
+            if name == "ImmoYou":
+                date = re.search(r"\d{4}-\d\d-\d\d", r["Hinweise"])
+                if not date or date[0] < (at - timedelta(days=90)).date().isoformat():
+                    continue
+            items[link] = dict(
+                url=link,
+                source=name,
+                address=r["Adresse"][:95],
+                rooms=r["Zimmer"],
+                area=float(str(r["m2"]).replace(",", ".")),
+                price=r["CHF"],
+                note=r["Hinweise"],
+                first=old.get(link, {}).get("first", stamp),
+                seen=stamp,
+            )
+    return dict(updated=stamp, sources=states, items=list(items.values()))
+
+
+def save(results):
+    path = Path("docs/flats.json")
+    previous = json.loads(path.read_text()) if path.exists() else {}
+    feed = public(results, previous, datetime.now(timezone.utc))
+    path.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n")
+    print(len(feed["items"]), "Angebote einschliesslich früherer Sichtungen")
+    for s in feed["sources"]:
+        print(s["name"], s["count"], s["note"])
+
+
+if __name__ == "__main__":
+    os.environ["PUBLIC_RUN"] = "1"
+    with ThreadPoolExecutor(8) as pool:
+        save(list(pool.map(scan.scan, scan.sources)))

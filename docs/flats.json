@@ -1,0 +1,100 @@
+{
+  "updated": "2026-12-25T22:49:55+00:00",
+  "sources": [
+    {
+      "name": "Flatfox",
+      "count": 60,
+      "pages": 12,
+      "note": "Letzte bis zu 1200 von 37540 CH-Einträgen"
+    },
+    {
+      "name": "Homegate",
+      "count": 0,
+      "pages": 0,
+      "note": "HTTP 403"
+    },
+    {
+      "name": "ImmoScout24",
+      "count": 0,
+      "pages": 0,
+      "note": "HTTP 403"
+    },
+    {
+      "name": "Comparis",
+      "count": 0,
+      "pages": 0,
+      "note": "HTTP 403"
+    },
+    {
+      "name": "Home",
+      "count": 20,
+      "pages": 1,
+      "note": "Erste Seite"
+    },
+    {
+      "name": "Immobilier",
+      "count": 0,
+      "pages": 0,
+      "note": "HTTP 202"
+    },
+    {
+      "name": "ImmoYou",
+      "count": 24,
+      "pages": 1,
+      "note": "Erste Seite · Link zur Suchseite"
+    },
+    {
+      "name": "RealAdvisor",
+      "count": 0,
+      "pages": 0,
+      "note": "HTTP 403"
+    },
+    {
+      "name": "Alle",
+      "count": 6,
+      "pages": 1,
+      "note": "Erste Seite"
+    },
+    {
+      "name": "Newhome",
+      "count": 0,
+      "pages": 0,
+      "note": "HTTP 403"
+    }
+  ],
+  "items": [
+    {
+      "url": "https://www.homegate.ch/mieten/4003574359",
+      "source": "Home",
+      "address": "Wehrlisteig 19",
+      "rooms": 5.5,
+      "area": 155.0,
+      "price": 3390,
+      "note": "Brutto prüfen, Bedingungen prüfen",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-25T22:49:55+00:00"
+    },
+    {
+      "url": "https://www.homegate.ch/mieten/4003677060",
+      "source": "Home",
+      "address": "Regulastrasse 21B",
+      "rooms": 5.5,
+      "area": 132.0,
+      "price": 3950,
+      "note": "Brutto prüfen",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-25T22:49:55+00:00"
+    },
+    {
+      "url": "https://www.homegate.ch/mieten/4003660179",
+      "source": "Home",
+      "address": "Militärstr. 105",
+      "rooms": 5.5,
+      "area": 122.0,
+      "price": 3600,
+      "note": "Brutto prüfen",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-25T22:49:55+00:00"
+    }
+  ]
+}

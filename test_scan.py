@@ -133,3 +133,45 @@ class PortalTests(unittest.TestCase):
             self.assertIn("403", status)
             self.assertEqual(list(rows), ["https://www.homegate.ch/mieten/123"])
             self.assertIn("Import", str(rows))
+
+
+class PublicTests(unittest.TestCase):
+    def test_limits(self):
+        x = scan.row(
+            "Home",
+            "https://www.homegate.ch/mieten/1",
+            "8004 Zürich",
+            5,
+            4000,
+            area="120,0",
+        )
+        self.assertTrue(scan.matches(x))
+        self.assertTrue(scan.matches(dict(x, Zimmer=6.5)))
+        for change in [
+            dict(Zimmer=4.5),
+            dict(CHF=4000.5),
+            dict(CHF=None),
+            dict(m2=None),
+            dict(m2=119.9),
+            dict(Adresse="8302 Kloten"),
+        ]:
+            self.assertFalse(scan.matches(dict(x, **change)))
+
+    def test_public_retention(self):
+        import publish
+        from datetime import datetime, timezone, timedelta
+
+        at = datetime.now(timezone.utc)
+        x = scan.row(
+            "Home", "https://www.homegate.ch/mieten/1", "8004 Zürich", 5, 4000, area=120
+        )
+
+        def run(x, old={}):
+            return publish.public([("Home", {x["Link"]: x}, "OK", 1)], old, at)
+
+        feed = run(x)
+        self.assertEqual(len(feed["items"]), 1)
+        self.assertFalse(run(dict(x, CHF=4100), feed)["items"])
+        self.assertFalse(run(dict(x, Hinweise="Import"))["items"])
+        self.assertFalse(publish.public([], feed, at + timedelta(hours=49))["items"])
+        self.assertTrue(publish.public([], feed, at + timedelta(hours=8))["items"])
