@@ -57,7 +57,7 @@ function render(){
 async function load(){
  $('refresh').disabled=true;
  try{
- const res=await fetch('./flats.json',{cache:'no-store'});if(!res.ok)throw Error();
+ const res=await fetch('https://raw.githubusercontent.com/kebohn/flat-search/main/docs/flats.json',{cache:'no-store'});if(!res.ok)throw Error();
  feed=await res.json();$('stamp').textContent='Stand '+fmt(feed.updated);
  $('stamp').className=Date.now()-Date.parse(feed.updated)>14*3600000?'stale':'';
  $('summary').textContent='Quellen · '+feed.sources.filter(s=>s.count).length+' von '+feed.sources.length+' mit Daten';

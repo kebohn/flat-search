@@ -1,3 +1,0 @@
-beautifulsoup4==4.15.0
-Protego==0.7.0
-requests==2.34.2
