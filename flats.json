@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-25T22:49:55+00:00",
+  "updated": "2026-12-25T22:54:29+00:00",
   "sources": [
     {
       "name": "Flatfox",
-      "count": 60,
-      "pages": 12,
-      "note": "Letzte bis zu 1200 von 37540 CH-Einträgen"
+      "count": 8,
+      "pages": 2,
+      "note": "Bis zu 200 von 37540 CH-Einträgen"
     },
     {
       "name": "Homegate",
@@ -27,9 +27,9 @@
     },
     {
       "name": "Home",
-      "count": 20,
+      "count": 14,
       "pages": 1,
-      "note": "Erste Seite"
+      "note": "Seite 3 von 3 im Wechsel"
     },
     {
       "name": "Immobilier",
@@ -51,29 +51,18 @@
     },
     {
       "name": "Alle",
-      "count": 6,
-      "pages": 1,
-      "note": "Erste Seite"
+      "count": 0,
+      "pages": 0,
+      "note": "HTTP 403"
     },
     {
       "name": "Newhome",
       "count": 0,
-      "pages": 0,
-      "note": "HTTP 403"
+      "pages": 1,
+      "note": "JavaScript erforderlich · keine auswertbaren Inserate"
     }
   ],
   "items": [
-    {
-      "url": "https://www.homegate.ch/mieten/4003574359",
-      "source": "Home",
-      "address": "Wehrlisteig 19",
-      "rooms": 5.5,
-      "area": 155.0,
-      "price": 3390,
-      "note": "Brutto prüfen, Bedingungen prüfen",
-      "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-25T22:49:55+00:00"
-    },
     {
       "url": "https://www.homegate.ch/mieten/4003677060",
       "source": "Home",
@@ -95,6 +84,39 @@
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:49:55+00:00",
       "seen": "2026-12-25T22:49:55+00:00"
+    },
+    {
+      "url": "https://www.homegate.ch/mieten/4003717514",
+      "source": "Home",
+      "address": "Hagenholzstrasse 86",
+      "rooms": 5.5,
+      "area": 133.0,
+      "price": 3503,
+      "note": "Brutto prüfen",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-25T22:54:29+00:00"
+    },
+    {
+      "url": "https://www.homegate.ch/mieten/4003717749",
+      "source": "Home",
+      "address": "Hagenholzstrasse 86",
+      "rooms": 5.0,
+      "area": 125.0,
+      "price": 3503,
+      "note": "Brutto prüfen",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-25T22:54:29+00:00"
+    },
+    {
+      "url": "https://www.homegate.ch/mieten/4003637687",
+      "source": "Home",
+      "address": "Hagenholzstrasse 94",
+      "rooms": 5.5,
+      "area": 143.0,
+      "price": 3507,
+      "note": "Brutto prüfen",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-25T22:54:29+00:00"
     }
   ]
 }
