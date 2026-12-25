@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-25T22:54:29+00:00",
+  "updated": "2026-12-25T22:59:56+00:00",
   "sources": [
     {
       "name": "Flatfox",
-      "count": 8,
+      "count": 9,
       "pages": 2,
-      "note": "Bis zu 200 von 37540 CH-Einträgen"
+      "note": "Bis zu 200 von 37535 CH-Einträgen"
     },
     {
       "name": "Homegate",
@@ -94,7 +94,7 @@
       "price": 3503,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-25T22:54:29+00:00"
+      "seen": "2026-12-25T22:59:56+00:00"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003717749",
@@ -105,7 +105,7 @@
       "price": 3503,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-25T22:54:29+00:00"
+      "seen": "2026-12-25T22:59:56+00:00"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003637687",
@@ -116,7 +116,7 @@
       "price": 3507,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-25T22:54:29+00:00"
+      "seen": "2026-12-25T22:59:56+00:00"
     }
   ]
 }
