@@ -24,6 +24,7 @@ a.badge{text-decoration:none}a.badge:hover,a.badge:focus-visible{text-decoration
 .mapPopup button+button{border-top:1px solid #dbe3de}.mapPopup span{display:block;font-size:12px;margin-top:3px}
 .locate{background:none;border:0;padding:5px 0;font-size:13px;font-weight:650;color:#075950;text-decoration:underline;text-underline-offset:3px}
 article:focus{outline:3px solid #178474;outline-offset:2px}
+.tagIcon{font:14px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;flex:none}
 .badge.place{background:#e4f2ef;color:#12564d}
 .badge.warning{background:#ffe8ca;color:#863a00}
 .badge.timing{background:#f2f2ef;color:#424b46;font-weight:550}
@@ -159,13 +160,20 @@ const localDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Zurich',year:'n
 function calendarDay(value){
  return /^\d{4}-\d\d-\d\d$/.test(value)?value:localDay.format(new Date(value))
 }
+function infoBadge(icon,label,style){
+ const badge=el('span','','badge '+style);
+ const symbol=el('span',icon,'tagIcon');
+ symbol.setAttribute('aria-hidden','true');
+ badge.append(symbol,el('span',label));
+ return badge
+}
 function ageTag(r){
  const source=r.published?'Inseriert':r.portalSeen?'Beim Portal':'Im Radar';
  const date=calendarDay(r.published||r.portalSeen||r.first);
  const days=Math.round((Date.parse(calendarDay(Date.now()))-Date.parse(date))/86400000);
  const age=days===0?'heute':days===1?'gestern':days>1?'vor '+days+' Tagen':date.split('-').reverse().join('.');
  const label=source==='Inseriert'?source+' '+age:source+' seit '+(days>1?days+' Tagen':age);
- const tag=el('span',label,'badge timing');
+ const tag=infoBadge('🕐',label,'timing');
  tag.title=source+' · '+date.split('-').reverse().join('.');
  return tag
 }
@@ -173,15 +181,15 @@ function infoTags(r){
  const place=el('div','','badges'),time=el('div','','badges timingRow');
  const rough=r.point?.kind==='zipcode'?'≈ ':'';
  if(r.kreis){
-  place.append(el('span',rough+'Kreis '+r.kreis,'badge place'),el('span',rough+r.quartier,'badge place'));
+  place.append(infoBadge('📍',rough+'Kreis '+r.kreis,'place'),infoBadge('🏘️',rough+r.quartier,'place'));
   if(rough)place.title='Ungefähre Zuordnung anhand der PLZ-Mitte'
- }else place.append(el('span','Kreis und Quartier offen','badge timing'));
- if(r.swap)place.append(el('span','Tauschwohnung','badge warning'));
- else if(r.signals.has('swap'))place.append(el('span','Tausch möglich · Bildhinweis','badge warning'));
- if(r.signals.has('temporary'))place.append(el('span','Evtl. befristet · Bildhinweis','badge warning'));
+ }else place.append(infoBadge('📍','Kreis und Quartier offen','timing'));
+ if(r.swap)place.append(infoBadge('🔄','Tauschwohnung','warning'));
+ else if(r.signals.has('swap'))place.append(infoBadge('🔄','Tausch möglich · Bildhinweis','warning'));
+ if(r.signals.has('temporary'))place.append(infoBadge('⚠️','Evtl. befristet · Bildhinweis','warning'));
  let when=r.moveIn||'offen';
  if(/^\d{4}-/.test(when))when='ab '+when.split('-').reverse().join('.');
- time.append(el('span','Bezug '+when,'badge timing'),ageTag(r));
+ time.append(infoBadge('📅','Bezug '+when,'timing'),ageTag(r));
  return {place,time}
 }
 
