@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-26T06:45:27+00:00",
+  "updated": "2026-12-26T12:41:49+00:00",
   "sources": [
     {
       "name": "Flatfox",
-      "count": 95,
+      "count": 171,
       "pages": 32,
-      "note": "Bis zu 3200 von 37533 CH-Einträgen"
+      "note": "Bis zu 3200 von 37197 CH-Einträgen"
     },
     {
       "name": "Homegate",
@@ -27,7 +27,7 @@
     },
     {
       "name": "Home",
-      "count": 54,
+      "count": 53,
       "pages": 3,
       "note": "Seiten 1–3"
     },
@@ -64,6 +64,28 @@
   ],
   "items": [
     {
+      "url": "https://flatfox.ch/en/flat/8038-zurich/86418756/",
+      "source": "Flatfox",
+      "address": "8038 Zürich",
+      "rooms": 5.5,
+      "area": 160.0,
+      "price": 3950,
+      "note": "Bedingungen prüfen",
+      "first": "2026-12-26T12:41:49+00:00",
+      "seen": "2026-12-26T12:41:49+00:00"
+    },
+    {
+      "url": "https://flatfox.ch/en/flat/8004-zurich/86419439/",
+      "source": "Flatfox",
+      "address": "8004 Zürich",
+      "rooms": 5.5,
+      "area": 120.0,
+      "price": 3400,
+      "note": "Bedingungen prüfen",
+      "first": "2026-12-26T12:41:49+00:00",
+      "seen": "2026-12-26T12:41:49+00:00"
+    },
+    {
       "url": "https://www.homegate.ch/mieten/4003677060",
       "source": "Home",
       "address": "Regulastrasse 21B",
@@ -72,7 +94,7 @@
       "price": 3950,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-26T06:45:27+00:00"
+      "seen": "2026-12-26T12:41:49+00:00"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003660179",
@@ -83,7 +105,7 @@
       "price": 3600,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-26T06:45:27+00:00"
+      "seen": "2026-12-26T12:41:49+00:00"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003609473",
@@ -94,7 +116,7 @@
       "price": 3490,
       "note": "Brutto prüfen",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-26T06:45:27+00:00"
+      "seen": "2026-12-26T12:41:49+00:00"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003690387",
@@ -105,7 +127,7 @@
       "price": 3700,
       "note": "Brutto prüfen",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-26T06:45:27+00:00"
+      "seen": "2026-12-26T12:41:49+00:00"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003717514",
@@ -116,7 +138,7 @@
       "price": 3503,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-26T06:45:27+00:00"
+      "seen": "2026-12-26T12:41:49+00:00"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003717749",
@@ -127,7 +149,7 @@
       "price": 3503,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-26T06:45:27+00:00"
+      "seen": "2026-12-26T12:41:49+00:00"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003637687",
@@ -138,7 +160,7 @@
       "price": 3507,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-26T06:45:27+00:00"
+      "seen": "2026-12-26T12:41:49+00:00"
     }
   ]
 }
