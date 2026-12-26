@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-26T16:39:47+00:00",
+  "updated": "2026-12-26T16:48:21+00:00",
   "sources": [
     {
       "name": "Flatfox",
       "count": 15,
       "pages": 2,
-      "note": "Bis zu 200 von 37230 CH-Einträgen",
+      "note": "Bis zu 200 von 37229 CH-Einträgen",
       "url": "https://flatfox.ch/api/v1/public-listing/?limit=100",
       "overlap": 0
     },
@@ -13,7 +13,7 @@
       "name": "Homegate",
       "count": 0,
       "pages": 0,
-      "note": "HTTP 403",
+      "note": "Scrappa · nur im Zeitplan · Webseite: HTTP 403",
       "url": "https://www.homegate.ch/mieten/wohnung/ort-zuerich/trefferliste?ac=5",
       "overlap": 0
     },
@@ -21,7 +21,7 @@
       "name": "ImmoScout24",
       "count": 0,
       "pages": 0,
-      "note": "HTTP 403",
+      "note": "Scrappa · nur im Zeitplan · Webseite: HTTP 403",
       "url": "https://www.immoscout24.ch/de/wohnung/mieten/ort-zuerich?nrf=5",
       "overlap": 0
     },
@@ -29,7 +29,7 @@
       "name": "Comparis",
       "count": 0,
       "pages": 0,
-      "note": "HTTP 403",
+      "note": "API.SH · nur im Zeitplan · Webseite: HTTP 403",
       "url": "https://www.comparis.ch/immobilien/marktplatz/zuerich/wohnung/5-zimmer/mieten",
       "overlap": 0
     },
@@ -460,7 +460,7 @@
       "price": 3490,
       "note": "Brutto prüfen",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-26T16:39:47+00:00"
+      "seen": "2026-12-26T16:48:21+00:00"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003690387",
@@ -474,7 +474,7 @@
       "price": 3700,
       "note": "Brutto prüfen",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-26T16:39:47+00:00"
+      "seen": "2026-12-26T16:48:21+00:00"
     }
   ]
 }
