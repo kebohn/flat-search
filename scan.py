@@ -5,11 +5,12 @@ from datetime import datetime, timezone
 from urllib.parse import urljoin, urlsplit
 from concurrent.futures import ThreadPoolExecutor
 import requests
+import coops
 from portals import PATHS, cards, imports
 from bs4 import BeautifulSoup
 from protego import Protego
 
-sources = json.loads(Path("sources.json").read_text())
+sources = {**json.loads(Path("sources.json").read_text()), **coops.URLS}
 agent = "WohnRadar/1.0"
 limit = int(os.getenv("MAX_CHF", "4000"))
 pages = int(os.getenv("PAGES", "12"))
@@ -75,7 +76,7 @@ def parse(n, url, raw):
                 and x["object_category"] == "APARTMENT"
                 and x["city"].strip().lower() in ["zürich", "zurich", "zuerich"]
             ):
-                yield row(
+                entry = row(
                     n,
                     urljoin(url, x["url"]),
                     x["public_address"] or f'{x.get("zipcode","")} Zürich',
@@ -90,6 +91,20 @@ def parse(n, url, raw):
                     + (" befristet" if x.get("is_temporary") else ""),
                     x["surface_living"],
                 )
+                agency = (
+                    (x.get("agency") or {}).get("name", "")
+                    if isinstance(x.get("agency"), dict)
+                    else ""
+                )
+                if (
+                    entry
+                    and agency
+                    and re.search(
+                        "genossenschaft|^ABZ$|^Wogeno|^ASIG|^FGZ$", agency, re.I
+                    )
+                ):
+                    entry["Genossenschaft"] = agency[:80]
+                yield entry
         return
     soup = BeautifulSoup(raw, "html.parser")
     if n in PATHS:
@@ -177,6 +192,8 @@ def scan(n):
                 raise ValueError("Fremde Domain")
             r = client.get(u, timeout=18, allow_redirects=False)
 
+            if r.status_code == 404 and urlsplit(u).path == "/robots.txt":
+                return ""
             if r.status_code != 200:
                 raise ValueError("HTTP " + str(r.status_code))
             return r.content.decode("utf8", "replace")
@@ -189,6 +206,10 @@ def scan(n):
                 raise ValueError("robots.txt")
             return get(u)
 
+        if n in coops.URLS:
+            raw = fetch(url)
+            rows, status = coops.extract(n, raw, row)
+            return n, rows, status, 1
         if n == "Flatfox":
             total = json.loads(fetch(url))["count"]
             offsets = list(range(max(0, total - 100), -1, -100))[:pages]

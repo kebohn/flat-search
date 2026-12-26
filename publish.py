@@ -6,6 +6,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 import scan
+import coops
 
 
 def public(results, previous, at):
@@ -26,6 +27,15 @@ def public(results, previous, at):
             code = re.search(r"HTTP \d{3}|robots.txt", status)
             note = code[0] if code else "Abruf fehlgeschlagen"
         states.append(dict(name=name, count=len(rows), pages=count, note=note))
+        if name in coops.URLS:
+            states[-1].update(
+                url=coops.URLS[name],
+                group=(
+                    "Genossenschaften"
+                    if name in coops.DIRECT
+                    else "Weitere Wohnungsangebote"
+                ),
+            )
         for link, r in rows.items():
             items.pop(link, None)
             if link in excluded or not scan.matches(r) or "Import" in r["Hinweise"]:
@@ -56,6 +66,8 @@ def public(results, previous, at):
                 first=old.get(link, {}).get("first", stamp),
                 seen=stamp,
             )
+            if name in coops.DIRECT or r.get("Genossenschaft"):
+                items[link]["coop"] = r.get("Genossenschaft", name)
     return dict(updated=stamp, sources=states, items=list(items.values()))
 
 

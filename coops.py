@@ -1,0 +1,223 @@
+"""Public rental pages. No login, redacted data or private application links."""
+
+import re
+from hashlib import sha256
+from urllib.parse import urljoin, urlsplit
+from bs4 import BeautifulSoup
+
+DIRECT = {
+    "ABZ": "https://www.abz.ch/wohnen/mieten/",
+    "FGZ": "https://fgzzh.ch/freie-objekte/",
+    "Wogeno Zürich": "https://www.wogeno-zuerich.ch/genossenschaft/freie-wohnungen-und-objekte/",
+    "Sunnige Hof": "https://sunnigehof.ch/siedlungen/freie-objekte/",
+    "BAGESTRA": "https://www.bagestra.ch/objekte/index.php",
+    "BG Oberstrass": "https://www.bgoberstrass.ch/vermietung",
+    "BG Linth-Escher": "https://www.linthescher.ch/vermietung/wohnungen",
+    "Vitasana": "https://www.vitasana.ch/wohnungen/",
+    "GB Selbsthilfe": "https://gb-selbsthilfe.ch/siedlungen/mietobjekte/",
+}
+URLS = {
+    **DIRECT,
+    "Wohnschaft": "https://wohnschaft.ch/stadt/zuerich",
+    "Genossenschaffen": "https://www.genossenschaffen.ch/wohnungen",
+    "Stiftung PWG": "https://www.pwg.ch/liegenschaften/zu-vermieten",
+    "Stadt Zürich": "https://www.vermietungen.stadt-zuerich.ch/publication/apartment/",
+}
+# A provider URL can serve multiple listings. Keep a stable local fragment for each.
+CITY = re.compile(r"\b80\d{2}\s+Z(?:ü|ue|u)rich\b(?![ -](?:Flughafen|Airport))", re.I)
+ROOM = re.compile(
+    r"(?<![\d.,])(\d{1,2}(?:[.,]\d)?)\s*[-– ]?\s*(?:Zimmer|Zi\.|rooms)", re.I
+)
+SIZE = re.compile(r"(\d+(?:[,.]\d+)?)\s*m\s*[²2]\b", re.I)
+MONEY = re.compile(r"(?:CHF|Fr\.)\s*(\d{1,2}['’ .]\d{3}|\d{3,5})(?!\d)", re.I)
+EMPTY = re.compile(
+    "keine freien (?:Mietobjekte|Wohnungen)|keine freien Objekte|alle? unsere Wohnungen vermietet|keine (?:Wohnungen|Mietobjekte) frei",
+    re.I,
+)
+
+
+def text(tag):
+    return (
+        " ".join(tag.get_text(" ", strip=True).replace("\xad", "").split())
+        if tag
+        else ""
+    )
+
+
+def normalize(t):
+    return re.sub(r"(\d+)\s*(?:½|1/2)", r"\1.5", t)
+
+
+def ident(url, key):
+    return url + "#wohnradar-" + sha256(key.encode()).hexdigest()[:16]
+
+
+def record(n, row, url, addr, metrics, body):
+    t = normalize(metrics)
+    rooms = ROOM.search(t)
+    if not rooms or not CITY.search(addr):
+        return
+    if re.search(
+        r"\b(?:WG[- ]Zimmer|Einzelzimmer|Gewerbefläche|Bürofläche|vermietet|reserviert|subventioniert\w*|sublet for \d+ months)\b",
+        body,
+        re.I,
+    ):
+        return
+    price = MONEY.search(t)
+    area = SIZE.search(t)
+    return row(
+        n,
+        url,
+        addr,
+        rooms[1],
+        re.sub(r"\D", "", price[1]) if price else None,
+        False,
+        body,
+        area[1] if area else None,
+    )
+
+
+def extract(n, html, row):
+    soup = BeautifulSoup(html, "html.parser")
+    url = URLS[n]
+    results = {}
+
+    def add(r):
+        if r:
+            results[r["Link"]] = r
+
+    if n == "Wohnschaft":
+        cards = soup.select("article.card")
+        for card in cards:
+            link = card.select_one('a[href^="/inserate/"]')
+            if not link:
+                continue
+            addr = text(card.select_one(".card-location"))
+            summary = text(card.select_one(".card-metrics"))
+            body = text(card)
+            r = record(n, row, urljoin(url, link["href"]), addr, summary, body)
+            if r:
+                provider = text(card.select_one(".badge--source"))
+                if provider:
+                    r["Hinweise"] += " · " + provider[:72]
+                add(r)
+        return results, (
+            "Öffentliche Karten der Stadt Zürich"
+            if cards
+            else "Keine Inseratekarten erkannt"
+        )
+    if n == "Genossenschaffen":
+        cards = soup.select(".apt-card")
+        for card in cards:
+            meta = text(card.select_one(".apt-card__meta"))
+            if "Offline" in meta or not re.search("verfügbar|neu", meta, re.I):
+                continue
+            title = text(card.select_one(".apt-card__title"))
+            facts = text(card.select_one(".apt-facts"))
+            money = re.search(r"Miete\s+([0-9’' ]+)", facts)
+            size = re.search(r"Fläche\s+(\d+(?:[.,]\d+)?)", facts)
+            if not (size and money and CITY.search(title)):
+                continue
+            addr = title.split("·")[-1].strip()
+            key = title + facts + meta[-17:]
+            r = record(
+                n,
+                row,
+                ident(url, key),
+                addr,
+                f"{title} CHF {money[1]} {size[1]} m²",
+                title,
+            )
+            if r:
+                r[
+                    "Hinweise"
+                ] += " · Übersicht, Direktlink nur mit Abo · Verfügbarkeit prüfen"
+                add(r)
+        return results, (
+            "Öffentliche Eckdaten · Direktlinks im Abo"
+            if cards
+            else "Keine Inseratekarten erkannt"
+        )
+    if n == "Stiftung PWG":
+        for card in soup.select(".liegenschaften-item.hauptobjekt"):
+            head = card.select_one(".row1")
+            if not head or not re.search(
+                "wohnung|maisonette|loft|duplex", text(head), re.I
+            ):
+                continue
+            addr = text(head.select_one(".adresse"))
+            link = ident(
+                url,
+                addr + text(head.select_one(".titel")) + text(head.select_one(".area")),
+            )
+            add(record(n, row, link, addr, text(head), text(card)))
+        return results, (
+            "Wohnungen ohne Nebenobjekte"
+            if soup.select_one(".liegenschaften-list-wrapper")
+            else "Angebotsliste nicht erkannt"
+        )
+    # Accept only individual cards, not combinations of details from different blocks.
+    root = soup.select_one("main") or soup.body or soup
+    if n == "ABZ":
+        block = soup.select_one(".block-freiemietobjekte__list")
+        if block is not None and not text(block):
+            return {}, "Leere Angebotsliste"
+    if EMPTY.search(text(root)):
+        return {}, "Keine freien Wohnungen gemeldet"
+    selector = {
+        "ABZ": ".block-freiemietobjekte__list > li",
+        "Wogeno Zürich": ".contentmiddle",
+        "Sunnige Hof": ".entry-content > div",
+        "FGZ": ".wohnung, .objekt",
+    }.get(n, "")
+    blocks = root.select(
+        'article, tr, .listing, .apartment, .property, .mietobjekt, .wohnung, .objekt, .card, [itemtype$="/Apartment"]'
+        + (", " + selector if selector else "")
+    )
+    if not blocks:
+        blocks = root.select("p,li")
+    candidates = 0
+    for card in blocks:
+        body = text(card)
+        if len(body) > 2200 or len(ROOM.findall(normalize(body))) != 1:
+            continue
+        if len(CITY.findall(body)) != 1 or not re.search(
+            "wohnung|maisonette|duplex|loft", body, re.I
+        ):
+            continue
+        candidates += 1
+        if len(SIZE.findall(body)) != 1 or len(MONEY.findall(body)) != 1:
+            continue
+        addr = text(card.select_one(".adresse,.address,address"))
+        if not CITY.search(addr):
+            city = CITY.search(body)
+            street = re.search(
+                r"([\w.-]+(?:strasse|str\.|weg|platz|gasse|steig|rain|allee|quai|hof|halde|ring|berg|acker|graben) +\d+\w*),?\s*$",
+                body[: city.start()],
+                re.I,
+            )
+            addr = ((street[1] + ", ") if street else "") + city[0]
+        href = ident(
+            url, addr + str(ROOM.findall(normalize(body))) + str(SIZE.findall(body))
+        )
+        for a in card.select("a[href]"):
+            target = urlsplit(urljoin(url, a["href"]))
+            if (
+                target.scheme == "https"
+                and target.netloc == urlsplit(url).netloc
+                and target.path != urlsplit(url).path
+                and not target.query
+                and re.search(
+                    "miet|wohn|objekt|inserat|publication|expos", target.path, re.I
+                )
+            ):
+                href = target._replace(fragment="").geturl()
+                break
+        add(record(n, row, href, addr, body, body))
+    if results:
+        return results, "Öffentliche Inserate"
+    if candidates:
+        return {}, "Inserat unvollständig · direkt prüfen"
+    if "javascript" in text(root).lower():
+        return {}, "JavaScript erforderlich"
+    return {}, "Keine auswertbare Zürcher Wohnung erkannt"

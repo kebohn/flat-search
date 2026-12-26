@@ -37,3 +37,11 @@ In der [App](https://kebohn.github.io/flat-search/) auf **Push einrichten** und 
 Für einen Test im Workflow Wohnungsradar unter **Run workflow** auf main die Option **Nur Push testen** wählen. Die lokale Testmeldung nach der Browserfreigabe bestätigt lediglich die Anzeige auf dem Gerät. Bei neuen Treffern sendet der Workflow eine Sammelmeldung. Inserate, die nach mehr als 48 Stunden wieder auftauchen, können erneut als neu gelten. Ohne WEB_PUSH läuft die Suche weiter. Zum Abschalten das Abo in der App deaktivieren und das Secret löschen.
 
 Erkannte Befristungen und Zwischenmieten werden ausgeschlossen. Wenn eine Befristung nur im vollständigen Inserat steht und auf der Suchseite fehlt, kann das Angebot trotzdem erscheinen.
+
+## Genossenschaften und weitere Quellen
+
+Zusätzlich zu den zehn Portalen prüft jeder Lauf 13 Seiten in coops.py. Neun davon sind Genossenschaften (ABZ, FGZ, Wogeno Zürich, Sunnige Hof, BAGESTRA, BG Oberstrass, BG Linth-Escher, Vitasana und GB Selbsthilfe). Wohnschaft, Genossenschaffen, die Stiftung PWG und die Stadt Zürich ergänzen die Suche. Bei Flatfox markiert der Anbietername erkennbare Genossenschaften.
+
+Die App verlinkt die Quellen mit ihrem letzten Abrufstatus. Wohnschaft wird auf der Stadtseite nach öffentlichen Inseraten durchsucht. Bei Genossenschaffen sind nur sichtbare Eckdaten berücksichtigt. Als offline markierte Objekte werden verworfen. Der Anbieter kann für den Direktlink ein Abo verlangen. Bei mehreren Wohnungen auf einer Anbieterübersicht führt der Link zur Übersicht. Bei der PWG fallen Nebenobjekte und Gewerbe weg.
+
+Für die direkten Genossenschaftsseiten sind teils noch keine echten Wohnungskarten verfügbar gewesen. Der Parser versucht einzelne, eindeutig lesbare HTML-Angebote mit Ortsangabe, Preis, Fläche und Zimmerzahl zu erfassen. PDF-Anhänge, Mitgliederbereiche und dynamisch nachgeladene Angebote sind nicht abgedeckt. Ein leerer Bericht bedeutet darum nicht zwingend, dass es keine Angebote gibt. Zusätzliche Bewerbungswege sind im Abschnitt «Genossenschaften & weitere Anbieter» als manuelle Links gekennzeichnet. Alle aufgenommenen Angebote durchlaufen dieselben Filter und die bestehende Push-Logik.

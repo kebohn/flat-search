@@ -60,6 +60,110 @@
       "count": 0,
       "pages": 1,
       "note": "JavaScript erforderlich · keine auswertbaren Inserate"
+    },
+    {
+      "name": "ABZ",
+      "url": "https://www.abz.ch/wohnen/mieten/",
+      "note": "Leere Angebotsliste",
+      "count": 0,
+      "pages": 1,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "FGZ",
+      "url": "https://fgzzh.ch/freie-objekte/",
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "count": 0,
+      "pages": 1,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "Wogeno Zürich",
+      "url": "https://www.wogeno-zuerich.ch/genossenschaft/freie-wohnungen-und-objekte/",
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "count": 0,
+      "pages": 1,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "Sunnige Hof",
+      "url": "https://sunnigehof.ch/siedlungen/freie-objekte/",
+      "note": "Unvollständig · HTTP 503",
+      "count": 0,
+      "pages": 0,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "BAGESTRA",
+      "url": "https://www.bagestra.ch/objekte/index.php",
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "count": 0,
+      "pages": 1,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "BG Oberstrass",
+      "url": "https://www.bgoberstrass.ch/vermietung",
+      "note": "Keine freien Wohnungen gemeldet",
+      "count": 0,
+      "pages": 1,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "BG Linth-Escher",
+      "url": "https://www.linthescher.ch/vermietung/wohnungen",
+      "note": "Keine freien Wohnungen gemeldet",
+      "count": 0,
+      "pages": 1,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "Vitasana",
+      "url": "https://www.vitasana.ch/wohnungen/",
+      "note": "Unvollständig · HTTP 503",
+      "count": 0,
+      "pages": 0,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "GB Selbsthilfe",
+      "url": "https://gb-selbsthilfe.ch/siedlungen/mietobjekte/",
+      "note": "Keine freien Wohnungen gemeldet",
+      "count": 0,
+      "pages": 1,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "Wohnschaft",
+      "url": "https://wohnschaft.ch/stadt/zuerich",
+      "note": "Öffentliche Karten der Stadt Zürich",
+      "count": 0,
+      "pages": 1,
+      "group": "Weitere Wohnungsangebote"
+    },
+    {
+      "name": "Genossenschaffen",
+      "url": "https://www.genossenschaffen.ch/wohnungen",
+      "note": "Öffentliche Eckdaten · Direktlinks im Abo",
+      "count": 0,
+      "pages": 1,
+      "group": "Weitere Wohnungsangebote"
+    },
+    {
+      "name": "Stiftung PWG",
+      "url": "https://www.pwg.ch/liegenschaften/zu-vermieten",
+      "note": "Wohnungen ohne Nebenobjekte",
+      "count": 0,
+      "pages": 1,
+      "group": "Weitere Wohnungsangebote"
+    },
+    {
+      "name": "Stadt Zürich",
+      "url": "https://www.vermietungen.stadt-zuerich.ch/publication/apartment/",
+      "note": "Unvollständig · HTTP 503",
+      "count": 0,
+      "pages": 0,
+      "group": "Weitere Wohnungsangebote"
     }
   ],
   "items": [
