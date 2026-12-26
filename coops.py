@@ -35,7 +35,7 @@ URLS = {
     "Wohnschaft": "https://wohnschaft.ch/stadt/zuerich",
     "Genossenschaffen": "https://www.genossenschaffen.ch/wohnungen",
     "Stiftung PWG": "https://www.pwg.ch/liegenschaften/zu-vermieten",
-    "Stadt Zürich": "https://www.vermietungen.stadt-zuerich.ch/publication/apartment/",
+    "Stadt Zürich": "https://www.stadt-zuerich.ch/de/lebenslagen/wohnen/freie-wohnungen.html",
 }
 # A provider URL can serve multiple listings. Keep a stable local fragment for each.
 CITY = re.compile(r"\b80\d{2}\s+Z(?:ü|ue|u)rich\b(?![ -](?:Flughafen|Airport))", re.I)
@@ -91,9 +91,9 @@ def record(n, row, url, addr, metrics, body):
     )
 
 
-def extract(n, html, row):
+def extract(n, html, row, page=None):
     soup = BeautifulSoup(html, "html.parser")
-    url = URLS[n]
+    url = page or URLS[n]
     results = {}
 
     def add(r):
@@ -179,6 +179,7 @@ def extract(n, html, row):
     if EMPTY.search(text(root)):
         return {}, "Keine freien Wohnungen gemeldet"
     selector = {
+        "Stadt Zürich": "stzh-card-navigation, stzh-card, stzh-accordion-item, stzh-teaser, stzh-card-teaser",
         "ABZ": ".block-freiemietobjekte__list > li",
         "Wogeno Zürich": ".contentmiddle",
         "Sunnige Hof": ".entry-content > div",
@@ -214,7 +215,10 @@ def extract(n, html, row):
         href = ident(
             url, addr + str(ROOM.findall(normalize(body))) + str(SIZE.findall(body))
         )
-        for a in card.select("a[href]"):
+        links = card.select("a[href],stzh-cta[href]")
+        if card.has_attr("href"):
+            links.insert(0, card)
+        for a in links:
             target = urlsplit(urljoin(url, a["href"]))
             if (
                 target.scheme == "https"

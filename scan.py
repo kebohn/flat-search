@@ -187,6 +187,83 @@ def parse(n, url, raw):
             yield result
 
 
+CITY_LIST = "https://vermietungen.stadt-zuerich.ch/stzh-public-object-list"
+
+
+def city_pages(fetch, delay, client, at):
+    name = "Stadt Zürich"
+    root = sources[name]
+    rows = {}
+    notices = []
+    queue = [root]
+    checked = 0
+    failed = False
+    link = False
+    for page in queue:
+        if checked:
+            time.sleep(delay)
+        try:
+            raw = fetch(page)
+        except (requests.RequestException, ValueError):
+            failed = True
+            continue
+        checked += 1
+        site = BeautifulSoup(raw, "html.parser")
+        for block in site.select("stzh-show"):
+            start = block.get("show-from-date")
+            end = block.get("hide-from-date")
+            if (start and start > at.isoformat()) or (end and end <= at.isoformat()):
+                block.decompose()
+                continue
+            m = re.search(
+                r"nächsten Wohnungen.{0,60}?(\d{1,2}\. [A-Za-zäöü]+ 20\d{2})",
+                coops.text(block),
+                re.I,
+            )
+            if m:
+                notices.append("Nächste Ausschreibung am " + m[1])
+        for a in site.select("[href]"):
+            target = urljoin(page, a["href"])
+            if target == CITY_LIST:
+                link = True
+            if (
+                target.startswith(root[:-5] + "/")
+                and target.endswith(".html")
+                and target not in queue
+                and len(queue) < 6
+            ):
+                queue.append(target)
+        data, _ = coops.extract(name, str(site), row, page)
+        rows.update(data)
+    if not checked:
+        return name, {}, "Stadtseite nicht erreichbar", 0
+    if link:
+        try:
+            r = client.get(CITY_LIST, timeout=15, allow_redirects=False)
+            dest = urlsplit(urljoin(CITY_LIST, r.headers.get("Location", "")))
+            if r.is_redirect and (
+                dest.hostname == "login.stadt-zuerich.ch"
+                or dest.path.startswith("/login/")
+            ):
+                notices.append("E-Vermietung leitet zur Anmeldung weiter")
+            elif r.status_code == 200:
+                checked += 1
+                data, _ = coops.extract(name, r.content, row, CITY_LIST)
+                rows.update(data)
+                if not data:
+                    notices.append("Keine Inserate aus der E-Vermietung auslesbar")
+            else:
+                notices.append(f"E-Vermietung HTTP {r.status_code}")
+        except requests.RequestException:
+            notices.append("E-Vermietung nicht erreichbar")
+    if failed:
+        notices.append("Teilabruf fehlgeschlagen")
+    note = " · ".join(dict.fromkeys(notices)) or (
+        "Öffentliche Inserate" if rows else "Keine öffentlichen Inserate erkannt"
+    )
+    return name, rows, note, checked
+
+
 def scan(n):
     url = sources[n]
     rows = {}
@@ -229,6 +306,10 @@ def scan(n):
                 raise ValueError("robots.txt")
             return get(u)
 
+        if n == "Stadt Zürich":
+            return city_pages(
+                fetch, delay, client, datetime.now(ZoneInfo("Europe/Zurich"))
+            )
         if n in coops.URLS:
             raw = fetch(url)
             rows, status = coops.extract(n, raw, row)

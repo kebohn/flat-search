@@ -64,3 +64,40 @@ class Coops(TestCase):
                 "<article>5-Zimmerwohnung 8038 Zürich CHF 4000</article><article>4-Zimmerwohnung 8048 Zürich 121 m²</article>",
             )
         )
+
+
+class CityPages(TestCase):
+    def test_public_notice_and_cards(self):
+        from unittest.mock import Mock
+
+        root = scan.sources["Stadt Zürich"]
+        pages = {
+            root: """<stzh-show hide-from-date="2027-01-08T12:00:00.000+01:00">Die nächsten Wohnungen schreiben wir am 8. Januar 2027 aus.</stzh-show>
+          <stzh-card-navigation href="/de/lebenslagen/wohnen/freie-wohnungen/bestandeswohnungen.html"></stzh-card-navigation>""",
+            root[:-5]
+            + "/bestandeswohnungen.html": f"""<stzh-card-navigation href="/de/wohnungen/1.html">5.5-Zimmer-Wohnung Testweg 3, 8004 Zürich 125 m² CHF 3200</stzh-card-navigation>
+          <stzh-cta href="{scan.CITY_LIST}"></stzh-cta>""",
+        }
+        client = Mock()
+        client.get.return_value.headers = {"Location": "/login/rp/auth"}
+        client.get.return_value.is_redirect = True
+        _, rows, note, count = scan.city_pages(
+            pages.__getitem__,
+            0,
+            client,
+            datetime.fromisoformat("2026-12-27T12:00:00+01:00"),
+        )
+        self.assertEqual(count, 2)
+        self.assertTrue(scan.matches(next(iter(rows.values()))))
+        self.assertIn("8. Januar 2027", note)
+        self.assertIn("Anmeldung", note)
+        client.get.assert_called_once_with(
+            scan.CITY_LIST, timeout=15, allow_redirects=False
+        )
+        _, _, note, _ = scan.city_pages(
+            pages.__getitem__,
+            0,
+            client,
+            datetime.fromisoformat("2027-01-09T12:00:00+01:00"),
+        )
+        self.assertNotIn("8. Januar", note)
