@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-26T12:41:49+00:00",
+  "updated": "2026-12-26T15:46:59+00:00",
   "sources": [
     {
       "name": "Flatfox",
-      "count": 171,
-      "pages": 32,
-      "note": "Bis zu 3200 von 37197 CH-Einträgen"
+      "count": 14,
+      "pages": 2,
+      "note": "Bis zu 200 von 37235 CH-Einträgen"
     },
     {
       "name": "Homegate",
@@ -27,9 +27,9 @@
     },
     {
       "name": "Home",
-      "count": 53,
-      "pages": 3,
-      "note": "Seiten 1–3"
+      "count": 20,
+      "pages": 1,
+      "note": "Seite 2 von 3 im Wechsel"
     },
     {
       "name": "Immobilier",
@@ -63,106 +63,106 @@
     },
     {
       "name": "ABZ",
-      "url": "https://www.abz.ch/wohnen/mieten/",
-      "note": "Leere Angebotsliste",
       "count": 0,
       "pages": 1,
+      "note": "Leere Angebotsliste",
+      "url": "https://www.abz.ch/wohnen/mieten/",
       "group": "Genossenschaften"
     },
     {
       "name": "FGZ",
-      "url": "https://fgzzh.ch/freie-objekte/",
-      "note": "Keine auswertbare Zürcher Wohnung erkannt",
       "count": 0,
       "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://fgzzh.ch/freie-objekte/",
       "group": "Genossenschaften"
     },
     {
       "name": "Wogeno Zürich",
-      "url": "https://www.wogeno-zuerich.ch/genossenschaft/freie-wohnungen-und-objekte/",
-      "note": "Keine auswertbare Zürcher Wohnung erkannt",
       "count": 0,
       "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.wogeno-zuerich.ch/genossenschaft/freie-wohnungen-und-objekte/",
       "group": "Genossenschaften"
     },
     {
       "name": "Sunnige Hof",
-      "url": "https://sunnigehof.ch/siedlungen/freie-objekte/",
-      "note": "Unvollständig · HTTP 503",
       "count": 0,
-      "pages": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://sunnigehof.ch/siedlungen/freie-objekte/",
       "group": "Genossenschaften"
     },
     {
       "name": "BAGESTRA",
-      "url": "https://www.bagestra.ch/objekte/index.php",
-      "note": "Keine auswertbare Zürcher Wohnung erkannt",
       "count": 0,
       "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.bagestra.ch/objekte/index.php",
       "group": "Genossenschaften"
     },
     {
       "name": "BG Oberstrass",
-      "url": "https://www.bgoberstrass.ch/vermietung",
-      "note": "Keine freien Wohnungen gemeldet",
       "count": 0,
       "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.bgoberstrass.ch/vermietung",
       "group": "Genossenschaften"
     },
     {
       "name": "BG Linth-Escher",
-      "url": "https://www.linthescher.ch/vermietung/wohnungen",
-      "note": "Keine freien Wohnungen gemeldet",
       "count": 0,
       "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.linthescher.ch/vermietung/wohnungen",
       "group": "Genossenschaften"
     },
     {
       "name": "Vitasana",
-      "url": "https://www.vitasana.ch/wohnungen/",
-      "note": "Unvollständig · HTTP 503",
       "count": 0,
-      "pages": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.vitasana.ch/wohnungen/",
       "group": "Genossenschaften"
     },
     {
       "name": "GB Selbsthilfe",
-      "url": "https://gb-selbsthilfe.ch/siedlungen/mietobjekte/",
-      "note": "Keine freien Wohnungen gemeldet",
       "count": 0,
       "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://gb-selbsthilfe.ch/siedlungen/mietobjekte/",
       "group": "Genossenschaften"
     },
     {
       "name": "Wohnschaft",
-      "url": "https://wohnschaft.ch/stadt/zuerich",
-      "note": "Öffentliche Karten der Stadt Zürich",
       "count": 0,
       "pages": 1,
+      "note": "Öffentliche Karten der Stadt Zürich",
+      "url": "https://wohnschaft.ch/stadt/zuerich",
       "group": "Weitere Wohnungsangebote"
     },
     {
       "name": "Genossenschaffen",
-      "url": "https://www.genossenschaffen.ch/wohnungen",
-      "note": "Öffentliche Eckdaten · Direktlinks im Abo",
       "count": 0,
       "pages": 1,
+      "note": "Öffentliche Eckdaten · Direktlinks im Abo",
+      "url": "https://www.genossenschaffen.ch/wohnungen",
       "group": "Weitere Wohnungsangebote"
     },
     {
       "name": "Stiftung PWG",
-      "url": "https://www.pwg.ch/liegenschaften/zu-vermieten",
-      "note": "Wohnungen ohne Nebenobjekte",
       "count": 0,
       "pages": 1,
+      "note": "Wohnungen ohne Nebenobjekte",
+      "url": "https://www.pwg.ch/liegenschaften/zu-vermieten",
       "group": "Weitere Wohnungsangebote"
     },
     {
       "name": "Stadt Zürich",
-      "url": "https://www.vermietungen.stadt-zuerich.ch/publication/apartment/",
-      "note": "Unvollständig · HTTP 503",
       "count": 0,
       "pages": 0,
+      "note": "Abruf fehlgeschlagen",
+      "url": "https://www.vermietungen.stadt-zuerich.ch/publication/apartment/",
       "group": "Weitere Wohnungsangebote"
     }
   ],
@@ -212,28 +212,6 @@
       "seen": "2026-12-26T12:41:49+00:00"
     },
     {
-      "url": "https://www.homegate.ch/mieten/4003609473",
-      "source": "Home",
-      "address": "Rautihalde 28",
-      "rooms": 5.5,
-      "area": 142.0,
-      "price": 3490,
-      "note": "Brutto prüfen",
-      "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-26T12:41:49+00:00"
-    },
-    {
-      "url": "https://www.homegate.ch/mieten/4003690387",
-      "source": "Home",
-      "address": "Hagenholzstr. 94",
-      "rooms": 5.5,
-      "area": 148.0,
-      "price": 3700,
-      "note": "Brutto prüfen",
-      "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-26T12:41:49+00:00"
-    },
-    {
       "url": "https://www.homegate.ch/mieten/4003717514",
       "source": "Home",
       "address": "Hagenholzstrasse 86",
@@ -265,6 +243,28 @@
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:54:29+00:00",
       "seen": "2026-12-26T12:41:49+00:00"
+    },
+    {
+      "url": "https://www.homegate.ch/mieten/4003609473",
+      "source": "Home",
+      "address": "Rautihalde 28",
+      "rooms": 5.5,
+      "area": 142.0,
+      "price": 3490,
+      "note": "Brutto prüfen",
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-26T15:46:59+00:00"
+    },
+    {
+      "url": "https://www.homegate.ch/mieten/4003690387",
+      "source": "Home",
+      "address": "Hagenholzstr. 94",
+      "rooms": 5.5,
+      "area": 148.0,
+      "price": 3700,
+      "note": "Brutto prüfen",
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-26T15:46:59+00:00"
     }
   ]
 }
