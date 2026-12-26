@@ -6,14 +6,16 @@ Die Suche erfasst Mietwohnungen in der Stadt Zürich mit **mindestens 5 Zimmern,
 
 ## Betrieb
 
-GitHub Actions prüft täglich um 07:15, 13:15 und 19:15 Uhr (Europe/Zurich) alle zehn konfigurierten Quellen. GitHub kann den Start verzögern. Bei einem manuellen Start über Run workflow wird sofort gesammelt. Ein Push der App oder des Workflows prüft die Quellen mit reduziertem Seitenumfang. GitHub Pages veröffentlicht den Branch gh-pages aus dem Stammverzeichnis. Dessen index.html lädt die aktuellen Daten direkt aus main über raw.githubusercontent.com. Bei Änderungen an docs/index.html die Oberfläche auch nach gh-pages übernehmen und die absolute Adresse für flats.json beibehalten.
+GitHub Actions prüft täglich um 07:15, 13:15 und 19:15 Uhr (Europe/Zurich) 46 konfigurierte Quellen (19 Immobilienportale und Verwaltungen, 23 Genossenschaften und 4 weitere Anbieter). GitHub kann den Start verzögern. Bei einem manuellen Start über Run workflow wird sofort gesammelt. Ein Push der App oder des Workflows prüft die Quellen mit reduziertem Seitenumfang. GitHub Pages veröffentlicht den Branch gh-pages aus dem Stammverzeichnis. Dessen index.html lädt die aktuellen Daten direkt aus main über raw.githubusercontent.com. Bei Änderungen an docs/index.html die Oberfläche auch nach gh-pages übernehmen und die absolute Adresse für flats.json beibehalten.
 
 Die statische App liegt in `docs/`. Der Workflow aktualisiert nur `docs/flats.json` mit gefilterten öffentlichen Inseratedaten und Quellenstatus. Ältere Stände bleiben in der Git-Historie. Die Merkliste liegt im lokalen Browser. Importdateien und das vollständige Archiv bleiben lokal.
 
 ## Abdeckung
 
 - Flatfox liefert landesweite Seiten. Pro planmässigem Lauf werden bis zu 12 Seiten vom Listenende und 20 wechselnde ältere Seiten geprüft. Die Reihenfolge kann sich ändern.
-- Home.ch und Alle-Immobilien prüfen in geplanten Läufen die ersten drei Seiten mit den vom Anbieter vorgesehenen Wartezeiten. Das kann rund 20 Minuten dauern. Bei Home.ch dient die auf die Stadt eingeschränkte Suche als Ortsnachweis, wenn nur die Strasse vorliegt. Bei den übrigen Quellen wird zusätzlich eine Zürcher Ortsangabe mit PLZ verlangt.
+- Home.ch und Alle-Immobilien prüfen in geplanten Läufen die ersten drei Seiten mit den vom Anbieter vorgesehenen Wartezeiten. Das kann rund 20 Minuten dauern. Bei Home.ch dient die auf die Stadt eingeschränkte Suche als Ortsnachweis, wenn nur die Strasse vorliegt. Rentumo muss in der Ortsangabe genau Zürich sowie eine erkennbare Strasse mit Hausnummer im Inserat liefern. Bei den übrigen Quellen wird zusätzlich eine Zürcher Ortsangabe mit PLZ verlangt.
+- ImmoStreet liefert bis zu drei Seiten mit direkten Inseratelinks. Gleiche Links werden ohne Trackingparameter zusammengeführt. Die App zeigt die beteiligten Portale und zählt pro Portal die auch anderswo gefundenen Links vor dem Filter. Eine erkennbare Befristung auf einem Portal schliesst den Link im gesamten Lauf aus.
+- Bei regulären Läufen werden bis zu sieben Seiten Lookmove, sechs UrbanHome, fünf iCasa sowie je drei Rentumo und Rentola geprüft. Rentola erfordert eine Bestätigung der Zimmerzahl im Link. Der Zugriff auf Kontaktdaten kann ein Abo erfordern. ImmoMailing, Walde und Regimo Zürich werden auf der ersten Seite geprüft.
 - Die weiteren Portale liefern jeweils die erste Suchseite. ImmoYou verlinkt die Suchseite, Einträge ohne Erstellungsdatum oder älter als 90 Tage werden verworfen. Bei Homegate, ImmoScout24, Comparis, Newhome, RealAdvisor und Immobilier.ch können Abruf oder Auswertung scheitern. Der Quellenstatus zählt auswertbare Inserate vor dem Kriterienfilter. Die App umgeht keine Sperren.
 - 48 Stunden nach der letzten Sichtung verschwinden Einträge aus der Anzeige. Eine frühere Sichtung garantiert keine Verfügbarkeit. Der Filter entfernt ein erneut gesehenes Angebot sofort, wenn es die Kriterien nicht mehr erfüllt. Ähnliche Anzeigen mit übereinstimmender Strasse, Hausnummer, Fläche, Zimmerzahl und Miete werden gruppiert.
 
@@ -40,7 +42,7 @@ Erkannte Befristungen und Zwischenmieten werden ausgeschlossen. Wenn eine Befris
 
 ## Genossenschaften und weitere Quellen
 
-Zusätzlich zu den zehn Portalen prüft jeder Lauf 13 Seiten in coops.py. Neun davon sind Genossenschaften (ABZ, FGZ, Wogeno Zürich, Sunnige Hof, BAGESTRA, BG Oberstrass, BG Linth-Escher, Vitasana und GB Selbsthilfe). Wohnschaft, Genossenschaffen, die Stiftung PWG und die Stadt Zürich ergänzen die Suche. Bei Flatfox markiert der Anbietername erkennbare Genossenschaften.
+Die Datei coops.py enthält 27 Quellen, darunter 23 direkte Genossenschaftsseiten. Wohnschaft, Genossenschaffen, die Stiftung PWG und die Stadt Zürich ergänzen die Suche. Bei Flatfox markiert der Anbietername erkennbare Genossenschaften.
 
 Die App verlinkt die Quellen mit ihrem letzten Abrufstatus. Wohnschaft wird auf der Stadtseite nach öffentlichen Inseraten durchsucht. Bei Genossenschaffen sind nur sichtbare Eckdaten berücksichtigt. Als offline markierte Objekte werden verworfen. Der Anbieter kann für den Direktlink ein Abo verlangen. Bei mehreren Wohnungen auf einer Anbieterübersicht führt der Link zur Übersicht. Bei der PWG fallen Nebenobjekte und Gewerbe weg.
 

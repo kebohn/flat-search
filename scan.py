@@ -6,11 +6,12 @@ from urllib.parse import urljoin, urlsplit
 from concurrent.futures import ThreadPoolExecutor
 import requests
 import coops
+import extra
 from portals import PATHS, cards, imports
 from bs4 import BeautifulSoup
 from protego import Protego
 
-sources = {**json.loads(Path("sources.json").read_text()), **coops.URLS}
+sources = {**json.loads(Path("sources.json").read_text()), **extra.URLS, **coops.URLS}
 agent = "WohnRadar/1.0"
 limit = int(os.getenv("MAX_CHF", "4000"))
 pages = int(os.getenv("PAGES", "12"))
@@ -107,6 +108,9 @@ def parse(n, url, raw):
                 yield entry
         return
     soup = BeautifulSoup(raw, "html.parser")
+    if n in extra.URLS:
+        yield from extra.parse(n, soup, row)
+        return
     if n in PATHS:
         yield from cards(n, url, soup, row)
         return
@@ -192,6 +196,20 @@ def scan(n):
                 raise ValueError("Fremde Domain")
             r = client.get(u, timeout=18, allow_redirects=False)
 
+            if urlsplit(u).path == "/robots.txt":
+                for _ in range(3):
+                    if (
+                        r.status_code not in (301, 302, 303, 307, 308)
+                        or not r.is_redirect
+                    ):
+                        break
+                    target = urljoin(r.url, r.headers["Location"])
+                    if (
+                        urlsplit(target).scheme != "https"
+                        or urlsplit(target).netloc != urlsplit(url).netloc
+                    ):
+                        raise ValueError("Fremde Domain")
+                    r = client.get(target, timeout=18, allow_redirects=False)
             if r.status_code == 404 and urlsplit(u).path == "/robots.txt":
                 return ""
             if r.status_code != 200:
@@ -227,6 +245,9 @@ def scan(n):
         else:
             urls = [url]
             status = "Erste Seite"
+            if n in extra.URLS:
+                urls = extra.page_urls(n, bool(os.getenv("BACKFILL")))
+                status = f"Seiten 1–{len(urls)}" if len(urls) > 1 else "Erste Seite"
             if n in ("Home", "Alle") and os.getenv("BACKFILL"):
                 urls = [url, url + "?pageNum=2", url + "?pageNum=3"]
                 status = "Seiten 1–3"
@@ -296,6 +317,8 @@ def matches(r):
     ):
         return False
     # Home.ch supplies street-only addresses on the city-specific results page.
+    if r["Quelle"] == "Rentumo" and address.endswith(", Zürich"):
+        return True
     if r["Quelle"] == "Home" and not re.search(r"\b\d{4}\b", address):
         return True
     return bool(re.search(r"\b80\d\d\s+Z(?:ü|ue|u)rich\b", address, re.I))

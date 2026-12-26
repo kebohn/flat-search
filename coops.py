@@ -6,6 +6,20 @@ from urllib.parse import urljoin, urlsplit
 from bs4 import BeautifulSoup
 
 DIRECT = {
+    "BG Denzlerstrasse": "https://bdz.ch/vermietung/",
+    "BG Hagenbrünneli": "https://hagenbruenneli.ch/freie-objekte/",
+    "BG Letten": "https://www.bgl-zuerich.ch/vermietungen",
+    "BG Kleeweid": "https://www.kleeweid.ch/vermietung",
+    "BG Waidberg": "https://bg-waidberg.ch/wohnen-und-leben/freie-wohnungen/",
+    "BG Milchbuck": "https://www.milchbuck.ch/freie-wohnungen/",
+    "BG Sonnengarten": "https://bg-sonnengarten.ch/freie-wohnungen",
+    "BG Freiblick": "https://www.freiblick.ch/de/portrait/vermietung",
+    "BSZ Schönau": "https://www.bsz-schoenau.ch/vermietung/",
+    "BG Frohes Wohnen": "https://www.bgwohnen.ch/freie-wohnungen/",
+    "Bonlieu": "https://www.bonlieu.ch/der-bonlieuwohnbereich.html",
+    "BG Brunnenhof": "https://www.bgbrunnenhof.ch/dienstleistungen/vermietung/",
+    "Zum Korn": "https://www.zumkorn.ch/freie-objekte",
+    "BG Vrenelisgärtli": "https://vrenelisgaertli.ch/freie-wohnungen",
     "ABZ": "https://www.abz.ch/wohnen/mieten/",
     "FGZ": "https://fgzzh.ch/freie-objekte/",
     "Wogeno Zürich": "https://www.wogeno-zuerich.ch/genossenschaft/freie-wohnungen-und-objekte/",
@@ -31,7 +45,7 @@ ROOM = re.compile(
 SIZE = re.compile(r"(\d+(?:[,.]\d+)?)\s*m\s*[²2]\b", re.I)
 MONEY = re.compile(r"(?:CHF|Fr\.)\s*(\d{1,2}['’ .]\d{3}|\d{3,5})(?!\d)", re.I)
 EMPTY = re.compile(
-    "keine freien (?:Mietobjekte|Wohnungen)|keine freien Objekte|alle? unsere Wohnungen vermietet|keine (?:Wohnungen|Mietobjekte) frei",
+    "keine Objekte frei|keine Wohnungen verfügbar|alle Wohnungen vermietet|keine freien? (?:Mietobjekte|Wohnungen)|keine freien Objekte|alle? unsere Wohnungen vermietet|keine (?:Wohnungen|Mietobjekte) frei",
     re.I,
 )
 
@@ -171,7 +185,7 @@ def extract(n, html, row):
         "FGZ": ".wohnung, .objekt",
     }.get(n, "")
     blocks = root.select(
-        'article, tr, .listing, .apartment, .property, .mietobjekt, .wohnung, .objekt, .card, [itemtype$="/Apartment"]'
+        'article, tr, .listing, .apartment, .property, .mietobjekt, .wohnung, .objekt, .object, .card, [itemtype$="/Apartment"]'
         + (", " + selector if selector else "")
     )
     if not blocks:

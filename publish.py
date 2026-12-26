@@ -21,12 +21,21 @@ def public(results, previous, at):
         if "Befristet" in r["Hinweise"]
     }
     states = []
+    origins = {}
+    for name, rows, _, _ in results:
+        for link in rows:
+            origins.setdefault(link, []).append(name)
+            items.pop(link, None)
     for name, rows, status, count in results:
         note = status
         if status.startswith("Unvollständig"):
             code = re.search(r"HTTP \d{3}|robots.txt", status)
             note = code[0] if code else "Abruf fehlgeschlagen"
         states.append(dict(name=name, count=len(rows), pages=count, note=note))
+        if name not in coops.URLS:
+            states[-1].update(
+                url=scan.sources[name], overlap=sum(len(origins[k]) > 1 for k in rows)
+            )
         if name in coops.URLS:
             states[-1].update(
                 url=coops.URLS[name],
@@ -37,7 +46,6 @@ def public(results, previous, at):
                 ),
             )
         for link, r in rows.items():
-            items.pop(link, None)
             if link in excluded or not scan.matches(r) or "Import" in r["Hinweise"]:
                 continue
             host = urlsplit(link).hostname or ""
@@ -58,6 +66,7 @@ def public(results, previous, at):
             items[link] = dict(
                 url=link,
                 source=name,
+                providers=list(dict.fromkeys(origins[link])),
                 address=r["Adresse"][:95],
                 rooms=r["Zimmer"],
                 area=float(str(r["m2"]).replace(",", ".")),
