@@ -9,6 +9,7 @@ import scan
 import coops
 import rental_api
 import locations
+import listing_info
 
 
 def public(results, previous, at):
@@ -87,6 +88,7 @@ def save(results):
     previous = json.loads(path.read_text()) if path.exists() else {}
     feed = public(results, previous, datetime.now(timezone.utc))
     locations.locate(feed, previous)
+    listing_info.annotate(feed, previous, results, scan.fixed_term)
     path.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n")
     print(len(feed["items"]), "Angebote einschliesslich früherer Sichtungen")
     for s in feed["sources"]:

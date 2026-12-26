@@ -41,8 +41,10 @@ class NewSources(unittest.TestCase):
         self.assertFalse(
             scan.matches(self.parse("Rentumo", h.replace("Testweg 5", ""))[0])
         )
-        self.assertFalse(
-            self.parse("Rentumo", h.replace("Testweg", "Wohnungstausch Testweg"))
+        self.assertTrue(
+            self.parse("Rentumo", h.replace("Testweg", "Wohnungstausch Testweg"))[0][
+                "swap"
+            ]
         )
 
     def test_rentola(self):

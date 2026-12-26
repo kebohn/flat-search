@@ -89,7 +89,7 @@ def parse(n, s, row):
         if not link.path.strip("/") or re.search(r"[<>\s]", link.path):
             return
         if re.search(
-            r"\b(?:wohnungstausch|tauschwohnung|zum tausch|nur tausch|wg[- ]zimmer|mitbewohner|sublet for \d+ months)\b",
+            r"\b(?:wg[- ]zimmer|mitbewohner|sublet for \d+ months)\b",
             body,
             re.I,
         ):
@@ -121,7 +121,7 @@ def parse(n, s, row):
                 for i in a.select("li.item")
                 if i.select_one(".key")
             }
-            yield emit(
+            record = emit(
                 link["href"],
                 txt(a, ".location"),
                 fields.get("Zimmer"),
@@ -129,6 +129,9 @@ def parse(n, s, row):
                 amount(txt(a, ".price .amount")),
                 txt(a),
             )
+            if record:
+                record["_images"] = [img["src"] for img in a.select("img[src]")[:2]]
+                yield record
     elif n == "Lookmove":
         for a in s.select('a[href^="/de/angebot/mieten/"]'):
             t = txt(a)

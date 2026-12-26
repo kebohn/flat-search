@@ -3,6 +3,7 @@
 import os
 import re
 import requests
+import listing_info
 
 ENDPOINTS = {
     "Homegate": ("SCRAPPA_API_KEY", "https://scrappa.co/api/homegate/search"),
@@ -108,7 +109,7 @@ def listing(name, x, row):
         for k in ("title", "description", "property_type", "categories")
     )
     if re.search(
-        r"\b(?:einfamilienhaus|reihenhaus|doppelhaushälfte|familienhaus|villa|house|maison individuelle|wg[- ]zimmer|wohnungstausch|tauschwohnung|gewerberaum|bürofläche)\b",
+        r"\b(?:einfamilienhaus|reihenhaus|doppelhaushälfte|familienhaus|villa|house|maison individuelle|wg[- ]zimmer|gewerberaum|bürofläche)\b",
         str(x.get("title", ""))
         + " "
         + str(x.get("property_type", ""))
@@ -145,7 +146,9 @@ def listing(name, x, row):
                 rooms = number(m[1])
     if not all((price, rooms, area)):
         return
-    return row(name, link, addr, rooms, price, bool(gross), body, area)
+    return listing_info.enrich(
+        row(name, link, addr, rooms, price, bool(gross), body, area), x
+    )
 
 
 def decode(name, payload, row):

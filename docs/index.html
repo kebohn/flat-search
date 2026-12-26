@@ -24,6 +24,10 @@ a.badge{text-decoration:none}a.badge:hover,a.badge:focus-visible{text-decoration
 .mapPopup button+button{border-top:1px solid #dbe3de}.mapPopup span{display:block;font-size:12px;margin-top:3px}
 .locate{background:none;border:0;padding:5px 0;font-size:13px;font-weight:650;color:#075950;text-decoration:underline;text-underline-offset:3px}
 article:focus{outline:3px solid #178474;outline-offset:2px}
+.badge.place{background:#e4f2ef;color:#12564d}
+.badge.warning{background:#ffe8ca;color:#863a00}
+.badge.timing{background:#f2f2ef;color:#424b46;font-weight:550}
+@media(min-width:801px){article{grid-template-columns:minmax(280px,2.4fr) 1fr 1fr auto auto;gap:14px}}
 </style>
 <header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#126355" stroke-width="2.5"><path d="M3 15 16 4l13 11v13H3z"/><path d="M10 28V15h12v13M16 15v13"/></svg>Wohnungsradar</div><div class="row"><small id="stamp" role="status">Lade Ergebnisse …</small><button id="refresh" aria-label="Daten neu laden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1 6"/></svg></button></div></header>
 <main><section class="hero"><div class="kicker">Mietwohnungen</div><h1>Stadt Zürich</h1><div class="tags"><span>Ab 5 Zimmern</span><span>Ab 120 m²</span><span>Bis CHF 4’000</span></div>
@@ -74,7 +78,7 @@ article:focus{outline:3px solid #178474;outline-offset:2px}
 <a href="https://gbmz.ch/vermietungspraxis">GBMZ · Anmeldestatus</a>
 <a href="https://www.stadt-zuerich.ch/de/lebenslagen/wohnen/freie-wohnungen.html">Stadt Zürich · Ausschreibungen</a>
 </div></details>
-<footer>Suche täglich um 07:15, 13:15 und 19:15 Uhr Zürcher Zeit. Angebote bleiben nach der letzten Sichtung 48 Stunden sichtbar. Mietpreis, Nebenkosten und Verfügbarkeit beim Anbieter prüfen. Merkliste nur auf diesem Gerät.</footer>
+<footer>≈ bezeichnet die Lage der PLZ-Mitte. «Im Radar» zählt ab der ersten Sichtung. Bildhinweise und Mietbedingungen im Inserat prüfen. <a href="https://data.stadt-zuerich.ch/dataset/geo_statistische_quartiere">Quartiergrenzen der Stadt Zürich</a>. Suche täglich um 07:15, 13:15 und 19:15 Uhr Zürcher Zeit. Angebote bleiben nach der letzten Sichtung 48 Stunden sichtbar. Mietpreis, Nebenkosten und Verfügbarkeit beim Anbieter prüfen. Merkliste nur auf diesem Gerät.</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id), fmt=s=>new Date(s).toLocaleString('de-CH',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Zurich'}),chf=new Intl.NumberFormat('de-CH');
@@ -151,6 +155,36 @@ function focusLocation(r){
  markerFor.get(r.key)?.openPopup()
 }
 
+const localDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit'});
+function calendarDay(value){
+ return /^\d{4}-\d\d-\d\d$/.test(value)?value:localDay.format(new Date(value))
+}
+function ageTag(r){
+ const source=r.published?'Inseriert':r.portalSeen?'Beim Portal':'Im Radar';
+ const date=calendarDay(r.published||r.portalSeen||r.first);
+ const days=Math.round((Date.parse(calendarDay(Date.now()))-Date.parse(date))/86400000);
+ const age=days===0?'heute':days===1?'gestern':days>1?'vor '+days+' Tagen':date.split('-').reverse().join('.');
+ const label=source==='Inseriert'?source+' '+age:source+' seit '+(days>1?days+' Tagen':age);
+ const tag=el('span',label,'badge timing');
+ tag.title=source+' · '+date.split('-').reverse().join('.');
+ return tag
+}
+function infoTags(r){
+ const place=el('div','','badges'),time=el('div','','badges timingRow');
+ const rough=r.point?.kind==='zipcode'?'≈ ':'';
+ if(r.kreis){
+  place.append(el('span',rough+'Kreis '+r.kreis,'badge place'),el('span',rough+r.quartier,'badge place'));
+  if(rough)place.title='Ungefähre Zuordnung anhand der PLZ-Mitte'
+ }else place.append(el('span','Kreis und Quartier offen','badge timing'));
+ if(r.swap)place.append(el('span','Tauschwohnung','badge warning'));
+ else if(r.signals.has('swap'))place.append(el('span','Tausch möglich · Bildhinweis','badge warning'));
+ if(r.signals.has('temporary'))place.append(el('span','Evtl. befristet · Bildhinweis','badge warning'));
+ let when=r.moveIn||'offen';
+ if(/^\d{4}-/.test(when))when='ab '+when.split('-').reverse().join('.');
+ time.append(el('span','Bezug '+when,'badge timing'),ageTag(r));
+ return {place,time}
+}
+
 function render(){
  if(!feed)return;
  const groups=new Map();
@@ -159,9 +193,17 @@ function render(){
  if(Date.now()-Date.parse(r.seen)>48*3600000||r.area<120||r.rooms<5||!(r.price>0&&r.price<=4000)||!r.url.startsWith('https://'))continue;
  const street=r.address.split(',')[0].toLowerCase().replace('str.','strasse');
  const key=/[a-z] \d/.test(street)?[street,r.area,r.rooms,r.price].join('|'):r.url;
- if(!groups.has(key))groups.set(key,{...r,key,links:new Map(),coops:new Set()});
+ if(!groups.has(key))groups.set(key,{...r,key,signals:new Set(),links:new Map(),coops:new Set()});
  const group=groups.get(key);
- if(r.point&&(!group.point||group.point.kind==='zipcode'))group.point=r.point;
+ if(r.point&&(!group.point||group.point.kind==='zipcode')){
+  group.point=r.point;group.kreis=r.kreis;group.quartier=r.quartier
+ }
+ if(r.swap)group.swap=true;
+ for(const flag of Object.values(r.pictureCheck||{}).flat())group.signals.add(flag);
+ if(r.moveIn&&!group.moveIn)group.moveIn=r.moveIn;
+ for(const field of ['published','portalSeen','first']){
+  if(r[field]&&(!group[field]||r[field]<group[field]))group[field]=r[field]
+ }
  if(r.coop)group.coops.add(r.coop);
  for(const name of new Set([...(r.providers||[]),r.source])){
   if(!name)continue;
@@ -190,7 +232,9 @@ function render(){
   }
   badges.append(tag)
  }
- lead.append(el('h3',r.address),badges,el('small',r.seen===feed.updated?'Im letzten Lauf':'Gesehen '+fmt(r.seen)));
+ const {place,time}=infoTags(r);
+ lead.append(el('h3',r.address),place,time,badges);
+ if(r.seen!==feed.updated)lead.append(el('small','Zuletzt gesehen '+fmt(r.seen)));
  if(r.note)lead.append(el('div',r.note,'hint'));
  price.append(el('b','CHF '+chf.format(r.price),'price'),el('div','pro Monat','sub'));
  spec.append(el('div',r.rooms+' Zimmer'),el('div',r.area+' m²','sub'));

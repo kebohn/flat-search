@@ -385,7 +385,12 @@
         "lat": 47.340488,
         "lon": 8.53752,
         "kind": "zipcode"
-      }
+      },
+      "kreis": 2,
+      "quartier": "Wollishofen",
+      "moveIn": "sofort",
+      "published": "2026-10-04",
+      "swap": true
     },
     {
       "url": "https://flatfox.ch/en/flat/8004-zurich/86419439/",
@@ -401,7 +406,12 @@
         "lat": 47.378006,
         "lon": 8.52337,
         "kind": "zipcode"
-      }
+      },
+      "kreis": 4,
+      "quartier": "Langstrasse",
+      "moveIn": "sofort",
+      "published": "2026-10-05",
+      "swap": true
     },
     {
       "url": "https://flatfox.ch/en/flat/hagenholzstr-94-8050-zurich/86621709/",
@@ -420,14 +430,19 @@
         "lat": 47.413567,
         "lon": 8.558337,
         "kind": "address"
-      }
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "moveIn": "nach Vereinbarung",
+      "published": "2026-12-09"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003717749",
       "source": "Home",
       "providers": [
         "Homegate",
-        "Home"
+        "Home",
+        "ImmoStreet"
       ],
       "address": "Hagenholzstrasse 86",
       "rooms": 5.0,
@@ -440,6 +455,12 @@
         "lat": 47.414009,
         "lon": 8.557575,
         "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "pictureCheck": {
+        "11044a4e99fa3b901c9a": [],
+        "f71646374bdaceacef26": []
       }
     },
     {
@@ -447,7 +468,8 @@
       "source": "Home",
       "providers": [
         "Homegate",
-        "Home"
+        "Home",
+        "ImmoStreet"
       ],
       "address": "Hagenholzstrasse 86",
       "rooms": 5.5,
@@ -460,6 +482,12 @@
         "lat": 47.414009,
         "lon": 8.557575,
         "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "pictureCheck": {
+        "52f09b4c1e673780ff10": [],
+        "73a85b923feb76b46df9": []
       }
     },
     {
@@ -467,7 +495,8 @@
       "source": "Home",
       "providers": [
         "Homegate",
-        "Home"
+        "Home",
+        "ImmoStreet"
       ],
       "address": "Hagenholzstr. 94",
       "rooms": 5.5,
@@ -480,6 +509,12 @@
         "lat": 47.413567,
         "lon": 8.558337,
         "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "pictureCheck": {
+        "ada39f93d65883b6a35d": [],
+        "105b79e579a2eff98432": []
       }
     },
     {
@@ -487,7 +522,8 @@
       "source": "Home",
       "providers": [
         "Homegate",
-        "Home"
+        "Home",
+        "ImmoStreet"
       ],
       "address": "Regulastrasse 21B",
       "rooms": 5.5,
@@ -500,6 +536,12 @@
         "lat": 47.415367,
         "lon": 8.511477,
         "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Affoltern",
+      "pictureCheck": {
+        "6e3fce42d2c34939f797": [],
+        "536192c269b7788a2ca8": []
       }
     },
     {
@@ -507,7 +549,8 @@
       "source": "Home",
       "providers": [
         "Homegate",
-        "Home"
+        "Home",
+        "ImmoStreet"
       ],
       "address": "Militärstr. 105",
       "rooms": 5.5,
@@ -520,6 +563,12 @@
         "lat": 47.378925,
         "lon": 8.528816,
         "kind": "address"
+      },
+      "kreis": 4,
+      "quartier": "Langstrasse",
+      "pictureCheck": {
+        "655ba61f2ad78478d079": [],
+        "3720a35bdf9175fdbc4c": []
       }
     },
     {
@@ -527,7 +576,8 @@
       "source": "Home",
       "providers": [
         "Homegate",
-        "Home"
+        "Home",
+        "ImmoStreet"
       ],
       "address": "Hagenholzstrasse 94",
       "rooms": 5.5,
@@ -540,6 +590,12 @@
         "lat": 47.413567,
         "lon": 8.558337,
         "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "pictureCheck": {
+        "6625bfb56195184b4a0e": [],
+        "1cb83370821793892251": []
       }
     },
     {
@@ -547,7 +603,8 @@
       "source": "Home",
       "providers": [
         "Homegate",
-        "Home"
+        "Home",
+        "ImmoStreet"
       ],
       "address": "Rautihalde 28",
       "rooms": 5.5,
@@ -560,6 +617,13 @@
         "lat": 47.386993,
         "lon": 8.473866,
         "kind": "address"
+      },
+      "kreis": 9,
+      "quartier": "Altstetten",
+      "moveIn": "2027-02-01",
+      "pictureCheck": {
+        "1d8f64b51f533bcd1757": [],
+        "954dd5ff7ce419309122": []
       }
     },
     {
@@ -579,7 +643,9 @@
         "lat": 47.414009,
         "lon": 8.557575,
         "kind": "address"
-      }
+      },
+      "kreis": 11,
+      "quartier": "Seebach"
     },
     {
       "url": "https://www.immoscout24.ch/mieten/4003717514",
@@ -598,7 +664,9 @@
         "lat": 47.414009,
         "lon": 8.557575,
         "kind": "address"
-      }
+      },
+      "kreis": 11,
+      "quartier": "Seebach"
     },
     {
       "url": "https://www.immoscout24.ch/mieten/4003690387",
@@ -617,7 +685,9 @@
         "lat": 47.413567,
         "lon": 8.558337,
         "kind": "address"
-      }
+      },
+      "kreis": 11,
+      "quartier": "Seebach"
     },
     {
       "url": "https://www.immoscout24.ch/mieten/4003660179",
@@ -636,7 +706,9 @@
         "lat": 47.378925,
         "lon": 8.528816,
         "kind": "address"
-      }
+      },
+      "kreis": 4,
+      "quartier": "Langstrasse"
     },
     {
       "url": "https://www.immoscout24.ch/mieten/4003609473",
@@ -655,7 +727,9 @@
         "lat": 47.386993,
         "lon": 8.473866,
         "kind": "address"
-      }
+      },
+      "kreis": 9,
+      "quartier": "Altstetten"
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38639178",
@@ -674,7 +748,9 @@
         "lat": 47.414009,
         "lon": 8.557575,
         "kind": "address"
-      }
+      },
+      "kreis": 11,
+      "quartier": "Seebach"
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38609443",
@@ -693,7 +769,9 @@
         "lat": 47.378006,
         "lon": 8.52337,
         "kind": "zipcode"
-      }
+      },
+      "kreis": 4,
+      "quartier": "Langstrasse"
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38549510",
@@ -712,7 +790,9 @@
         "lat": 47.413567,
         "lon": 8.558337,
         "kind": "address"
-      }
+      },
+      "kreis": 11,
+      "quartier": "Seebach"
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38509009",
@@ -731,7 +811,9 @@
         "lat": 47.378925,
         "lon": 8.528816,
         "kind": "address"
-      }
+      },
+      "kreis": 4,
+      "quartier": "Langstrasse"
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38392074",
@@ -750,7 +832,9 @@
         "lat": 47.386993,
         "lon": 8.473866,
         "kind": "address"
-      }
+      },
+      "kreis": 9,
+      "quartier": "Altstetten"
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564838",
@@ -769,7 +853,9 @@
         "lat": 47.408718,
         "lon": 8.50045,
         "kind": "zipcode"
-      }
+      },
+      "kreis": 10,
+      "quartier": "Höngg"
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564961",
@@ -788,7 +874,9 @@
         "lat": 47.378006,
         "lon": 8.52337,
         "kind": "zipcode"
-      }
+      },
+      "kreis": 4,
+      "quartier": "Langstrasse"
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564966",
@@ -807,7 +895,9 @@
         "lat": 47.340488,
         "lon": 8.53752,
         "kind": "zipcode"
-      }
+      },
+      "kreis": 2,
+      "quartier": "Wollishofen"
     },
     {
       "url": "https://rentumo.ch/inserate/5-5-zimmer-122-m-1-stock-765892",
@@ -826,7 +916,9 @@
         "lat": 47.378925,
         "lon": 8.528816,
         "kind": "address"
-      }
+      },
+      "kreis": 4,
+      "quartier": "Langstrasse"
     },
     {
       "url": "https://rentumo.ch/inserate/5-zimmer-130-m-untergeschoss-689484",
@@ -845,7 +937,9 @@
         "lat": 47.370224,
         "lon": 8.563405,
         "kind": "address"
-      }
+      },
+      "kreis": 7,
+      "quartier": "Hottingen"
     },
     {
       "url": "https://rentumo.ch/inserate/5-5-zimmer-153-m-1-stock-649218",
@@ -864,7 +958,9 @@
         "lat": 47.356426,
         "lon": 8.560146,
         "kind": "address"
-      }
+      },
+      "kreis": 8,
+      "quartier": "Mühlebach"
     },
     {
       "url": "https://rentumo.ch/inserate/ihr-neues-zuhause-am-zuerichberg-682941",
@@ -883,7 +979,9 @@
         "lat": 47.370224,
         "lon": 8.563405,
         "kind": "address"
-      }
+      },
+      "kreis": 7,
+      "quartier": "Hottingen"
     }
   ]
 }

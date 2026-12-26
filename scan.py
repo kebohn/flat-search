@@ -6,6 +6,7 @@ from urllib.parse import urljoin, urlsplit
 from concurrent.futures import ThreadPoolExecutor
 import requests
 import coops
+import listing_info
 import extra
 from portals import PATHS, cards, imports
 from bs4 import BeautifulSoup
@@ -32,8 +33,8 @@ def fixed_term(text):
     )
     return bool(
         re.search(
-            r"\b(?:befrist\w*|zeitmiet\w*|zwischenmiet\w*|temporär\w*|temporaer\w*|temporary|temporarily|temporary housing|fixed[- ]term|short[- ]term|zeitlich (?:limitiert|begrenzt)|auf zeit|durée déterminée|temporaire|tempo determinato)\b"
-            r"|\b(?:mietdauer|mietende|mietzeit|mietvertrag|vermietung|vermieten|mieten|verfügbar|mietbar|verfügbar ab|ab|vom|von)\b.{0,55}?\bbis (?:zum |ende |mitte |anfang |max\. )?(?:\d|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)"
+            r"\b(?:befrist\w*|nur bis (?:ende |zum )?\d{1,2}\.\d{1,2}\.\d{4}|zeitmiet\w*|zwischenmiet\w*|temporär\w*|temporaer\w*|temporary|temporarily|temporary housing|fixed[- ]term|short[- ]term|zeitlich (?:limitiert|begrenzt)|auf zeit|durée déterminée|temporaire|tempo determinato)\b"
+            r"|\b(?:mietdauer|miete|mietende|mietzeit|mietvertrag|vermietung|vermieten|mieten|verfügbar|mietbar|verfügbar ab|ab|vom|von)\b.{0,55}?\bbis (?:zum |ende |mitte |anfang |max\. )?(?:\d|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)"
             r"|\b(?:nur|maximal|höchstens|für maximal|für genau) (?:für )?\d+ (?:monate|wochen|jahre)\b"
             r"|\bmietdauer\s*:?\s*\d{1,2} (?:monate|wochen|jahre)\b",
             text,
@@ -66,6 +67,7 @@ def row(n, url, address, rooms, price, gross=False, extra="", area=None):
         m2=area,
         Hinweise=", ".join(flags),
         Link=url,
+        **listing_info.details(extra),
     )
 
 
@@ -105,7 +107,7 @@ def parse(n, url, raw):
                     )
                 ):
                     entry["Genossenschaft"] = agency[:80]
-                yield entry
+                yield listing_info.enrich(entry, x)
         return
     soup = BeautifulSoup(raw, "html.parser")
     if n in extra.URLS:
@@ -142,7 +144,7 @@ def parse(n, url, raw):
                             + str(x.get("created_at") or "?")[:10]
                             + " · Aktualität prüfen"
                         )
-                        yield record
+                        yield listing_info.enrich(record, x)
         return
     for a in soup.select("a[href]"):
         link = urljoin(url, a["href"]).split("?")[0]
@@ -170,7 +172,7 @@ def parse(n, url, raw):
         address = addr[1] if addr else (a.find("p") or a).get_text(" ", strip=True)[:95]
         if n == "Alle" and not re.search(r"\b80\d\d Zürich\b", address):
             continue
-        yield row(
+        result = row(
             n,
             link,
             address,
@@ -180,6 +182,9 @@ def parse(n, url, raw):
             t,
             area[-1] if area else None,
         )
+        if result:
+            result["_images"] = [i["src"] for i in a.select("img[src]")[:2]]
+            yield result
 
 
 def scan(n):
