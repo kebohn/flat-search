@@ -6,7 +6,7 @@ Die Suche erfasst Mietwohnungen in der Stadt Zürich mit **mindestens 5 Zimmern,
 
 ## Betrieb
 
-GitHub Actions prüft täglich um 07:15, 13:15 und 19:15 Uhr (Europe/Zurich) 46 konfigurierte Quellen (19 Immobilienportale und Verwaltungen, 23 Genossenschaften und 4 weitere Anbieter). GitHub kann den Start verzögern. Bei einem manuellen Start über Run workflow wird sofort gesammelt. Ein Push der App oder des Workflows prüft die Quellen mit reduziertem Seitenumfang. GitHub Pages veröffentlicht den Branch gh-pages aus dem Stammverzeichnis. Dessen index.html lädt die aktuellen Daten direkt aus main über raw.githubusercontent.com. Bei Änderungen an docs/index.html die Oberfläche auch nach gh-pages übernehmen und die absolute Adresse für flats.json beibehalten.
+GitHub Actions prüft täglich um 07:15, 13:15 und 19:15 Uhr (Europe/Zurich) 54 konfigurierte Quellen (19 Immobilienportale und Verwaltungen, 23 Genossenschaften, 4 weitere Anbieter und 8 Neubauquellen). GitHub kann den Start verzögern. Bei einem manuellen Start über Run workflow wird sofort gesammelt. Ein Push der App oder des Workflows prüft die Quellen mit reduziertem Seitenumfang. GitHub Pages veröffentlicht den Branch gh-pages aus dem Stammverzeichnis. Dessen index.html lädt die aktuellen Daten direkt aus main über raw.githubusercontent.com. Bei Änderungen an docs/index.html die Oberfläche auch nach gh-pages übernehmen und die absolute Adresse für flats.json beibehalten.
 
 Die statische App liegt in `docs/`. Der Workflow aktualisiert nur `docs/flats.json` mit gefilterten öffentlichen Inseratedaten und Quellenstatus. Ältere Stände bleiben in der Git-Historie. Die Merkliste liegt im lokalen Browser. Importdateien und das vollständige Archiv bleiben lokal.
 
@@ -68,3 +68,11 @@ Die Lage-Tags verwenden die [statistischen Quartiere der Stadt Zürich](https://
 Die App unterscheidet das Publikationsdatum vom ersten Auftauchen beim Portal und der ersten Erfassung im Radar. Bei mehreren Quellen gilt das früheste bekannte Publikationsdatum. «Bezug offen» bedeutet, dass kein Termin erkannt wurde.
 
 Ausdrückliche Befristungen in den erfassten Angaben werden ausgefiltert. Tauschwohnungen bleiben mit einem Hinweis sichtbar. Die optionale OCR liest eingeblendete Schrift auf bis zu zwei zugänglichen Bildern pro Link und maximal 24 neuen Bildern pro Lauf. Sie verwendet Tesseract mit den Sprachdaten Deutsch und Englisch. Nur ausgewählte Bildserver werden abgefragt. Der Feed speichert Prüfsummen und erkannte Merkmale, keine Bilder oder Bildtexte. Treffer allein aus der Bilderkennung werden als unsicher gekennzeichnet. Ein fehlender Hinweis garantiert weder einen unbefristeten Vertrag noch eine Vermietung ohne Tausch.
+
+## Neubauprojekte
+
+Die [Projektansicht](https://kebohn.github.io/flat-search/#neubau) zeigt Mietprojekte in der Stadt Zürich mit angekündigten Wohnungen ab fünf Zimmern und einem voraussichtlichen Bezug in den kommenden zwei Jahren. Bei ungenauen Zeitangaben wird ein Projekt berücksichtigt, sobald sich der genannte Zeitraum mit dem Suchfenster überschneidet. Etappen mit eigenem Wohnungsmix und Bezugstermin werden einzeln geprüft. Die Marker zeigen eine Orientierung im Gebiet. Vormerkungen sind keine Zusage einer freien Wohnung. Geschlossene Bewerbungsfenster stehen, soweit erkennbar, am Ende.
+
+Die Quellen in `projects.py` umfassen direkte Projektseiten, zwei Vorankündigungen auf Erstbezug und den Projektkatalog von Wohnmaulwurf. Dort können auch bisher unbekannte Zürcher Projekte mit passendem Zimmerangebot hinzukommen. Bei Ausfällen bleiben frühere Ergebnisse für höchstens sieben Tage als veraltet markiert. Die Abdeckung ist nicht vollständig. Ein Projekt kann auf mehreren Seiten vorkommen.
+
+Die Daten stehen in `projects` getrennt von `items`. Projekthinweise brauchen keine bestätigte Fläche oder Miete und lösen keinen Wohnungs-Push aus. Die bestehende Wohnungsliste behält ihre Filter und zeigt bei passenden Hinweisen den Neubau-Tag.

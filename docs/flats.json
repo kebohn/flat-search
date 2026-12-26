@@ -368,6 +368,70 @@
       "note": "Abruf fehlgeschlagen",
       "url": "https://www.vermietungen.stadt-zuerich.ch/publication/apartment/",
       "group": "Weitere Wohnungsangebote"
+    },
+    {
+      "name": "Letzigarten",
+      "url": "https://letzigarten.ch/",
+      "count": 1,
+      "group": "Neubau",
+      "pages": 1,
+      "note": "Projektseite geprüft"
+    },
+    {
+      "name": "Altwiesen",
+      "url": "https://www.altwiesen-schwamendingen.ch/projekt/gebaeude",
+      "count": 4,
+      "group": "Neubau",
+      "pages": 1,
+      "note": "Projektseite geprüft"
+    },
+    {
+      "name": "FGZ Grossalbis",
+      "url": "https://fgzzh.ch/vermietung-grossalbis/",
+      "count": 1,
+      "group": "Neubau",
+      "pages": 1,
+      "note": "Projektseite geprüft"
+    },
+    {
+      "name": "ABZ Koch",
+      "url": "https://www.abz-koch.ch/vermietung/ablauf/",
+      "count": 1,
+      "group": "Neubau",
+      "pages": 1,
+      "note": "Projektseite geprüft"
+    },
+    {
+      "name": "Birch Seebach",
+      "url": "https://www.birch-seebach.ch/wohnen/projekt",
+      "count": 1,
+      "group": "Neubau",
+      "pages": 1,
+      "note": "Projektseite geprüft"
+    },
+    {
+      "name": "Erstbezug · Schwamendingen",
+      "url": "https://www.erstbezug.ch/immobilie/haus/mieten/zuerich/neubau-neubau-mietwohnungen-in-zuerich-schwamendingen/",
+      "count": 1,
+      "group": "Neubau",
+      "pages": 1,
+      "note": "Projektseite geprüft"
+    },
+    {
+      "name": "Erstbezug · Affoltern",
+      "url": "https://www.erstbezug.ch/immobilie/haus/mieten/zuerich/neubau-neubau-mietwohnungen-in-zuerich-affoltern/",
+      "count": 1,
+      "group": "Neubau",
+      "pages": 1,
+      "note": "Projektseite geprüft"
+    },
+    {
+      "name": "Wohnmaulwurf · Neubauprojekte",
+      "url": "https://www.wohnmaulwurf.ch/neubauprojekte",
+      "count": 1,
+      "group": "Neubau",
+      "pages": 1,
+      "note": "Projektseite geprüft"
     }
   ],
   "items": [
@@ -982,6 +1046,250 @@
       },
       "kreis": 7,
       "quartier": "Hottingen"
+    }
+  ],
+  "projects": [
+    {
+      "key": "new:erst3",
+      "project": true,
+      "name": "Neubau Affoltern · 29 Wohnungen",
+      "address": "Affoltern",
+      "kreis": 11,
+      "source": "Erstbezug · Affoltern",
+      "url": "https://www.erstbezug.ch/immobilie/haus/mieten/zuerich/neubau-neubau-mietwohnungen-in-zuerich-affoltern/",
+      "when": "April 2027",
+      "start": "2027-04-01",
+      "end": "2027-04-30",
+      "roomLabel": "bis 5.5 Zimmer",
+      "note": "Vorvermarktung · Details teils im Abo",
+      "coop": "",
+      "closed": false,
+      "point": {
+        "kind": "district",
+        "lat": 47.420616,
+        "lon": 8.506743083169773
+      },
+      "checked": "2026-12-27"
+    },
+    {
+      "key": "new:erst1",
+      "project": true,
+      "name": "Neubau Schwamendingen · 23 Wohnungen",
+      "address": "Schwamendingen",
+      "kreis": 12,
+      "source": "Erstbezug · Schwamendingen",
+      "url": "https://www.erstbezug.ch/immobilie/haus/mieten/zuerich/neubau-neubau-mietwohnungen-in-zuerich-schwamendingen/",
+      "when": "April 2027",
+      "start": "2027-04-01",
+      "end": "2027-04-30",
+      "roomLabel": "bis 5.5 Zimmer",
+      "note": "Vorvermarktung · Details teils im Abo",
+      "coop": "",
+      "closed": false,
+      "point": {
+        "kind": "district",
+        "lat": 47.4007995,
+        "lon": 8.563590869972973
+      },
+      "checked": "2026-12-27"
+    },
+    {
+      "key": "new:letzi",
+      "project": true,
+      "name": "Letzigarten",
+      "address": "Altstetten",
+      "kreis": 9,
+      "source": "Letzigarten",
+      "url": "https://letzigarten.ch/",
+      "when": "Ende 2027",
+      "start": "2027-10-01",
+      "end": "2027-12-31",
+      "roomLabel": "bis 6.5 Zimmer",
+      "note": "Vormerkung · Bezug in Etappen",
+      "coop": "",
+      "closed": false,
+      "point": {
+        "kind": "district",
+        "lat": 47.3887335,
+        "lon": 8.47985322177029
+      },
+      "checked": "2026-12-27"
+    },
+    {
+      "key": "new:fgz",
+      "project": true,
+      "name": "Grossalbis",
+      "address": "Friesenberg",
+      "kreis": 3,
+      "source": "FGZ Grossalbis",
+      "url": "https://fgzzh.ch/vermietung-grossalbis/",
+      "when": "Dezember 2027",
+      "start": "2027-12-01",
+      "end": "2027-12-31",
+      "roomLabel": "bis 6.5 Zimmer",
+      "note": "Extern 1.–30. Juni 2027 nur bei Restangebot · Belegung prüfen",
+      "coop": "FGZ",
+      "closed": false,
+      "point": {
+        "kind": "district",
+        "lat": 47.3527905,
+        "lon": 8.504323422567603
+      },
+      "checked": "2026-12-27"
+    },
+    {
+      "key": "new:alt:4",
+      "project": true,
+      "name": "Altwiesen · Gebäude 4",
+      "address": "Hirzenbach",
+      "kreis": 12,
+      "source": "Altwiesen",
+      "url": "https://www.altwiesen-schwamendingen.ch/projekt/gebaeude",
+      "when": "2028",
+      "start": "2028-01-01",
+      "end": "2028-12-31",
+      "roomLabel": "bis 5.5 Zimmer",
+      "note": "Private Bauherrschaft",
+      "coop": "",
+      "closed": false,
+      "point": {
+        "kind": "district",
+        "lat": 47.397964,
+        "lon": 8.58562374996467
+      },
+      "checked": "2026-12-27"
+    },
+    {
+      "key": "new:alt:5",
+      "project": true,
+      "name": "Altwiesen · Gebäude 5",
+      "address": "Hirzenbach",
+      "kreis": 12,
+      "source": "Altwiesen",
+      "url": "https://www.altwiesen-schwamendingen.ch/projekt/gebaeude",
+      "when": "2028",
+      "start": "2028-01-01",
+      "end": "2028-12-31",
+      "roomLabel": "bis 5.5 Zimmer",
+      "note": "Habitat 8000 AG",
+      "coop": "",
+      "closed": false,
+      "point": {
+        "kind": "district",
+        "lat": 47.397964,
+        "lon": 8.58562374996467
+      },
+      "checked": "2026-12-27"
+    },
+    {
+      "key": "new:alt:1",
+      "project": true,
+      "name": "Altwiesen · Gebäude 1",
+      "address": "Hirzenbach",
+      "kreis": 12,
+      "source": "Altwiesen",
+      "url": "https://www.altwiesen-schwamendingen.ch/projekt/gebaeude",
+      "when": "Sommer 2028",
+      "start": "2028-06-01",
+      "end": "2028-08-31",
+      "roomLabel": "bis 6 Zimmer",
+      "note": "Stiftung Einfach Wohnen, Baurecht Stadt Zürich",
+      "coop": "",
+      "closed": false,
+      "point": {
+        "kind": "district",
+        "lat": 47.397964,
+        "lon": 8.58562374996467
+      },
+      "checked": "2026-12-27"
+    },
+    {
+      "key": "new:alt:7",
+      "project": true,
+      "name": "Altwiesen · Gebäude 7",
+      "address": "Hirzenbach",
+      "kreis": 12,
+      "source": "Altwiesen",
+      "url": "https://www.altwiesen-schwamendingen.ch/projekt/gebaeude",
+      "when": "Sommer 2028",
+      "start": "2028-06-01",
+      "end": "2028-08-31",
+      "roomLabel": "bis 6 Zimmer",
+      "note": "Stiftung Einfach Wohnen",
+      "coop": "",
+      "closed": false,
+      "point": {
+        "kind": "district",
+        "lat": 47.397964,
+        "lon": 8.58562374996467
+      },
+      "checked": "2026-12-27"
+    },
+    {
+      "key": "new:birch",
+      "project": true,
+      "name": "Birch Seebach Nord",
+      "address": "Seebach",
+      "kreis": 11,
+      "source": "Birch Seebach",
+      "url": "https://www.birch-seebach.ch/wohnen/projekt",
+      "when": "Anfang 2027",
+      "start": "2027-01-01",
+      "end": "2027-03-31",
+      "roomLabel": "bis 5.5 Zimmer",
+      "note": "Restangebot prüfen",
+      "coop": "Linth-Escher",
+      "closed": true,
+      "point": {
+        "kind": "district",
+        "lat": 47.422842,
+        "lon": 8.538142916560776
+      },
+      "checked": "2026-12-27"
+    },
+    {
+      "key": "new:abz",
+      "project": true,
+      "name": "Koch · ABZ",
+      "address": "Altstetten",
+      "kreis": 9,
+      "source": "ABZ Koch",
+      "url": "https://www.abz-koch.ch/vermietung/ablauf/",
+      "when": "Juni 2027",
+      "start": "2027-06-01",
+      "end": "2027-06-30",
+      "roomLabel": "bis 5.5 Zimmer",
+      "note": "Hochhaus · Zeilenbau früher",
+      "coop": "ABZ",
+      "closed": true,
+      "point": {
+        "kind": "district",
+        "lat": 47.3887335,
+        "lon": 8.47985322177029
+      },
+      "checked": "2026-12-27"
+    },
+    {
+      "key": "new:wohn:projekt-8ee48ce0-defa-4b2e-8cd0-316ddcd088ca",
+      "project": true,
+      "name": "Binzmühle, 2. Etappe",
+      "address": "Affoltern",
+      "kreis": 11,
+      "source": "Wohnmaulwurf · Neubauprojekte",
+      "url": "https://www.wohnmaulwurf.ch/neubauprojekte#projekt-8ee48ce0-defa-4b2e-8cd0-316ddcd088ca",
+      "when": "Ende 2027",
+      "start": "2027-10-01",
+      "end": "2027-12-31",
+      "roomLabel": "bis 5.5 Zimmer",
+      "note": "Bewerbungsfenster prüfen",
+      "coop": "Baugenossenschaft GISA",
+      "closed": true,
+      "point": {
+        "kind": "district",
+        "lat": 47.420616,
+        "lon": 8.506743083169773
+      },
+      "checked": "2026-12-27"
     }
   ]
 }

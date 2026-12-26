@@ -70,6 +70,15 @@ def details(text, x=None):
     x = x or {}
     t = " ".join(str(text).lower().split())
     result = {}
+    if (
+        x.get("is_new_building") is True
+        or x.get("new_building") is True
+        or re.search(
+            r"\b(?:neubauwohnung\w*|neubau|ersatzneubau|erstbezug im neubau)\b", t
+        )
+        and not re.search(r"\b(?:kein neubau|nach sanierung|neubau nebenan)\b", t)
+    ):
+        result["newBuild"] = True
     if swap(t) or x.get("is_swap") is True or x.get("is_exchange") is True:
         result["swap"] = True
     move = next(
@@ -197,7 +206,7 @@ def read_picture(url):
         return
 
 
-FIELDS = ("moveIn", "published", "portalSeen", "swap")
+FIELDS = ("newBuild", "moveIn", "published", "portalSeen", "swap")
 
 
 def annotate(feed, previous, results, fixed):
