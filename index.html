@@ -36,6 +36,14 @@ dialog{border:0;border-radius:18px;color:inherit;max-width:min(460px,94vw);paddi
 <h3>Weitere Bewerbungswege</h3>
 <p class="sub">Diese Links werden nicht separat vom Suchlauf geprüft.</p>
 <div class="other">
+<a href="https://www.sued-ost.ch/siedlungen/freie-wohnungen">Süd-Ost</a>
+<a href="https://www.baugenossenschaft-alpenblick.ch/freiewohnungen">BG Alpenblick</a>
+<a href="https://www.eigengrund.ch/objekte-mieten">Eigengrund</a>
+<a href="https://www.mbgz.ch/vermietung/">MBGZ</a>
+<a href="https://www.geho.ch/vermietung/">Hofgarten</a>
+<a href="https://bahoge.ch/vermietung/">Bahoge</a>
+<a href="https://www.graphis.ch/wohnungssuche/">Graphis</a>
+<a href="https://www.livit.ch/de/search/residential">Livit</a>
 <a href="https://www.mehralswohnen.ch/freie-objekte">Mehr als wohnen · Freie Objekte</a>
 <a href="https://www.bg-glattal.ch/vermietung">BG Glattal · Vermietung über Flatfox</a>
 <a href="https://www.homegate.ch/mieten/alle-mietinserate/trefferliste?a=asg&amp;l=neutral">ASIG · Homegate</a>
@@ -45,7 +53,7 @@ dialog{border:0;border-radius:18px;color:inherit;max-width:min(460px,94vw);paddi
 <a href="https://gbmz.ch/vermietungspraxis">GBMZ · Anmeldestatus</a>
 <a href="https://www.stadt-zuerich.ch/de/lebenslagen/wohnen/freie-wohnungen.html">Stadt Zürich · Ausschreibungen</a>
 </div></details>
-<details><summary id="summary">Quellen</summary><div id="sources"></div></details>
+<details><summary id="summary">Quellen</summary><p class="sub">Anzahl ausgelesener Inserate vor dem Filter. Gleiche Inseratelinks zählen als Überschneidung.</p><div id="sources"></div></details>
 <footer>Suche täglich um 07:15, 13:15 und 19:15 Uhr Zürcher Zeit. Angebote bleiben nach der letzten Sichtung 48 Stunden sichtbar. Mietpreis, Nebenkosten und Verfügbarkeit beim Anbieter prüfen. Merkliste nur auf diesem Gerät.</footer>
 </main>
 <script>
@@ -70,7 +78,7 @@ function render(){
  if(!items.length)list.append(el('div',only?'Keine gemerkten Angebote in der aktuellen Auswahl.':'Derzeit keine passenden Angebote in den auswertbaren Quellen.','empty'));
  for(const r of items){
  const card=el('article',''),lead=el('div','','lead'),price=el('div',''),spec=el('div','','spec'),a=el('a','Inserat','visit'),btn=el('button','','heart');
- lead.append(el('h3',r.address),el('small',r.source+' · '+(r.seen===feed.updated?'Im letzten Lauf':'Gesehen '+fmt(r.seen))));
+ lead.append(el('h3',r.address),el('small',(r.providers||[r.source]).join(' / ')+' · '+(r.seen===feed.updated?'Im letzten Lauf':'Gesehen '+fmt(r.seen))));
  if(r.coop)lead.prepend(el('div','Genossenschaft · '+r.coop,'coop'));
  if(r.note)lead.append(el('div',r.note,'hint'));
  price.append(el('b','CHF '+chf.format(r.price),'price'),el('div','pro Monat','sub'));
@@ -95,7 +103,7 @@ async function load(){
  for(const s of feed.sources){
   const d=el('div','','src'),name=el(s.url?'a':'b',s.name);
   if(s.url){name.href=s.url;name.target='_blank';name.rel='noopener noreferrer'}
-  const note=s.count?s.count+' Inserate · '+s.note:s.note;
+  const note=s.count?s.count+' Inserate'+(s.overlap?' · '+s.overlap+' auch auf anderen Portalen':'')+' · '+s.note:s.note;
   d.append(name,el('span',note,!s.pages?'stale':''));$(s.group?'coopSources':'sources').append(d)
  }
  render()
