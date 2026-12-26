@@ -1,65 +1,269 @@
 {
-  "updated": "2026-12-26T15:46:59+00:00",
+  "updated": "2026-12-26T16:39:47+00:00",
   "sources": [
     {
       "name": "Flatfox",
-      "count": 14,
+      "count": 15,
       "pages": 2,
-      "note": "Bis zu 200 von 37235 CH-Einträgen"
+      "note": "Bis zu 200 von 37230 CH-Einträgen",
+      "url": "https://flatfox.ch/api/v1/public-listing/?limit=100",
+      "overlap": 0
     },
     {
       "name": "Homegate",
       "count": 0,
       "pages": 0,
-      "note": "HTTP 403"
+      "note": "HTTP 403",
+      "url": "https://www.homegate.ch/mieten/wohnung/ort-zuerich/trefferliste?ac=5",
+      "overlap": 0
     },
     {
       "name": "ImmoScout24",
       "count": 0,
       "pages": 0,
-      "note": "HTTP 403"
+      "note": "HTTP 403",
+      "url": "https://www.immoscout24.ch/de/wohnung/mieten/ort-zuerich?nrf=5",
+      "overlap": 0
     },
     {
       "name": "Comparis",
       "count": 0,
       "pages": 0,
-      "note": "HTTP 403"
+      "note": "HTTP 403",
+      "url": "https://www.comparis.ch/immobilien/marktplatz/zuerich/wohnung/5-zimmer/mieten",
+      "overlap": 0
     },
     {
       "name": "Home",
       "count": 20,
       "pages": 1,
-      "note": "Seite 2 von 3 im Wechsel"
+      "note": "Seite 2 von 3 im Wechsel",
+      "url": "https://www.home.ch/de/mieten/wohnung/in-zuerich/zimmer-5.0-20.0",
+      "overlap": 0
     },
     {
       "name": "Immobilier",
       "count": 0,
       "pages": 0,
-      "note": "HTTP 202"
+      "note": "HTTP 202",
+      "url": "https://www.immobilier.ch/de/mieten/wohnung/zurich/zurich/seite-1",
+      "overlap": 0
     },
     {
       "name": "ImmoYou",
       "count": 24,
       "pages": 1,
-      "note": "Erste Seite · Link zur Suchseite"
+      "note": "Erste Seite · Link zur Suchseite",
+      "url": "https://www.immoyou.ch/wohnung-mieten-stadt-zurich",
+      "overlap": 0
     },
     {
       "name": "RealAdvisor",
       "count": 0,
       "pages": 0,
-      "note": "HTTP 403"
+      "note": "HTTP 403",
+      "url": "https://realadvisor.ch/de/wohnung-mieten/stadt-zurich",
+      "overlap": 0
     },
     {
       "name": "Alle",
       "count": 0,
       "pages": 0,
-      "note": "HTTP 403"
+      "note": "HTTP 403",
+      "url": "https://www.alle-immobilien.ch/de/mieten/wohnung/in-zuerich/zimmer-5.0-",
+      "overlap": 0
     },
     {
       "name": "Newhome",
       "count": 0,
       "pages": 1,
-      "note": "JavaScript erforderlich · keine auswertbaren Inserate"
+      "note": "JavaScript erforderlich · keine auswertbaren Inserate",
+      "url": "https://www.newhome.ch/de/mieten/suchen/wohnung/ort-zuerich/liste",
+      "overlap": 0
+    },
+    {
+      "name": "ImmoStreet",
+      "count": 0,
+      "pages": 0,
+      "note": "HTTP 403",
+      "url": "https://www.immostreet.ch/de/mieten/wohnung/in-zuerich/zimmer-5.0-",
+      "overlap": 0
+    },
+    {
+      "name": "Lookmove",
+      "count": 0,
+      "pages": 0,
+      "note": "HTTP 403",
+      "url": "https://www.lookmove.ch/de/immobilien/mieten/wohnung%2C1/zurich%2C203968",
+      "overlap": 0
+    },
+    {
+      "name": "UrbanHome",
+      "count": 18,
+      "pages": 1,
+      "note": "Erste Seite",
+      "url": "https://www.urbanhome.ch/suchen/mieten/wohnen/zh/zuerich",
+      "overlap": 0
+    },
+    {
+      "name": "iCasa",
+      "count": 2,
+      "pages": 1,
+      "note": "Erste Seite",
+      "url": "https://icasa.ch/mietangebote?geoid=ch-zurich-zurich-zurich",
+      "overlap": 0
+    },
+    {
+      "name": "Rentumo",
+      "count": 21,
+      "pages": 1,
+      "note": "Erste Seite",
+      "url": "https://rentumo.ch/miete-wohnung/zuerich-kanton-zuerich/5-zimmer",
+      "overlap": 0
+    },
+    {
+      "name": "Rentola",
+      "count": 0,
+      "pages": 1,
+      "note": "Erste Seite · keine auswertbaren Inserate",
+      "url": "https://rentola.ch/mieten/wohnung/5-schlafzimmer/zurich",
+      "overlap": 0
+    },
+    {
+      "name": "ImmoMailing",
+      "count": 4,
+      "pages": 1,
+      "note": "Erste Seite",
+      "url": "https://immomailing.ch/public/",
+      "overlap": 0
+    },
+    {
+      "name": "Walde",
+      "count": 2,
+      "pages": 1,
+      "note": "Erste Seite",
+      "url": "https://www.walde.ch/listing?objecttype=apartments&page=1&type=rent",
+      "overlap": 0
+    },
+    {
+      "name": "Regimo Zürich",
+      "count": 0,
+      "pages": 1,
+      "note": "Erste Seite · keine auswertbaren Inserate",
+      "url": "https://regimo-zuerich.ch/mieten/kaufen",
+      "overlap": 0
+    },
+    {
+      "name": "BG Denzlerstrasse",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://bdz.ch/vermietung/",
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "BG Hagenbrünneli",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://hagenbruenneli.ch/freie-objekte/",
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "BG Letten",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.bgl-zuerich.ch/vermietungen",
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "BG Kleeweid",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.kleeweid.ch/vermietung",
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "BG Waidberg",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://bg-waidberg.ch/wohnen-und-leben/freie-wohnungen/",
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "BG Milchbuck",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.milchbuck.ch/freie-wohnungen/",
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "BG Sonnengarten",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://bg-sonnengarten.ch/freie-wohnungen",
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "BG Freiblick",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.freiblick.ch/de/portrait/vermietung",
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "BSZ Schönau",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.bsz-schoenau.ch/vermietung/",
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "BG Frohes Wohnen",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.bgwohnen.ch/freie-wohnungen/",
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "Bonlieu",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.bonlieu.ch/der-bonlieuwohnbereich.html",
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "BG Brunnenhof",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.bgbrunnenhof.ch/dienstleistungen/vermietung/",
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "Zum Korn",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.zumkorn.ch/freie-objekte",
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "BG Vrenelisgärtli",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://vrenelisgaertli.ch/freie-wohnungen",
+      "group": "Genossenschaften"
     },
     {
       "name": "ABZ",
@@ -247,24 +451,30 @@
     {
       "url": "https://www.homegate.ch/mieten/4003609473",
       "source": "Home",
+      "providers": [
+        "Home"
+      ],
       "address": "Rautihalde 28",
       "rooms": 5.5,
       "area": 142.0,
       "price": 3490,
       "note": "Brutto prüfen",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-26T15:46:59+00:00"
+      "seen": "2026-12-26T16:39:47+00:00"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003690387",
       "source": "Home",
+      "providers": [
+        "Home"
+      ],
       "address": "Hagenholzstr. 94",
       "rooms": 5.5,
       "area": 148.0,
       "price": 3700,
       "note": "Brutto prüfen",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-26T15:46:59+00:00"
+      "seen": "2026-12-26T16:39:47+00:00"
     }
   ]
 }
