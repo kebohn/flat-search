@@ -7,7 +7,12 @@
 @media(max-width:580px){main,header{padding:0 14px}.hero{padding:22px 18px 106px;border-radius:16px}.hero>svg{height:115px;width:100%;opacity:1}.tags span{font-size:13px;padding:5px 8px}.tags{gap:4px}h1{margin:6px 0 14px}.tools>.row{width:100%;justify-content:space-between}article{padding:16px;grid-template-columns:1fr 1fr auto}.price,.spec{font-size:16px}a.visit{padding:10px 12px}.sub,small{font-size:13px}#stamp{max-width:108px;text-align:right;line-height:1.3}.brand{gap:5px;letter-spacing:-.7px}header{gap:4px}.src{align-items:flex-start}.src span:last-child{max-width:60%}}
 @media(max-width:370px){article{grid-template-columns:1fr auto}.lead{grid-column:1}.heart{grid-column:2}.visit{grid-column:1/-1}.brand svg{display:none}}
 dialog{border:0;border-radius:18px;color:inherit;max-width:min(460px,94vw);padding:24px}dialog::backdrop{background:#073f3e99}dialog button{margin:4px 0}#enablePush,#copyPush{background:#125950;color:white}#pushStatus{font-size:15px}#keyStep{padding:12px;background:#eef5ed;border-radius:12px;margin-top:12px}#keyStep p{margin:6px 0}.pushbar{display:flex;align-items:center;justify-content:space-between;margin:14px 0;gap:8px}.pushbar button{flex-shrink:0}.tools{margin-top:18px}
-.other{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:10px;padding-bottom:20px}.other a,.src a{font-size:14px;text-underline-offset:3px}.src>*{overflow-wrap:anywhere}#coops h3{margin-top:20px}.coop{font-size:13px;color:#09614b;font-weight:700;margin-bottom:4px}#coops[open] summary::after{content:'−'}#coops+details{border-top:0;margin-top:-26px}
+.other{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:10px;padding-bottom:20px}.other a,.src a{font-size:14px;text-underline-offset:3px}.src>*{overflow-wrap:anywhere}.badges{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:12px;padding:3px 9px;background:#edf2fa;color:#26476d;font-size:12px;font-weight:650;line-height:1.45;max-width:100%;overflow-wrap:anywhere}
+a.badge{text-decoration:none}a.badge:hover,a.badge:focus-visible{text-decoration:underline;background:#dce7f7}
+.badge.coop{background:#d9f4e3;color:#07563e}.badge.extra{background:#f3ecfd;color:#60448d}
+.src .sourceName{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}.src .sourceName .badge{max-width:100%;text-align:left}
+@media(max-width:580px){.src{display:grid;grid-template-columns:1fr;gap:4px}.src span:last-child{text-align:left;max-width:100%}}
 </style>
 <header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#126355" stroke-width="2.5"><path d="M3 15 16 4l13 11v13H3z"/><path d="M10 28V15h12v13M16 15v13"/></svg>Wohnungsradar</div><div class="row"><small id="stamp" role="status">Lade Ergebnisse …</small><button id="refresh" aria-label="Daten neu laden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1 6"/></svg></button></div></header>
 <main><section class="hero"><div class="kicker">Mietwohnungen</div><h1>Stadt Zürich</h1><div class="tags"><span>Ab 5 Zimmern</span><span>Ab 120 m²</span><span>Bis CHF 4’000</span></div>
@@ -31,9 +36,10 @@ dialog{border:0;border-radius:18px;color:inherit;max-width:min(460px,94vw);paddi
 </dialog>
 <section class="tools"><h2 id="title">Wohnungen</h2><div class="row"><button id="saved" aria-pressed="false">Gemerkt (0)</button><select id="order" aria-label="Sortierung"><option value="first">Neueste zuerst</option><option value="price">Günstigste zuerst</option><option value="area">Grösste zuerst</option></select></div></section>
 <div id="list" class="list" aria-live="polite"></div>
-<details id="coops"><summary id="coopTitle">Genossenschaften und Stiftungen</summary>
-<div id="coopSources"></div>
-<h3>Weitere Bewerbungswege</h3>
+<details><summary id="summary">Alle Quellen</summary>
+<p class="sub">Ausgelesene Inserate vor dem Filter. Gleiche Inseratelinks zählen als Überschneidung.</p>
+<div id="sources"></div></details>
+<details><summary>Weitere Bewerbungswege</summary>
 <p class="sub">Diese Links werden nicht separat vom Suchlauf geprüft.</p>
 <div class="other">
 <a href="https://www.sued-ost.ch/siedlungen/freie-wohnungen">Süd-Ost</a>
@@ -53,7 +59,6 @@ dialog{border:0;border-radius:18px;color:inherit;max-width:min(460px,94vw);paddi
 <a href="https://gbmz.ch/vermietungspraxis">GBMZ · Anmeldestatus</a>
 <a href="https://www.stadt-zuerich.ch/de/lebenslagen/wohnen/freie-wohnungen.html">Stadt Zürich · Ausschreibungen</a>
 </div></details>
-<details><summary id="summary">Quellen</summary><p class="sub">Anzahl ausgelesener Inserate vor dem Filter. Gleiche Inseratelinks zählen als Überschneidung.</p><div id="sources"></div></details>
 <footer>Suche täglich um 07:15, 13:15 und 19:15 Uhr Zürcher Zeit. Angebote bleiben nach der letzten Sichtung 48 Stunden sichtbar. Mietpreis, Nebenkosten und Verfügbarkeit beim Anbieter prüfen. Merkliste nur auf diesem Gerät.</footer>
 </main>
 <script>
@@ -61,15 +66,27 @@ const $=id=>document.getElementById(id), fmt=s=>new Date(s).toLocaleString('de-C
 let feed,only=false,stars=new Set();
 try{stars=new Set(JSON.parse(localStorage.getItem('flats')||'[]'))}catch{}
 function el(tag,txt,cls){const node=document.createElement(tag);node.textContent=txt;node.className=cls||'';return node}
+function platform(name){
+ return ({Home:'Home.ch',Alle:'Alle-Immobilien',Immobilier:'Immobilier.ch'})[name]||name
+}
 function render(){
  if(!feed)return;
- const rows=[],keys=new Set();
+ const groups=new Map();
+ const direct=new Set(feed.sources.filter(s=>s.group==='Genossenschaften').map(s=>s.name));
  for(const r of [...feed.items].sort((a,b)=>b.seen.localeCompare(a.seen))){
  if(Date.now()-Date.parse(r.seen)>48*3600000||r.area<120||r.rooms<5||!(r.price>0&&r.price<=4000)||!r.url.startsWith('https://'))continue;
  const street=r.address.split(',')[0].toLowerCase().replace('str.','strasse');
  const key=/[a-z] \d/.test(street)?[street,r.area,r.rooms,r.price].join('|'):r.url;
- if(!keys.has(key)){rows.push({...r,key});keys.add(key)}
+ if(!groups.has(key))groups.set(key,{...r,key,links:new Map(),coops:new Set()});
+ const group=groups.get(key);
+ if(r.coop)group.coops.add(r.coop);
+ for(const name of new Set([...(r.providers||[]),r.source])){
+  if(!name)continue;
+  if(direct.has(name))group.coops.add(name);
+  if(!group.links.has(name))group.links.set(name,r.url);
  }
+ }
+ const rows=[...groups.values()];
  $('saved').textContent='Gemerkt ('+rows.filter(r=>stars.has(r.key)).length+')';
  $('saved').setAttribute('aria-pressed',only);
  const order=$('order').value,items=rows.filter(r=>!only||stars.has(r.key)).sort((a,b)=>order==='price'?a.price-b.price:order==='area'?b.area-a.area:b.first.localeCompare(a.first)||a.price-b.price);
@@ -78,8 +95,18 @@ function render(){
  if(!items.length)list.append(el('div',only?'Keine gemerkten Angebote in der aktuellen Auswahl.':'Derzeit keine passenden Angebote in den auswertbaren Quellen.','empty'));
  for(const r of items){
  const card=el('article',''),lead=el('div','','lead'),price=el('div',''),spec=el('div','','spec'),a=el('a','Inserat','visit'),btn=el('button','','heart');
- lead.append(el('h3',r.address),el('small',(r.providers||[r.source]).join(' / ')+' · '+(r.seen===feed.updated?'Im letzten Lauf':'Gesehen '+fmt(r.seen))));
- if(r.coop)lead.prepend(el('div','Genossenschaft · '+r.coop,'coop'));
+ const badges=el('div','','badges');
+ if(r.coops.size)badges.append(el('span','Genossenschaft','badge coop'));
+ for(const name of new Set([...r.coops,...r.links.keys()])){
+  const url=r.links.get(name),label=platform(name);
+  const tag=el(url?'a':'span',label,r.coops.has(name)?'badge coop':'badge');
+  if(url){
+   tag.href=url;tag.target='_blank';tag.rel='noopener noreferrer';
+   tag.setAttribute('aria-label',label+' · '+r.address+' öffnen');
+  }
+  badges.append(tag)
+ }
+ lead.append(el('h3',r.address),badges,el('small',r.seen===feed.updated?'Im letzten Lauf':'Gesehen '+fmt(r.seen)));
  if(r.note)lead.append(el('div',r.note,'hint'));
  price.append(el('b','CHF '+chf.format(r.price),'price'),el('div','pro Monat','sub'));
  spec.append(el('div',r.rooms+' Zimmer'),el('div',r.area+' m²','sub'));
@@ -96,15 +123,15 @@ async function load(){
  const res=await fetch('./flats.json',{cache:'no-store'});if(!res.ok)throw Error();
  feed=await res.json();$('stamp').textContent='Stand '+fmt(feed.updated);
  $('stamp').className=Date.now()-Date.parse(feed.updated)>14*3600000?'stale':'';
- const portals=feed.sources.filter(s=>!s.group), special=feed.sources.filter(s=>s.group);
- $('summary').textContent='Immobilienportale · '+portals.filter(s=>s.count).length+' von '+portals.length+' mit Daten';
- $('coopTitle').textContent='Genossenschaften & weitere Anbieter ('+special.length+')';
- $('sources').replaceChildren();$('coopSources').replaceChildren();
- for(const s of feed.sources){
-  const d=el('div','','src'),name=el(s.url?'a':'b',s.name);
+ $('summary').textContent='Alle Quellen ('+feed.sources.length+')';
+ $('sources').replaceChildren();
+ for(const s of [...feed.sources].sort((a,b)=>a.name.localeCompare(b.name,'de-CH'))){
+  const d=el('div','','src'),name=el(s.url?'a':'b',platform(s.name));
   if(s.url){name.href=s.url;name.target='_blank';name.rel='noopener noreferrer'}
   const note=s.count?s.count+' Inserate'+(s.overlap?' · '+s.overlap+' auch auf anderen Portalen':'')+' · '+s.note:s.note;
-  d.append(name,el('span',note,!s.pages?'stale':''));$(s.group?'coopSources':'sources').append(d)
+  const heading=el('div','','sourceName'),coop=s.group==='Genossenschaften';
+  heading.append(name,el('span',coop?'Genossenschaft':s.group?'Weitere Anbieter':'Portal',coop?'badge coop':s.group?'badge extra':'badge'));
+  d.append(heading,el('span',note,!s.pages?'stale':''));$('sources').append(d)
  }
  render()
  }catch{$('stamp').textContent='Laden fehlgeschlagen';if(!feed)$('list').textContent='Bitte Daten erneut laden.'}
