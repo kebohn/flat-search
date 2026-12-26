@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 import scan
 import coops
 import rental_api
+import locations
 
 
 def public(results, previous, at):
@@ -85,6 +86,7 @@ def save(results):
     path = Path("docs/flats.json")
     previous = json.loads(path.read_text()) if path.exists() else {}
     feed = public(results, previous, datetime.now(timezone.utc))
+    locations.locate(feed, previous)
     path.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n")
     print(len(feed["items"]), "Angebote einschliesslich früherer Sichtungen")
     for s in feed["sources"]:

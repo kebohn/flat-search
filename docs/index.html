@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de-CH"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Wohnungsradar · Stadt Zürich</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f7f3;color:#143d39;font:16px/1.5 system-ui,sans-serif}main,header{max-width:1060px;margin:auto;padding:0 24px}header,.row,.tools,article,summary,.src{display:flex;align-items:center;justify-content:space-between;gap:14px}header{height:80px}b{font-weight:650}.brand{display:flex;align-items:center;gap:10px;letter-spacing:-.6px;font-size:20px;font-weight:750}.brand svg{width:32px}button,select,a{font:inherit;cursor:pointer;color:inherit}button,select{background:white;border:1px solid #d6dfdb;border-radius:10px;padding:10px 14px;font-size:14px}button:hover,select:hover{background:#e9f2eb}button[aria-pressed=true]{background:#d7efde;color:#164b3d}button svg{vertical-align:middle;width:19px;height:19px}small,.sub,footer{color:#526a66;font-size:14px}.hero{isolation:isolate;position:relative;background:#073f3e;color:white;border-radius:22px;overflow:hidden;padding:38px 36px}.hero>svg{position:absolute;right:0;bottom:0;width:60%;height:100%;z-index:-1}.kicker{text-transform:uppercase;letter-spacing:2px;color:#b3e8ce;font-size:13px;font-weight:650}h1{font-size:clamp(34px,5vw,54px);letter-spacing:-2px;line-height:1.1;margin:12px 0 24px}h2{font-size:22px;letter-spacing:-.7px;margin:0}h3{font-size:19px;letter-spacing:-.4px;margin:0 0 4px}.tags{display:flex;gap:7px;flex-wrap:wrap}.tags span{color:#ecfff9;background:#174f4d;border:1px solid #52817a;border-radius:100px;padding:6px 12px;font-size:14px}.tools{margin:32px 0 16px;flex-wrap:wrap}.row{gap:8px}.list{display:grid;gap:12px}article{border:1px solid #dbe3de;border-radius:16px;background:white;padding:22px;display:grid;grid-template-columns:1.55fr 1fr 1fr auto auto;gap:18px}article div{min-width:0;overflow-wrap:anywhere}.price{font-size:19px;letter-spacing:-.5px}.spec{font-weight:600}a.visit{padding:11px 17px;background:#125950;color:#fff;text-decoration:none;border-radius:10px;font-size:14px;font-weight:600;text-align:center}a.visit:hover{background:#073f3e}.heart{border:0;padding:10px}.heart[aria-pressed=true] svg{fill:currentColor}.heart[aria-pressed=true]{background:#e1f2e6}.hint{font-size:13px;color:#885422;margin-top:4px}details{margin:26px 0;border-block:1px solid #d4ddd8}summary{cursor:pointer;padding:18px 0;font-weight:650}summary::after{content:'+';font-size:22px}details[open] summary::after{content:'−'}.src{border-top:1px solid #e2e7e3;padding:10px 0;font-size:14px}.src span:last-child{text-align:right}.empty{padding:32px 16px;border-radius:16px;background:white;text-align:center}footer{padding-bottom:40px}#refresh{padding:8px 10px}.stale{color:#984015}select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23143d39' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center}
 @media(max-width:800px){article{grid-template-columns:1fr auto auto;gap:12px}.lead{grid-column:1/3}.heart{grid-row:1;grid-column:3}.hero>svg{opacity:.68}.tools{margin-top:23px}.tools>.row{flex-wrap:wrap}header{height:72px}.brand{font-size:17px}.brand svg{width:26px}}
@@ -13,6 +14,16 @@ a.badge{text-decoration:none}a.badge:hover,a.badge:focus-visible{text-decoration
 .badge.coop{background:#d9f4e3;color:#07563e}.badge.extra{background:#f3ecfd;color:#60448d}
 .src .sourceName{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}.src .sourceName .badge{max-width:100%;text-align:left}
 @media(max-width:580px){.src{display:grid;grid-template-columns:1fr;gap:4px}.src span:last-child{text-align:left;max-width:100%}}
+
+#mapBox{margin-bottom:20px}#map{height:clamp(305px,44vh,460px);border-radius:16px;isolation:isolate;z-index:0;background:#e6efeb}
+.mapMeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:8px 2px;font-size:12px;color:#47625d}
+.mapMeta a{margin-left:auto}.mapMeta b{color:#09614b}.mapMeta .rough{color:#934409}
+.mapDot{display:grid;place-items:center;background:#075950;border:3px solid white;border-radius:50%;color:white;box-shadow:0 2px 7px #183a3859;font:bold 15px system-ui}
+.mapDot span{background:white;border-radius:50%;width:9px;height:9px}.mapDot.approx{background:#a84b08;border-style:dashed}
+.mapPopup button{display:block;text-align:left;width:100%;border:0;padding:8px 4px;color:#143d39;font-size:13px}
+.mapPopup button+button{border-top:1px solid #dbe3de}.mapPopup span{display:block;font-size:12px;margin-top:3px}
+.locate{background:none;border:0;padding:5px 0;font-size:13px;font-weight:650;color:#075950;text-decoration:underline;text-underline-offset:3px}
+article:focus{outline:3px solid #178474;outline-offset:2px}
 </style>
 <header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#126355" stroke-width="2.5"><path d="M3 15 16 4l13 11v13H3z"/><path d="M10 28V15h12v13M16 15v13"/></svg>Wohnungsradar</div><div class="row"><small id="stamp" role="status">Lade Ergebnisse …</small><button id="refresh" aria-label="Daten neu laden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1 6"/></svg></button></div></header>
 <main><section class="hero"><div class="kicker">Mietwohnungen</div><h1>Stadt Zürich</h1><div class="tags"><span>Ab 5 Zimmern</span><span>Ab 120 m²</span><span>Bis CHF 4’000</span></div>
@@ -35,6 +46,10 @@ a.badge{text-decoration:none}a.badge:hover,a.badge:focus-visible{text-decoration
 <p><a href="https://github.com/kebohn/flat-search/actions/workflows/scan.yml" target="_blank" rel="noopener">Test über GitHub Actions</a> mit «Run workflow» und «Nur Push testen».</p>
 </dialog>
 <section class="tools"><h2 id="title">Wohnungen</h2><div class="row"><button id="saved" aria-pressed="false">Gemerkt (0)</button><select id="order" aria-label="Sortierung"><option value="first">Neueste zuerst</option><option value="price">Günstigste zuerst</option><option value="area">Grösste zuerst</option></select></div></section>
+<section id="mapBox" aria-label="Standorte der Wohnungen" hidden>
+<div id="map" aria-label="Interaktive Stadtkarte Zürich"></div>
+<div class="mapMeta"><span id="mapStatus"></span><b>● Adresse</b><b class="rough">≈ PLZ-Gebiet</b><a href="https://map.geo.admin.ch/" target="_blank" rel="noopener">Orte · geo.admin.ch</a></div>
+</section>
 <div id="list" class="list" aria-live="polite"></div>
 <details><summary id="summary">Alle Quellen</summary>
 <p class="sub">Ausgelesene Inserate vor dem Filter. Gleiche Inseratelinks zählen als Überschneidung.</p>
@@ -69,6 +84,73 @@ function el(tag,txt,cls){const node=document.createElement(tag);node.textContent
 function platform(name){
  return ({Home:'Home.ch',Alle:'Alle-Immobilien',Immobilier:'Immobilier.ch'})[name]||name
 }
+let cityMap, pins, lastItems=[], mapState='', mapFailed=false;
+const markerFor=new Map();
+function showLocations(items){
+ lastItems=items;
+ const mapped=items.filter(r=>r.point);
+ $('mapBox').hidden=!items.length;
+ $('mapStatus').textContent=mapped.length+' von '+items.length+' auf der Karte';
+ if(!window.L||!mapped.length){
+  $('map').hidden=true;
+  $('mapStatus').textContent=mapped.length?(mapFailed?'Karte nicht verfügbar':'Karte wird geladen …'):'Keine Standortangaben';
+  return
+ }
+ $('map').hidden=false;
+ if(!cityMap){
+  cityMap=L.map('map',{scrollWheelZoom:false,attributionControl:true}).setView([47.378,8.54],12);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+   maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(cityMap);
+  pins=L.layerGroup().addTo(cityMap);
+  cityMap.on('zoomend',drawPins);
+  new ResizeObserver(()=>cityMap.invalidateSize()).observe($('map'));
+ }
+ cityMap.invalidateSize();
+ const state=mapped.map(r=>r.key+r.point.lat+','+r.point.lon).sort().join(';');
+ if(state!==mapState){
+  mapState=state;
+  cityMap.fitBounds(mapped.map(r=>[r.point.lat,r.point.lon]),{padding:[32,32],maxZoom:14,animate:false})
+ }
+ drawPins()
+}
+function drawPins(){
+ pins.clearLayers();markerFor.clear();
+ const clusters=[];
+ for(const r of lastItems){
+  if(!r.point)continue;
+  const pos=L.latLng(r.point.lat,r.point.lon),px=cityMap.project(pos);
+  let cluster=clusters.find(c=>c.px.distanceTo(px)<38);
+  if(!cluster){cluster={pos,px,rows:[]};clusters.push(cluster)}
+  cluster.rows.push(r)
+ }
+ for(const {pos,rows} of clusters){
+  const approx=rows.every(r=>r.point.kind==='zipcode');
+  const title=rows.length===1?rows[0].address:rows.length+' Wohnungen';
+  const icon=L.divIcon({className:'mapDot'+(approx?' approx':''),iconSize:[34,34],
+   html:rows.length>1?String(rows.length):approx?'≈':'<span></span>'});
+  const marker=L.marker(pos,{icon,title,alt:title}).addTo(pins);
+  const popup=el('div','','mapPopup');
+  for(const r of rows){
+   markerFor.set(r.key,marker);
+   const link=el('button','');
+   link.append(el('b',r.address+(r.point.kind==='zipcode'?' · ca.':'')),el('span',r.rooms+' Zi. · '+r.area+' m² · CHF '+chf.format(r.price)+'  ↓'));
+   link.onclick=()=>{
+    const card=document.getElementById(r.cardId);
+    card.focus({preventScroll:true});card.scrollIntoView({block:'center',behavior:'smooth'})
+   };
+   popup.append(link)
+  }
+  marker.bindPopup(popup,{maxHeight:170,maxWidth:230,minWidth:180,autoPanPadding:[15,20]})
+ }
+}
+function focusLocation(r){
+ if(!cityMap)return;
+ $('map').scrollIntoView({block:'center',behavior:'smooth'});
+ cityMap.setView([r.point.lat,r.point.lon],r.point.kind==='zipcode'?13:16,{animate:false});
+ markerFor.get(r.key)?.openPopup()
+}
+
 function render(){
  if(!feed)return;
  const groups=new Map();
@@ -79,6 +161,7 @@ function render(){
  const key=/[a-z] \d/.test(street)?[street,r.area,r.rooms,r.price].join('|'):r.url;
  if(!groups.has(key))groups.set(key,{...r,key,links:new Map(),coops:new Set()});
  const group=groups.get(key);
+ if(r.point&&(!group.point||group.point.kind==='zipcode'))group.point=r.point;
  if(r.coop)group.coops.add(r.coop);
  for(const name of new Set([...(r.providers||[]),r.source])){
   if(!name)continue;
@@ -93,7 +176,8 @@ function render(){
  $('title').textContent=items.length+(items.length===1?' Wohnung':' Wohnungen');
  const list=$('list');list.replaceChildren();
  if(!items.length)list.append(el('div',only?'Keine gemerkten Angebote in der aktuellen Auswahl.':'Derzeit keine passenden Angebote in den auswertbaren Quellen.','empty'));
- for(const r of items){
+ for(const [i,r] of items.entries()){
+ r.cardId='flat-'+i;
  const card=el('article',''),lead=el('div','','lead'),price=el('div',''),spec=el('div','','spec'),a=el('a','Inserat','visit'),btn=el('button','','heart');
  const badges=el('div','','badges');
  if(r.coops.size)badges.append(el('span','Genossenschaft','badge coop'));
@@ -114,8 +198,14 @@ function render(){
  btn.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M12 21 3 12C-3 4 7-1 12 6 17-1 27 4 21 12Z"/></svg>';
  btn.setAttribute('aria-pressed',stars.has(r.key));btn.setAttribute('aria-label',r.address+' merken');
  btn.onclick=()=>{stars.has(r.key)?stars.delete(r.key):stars.add(r.key);try{localStorage.setItem('flats',JSON.stringify([...stars]))}catch{}render()};
+ card.id=r.cardId;card.tabIndex=-1;
+ if(r.point&&window.L){
+  const locate=el('button',r.point.kind==='zipcode'?'PLZ-Gebiet zeigen':'Auf Karte zeigen','locate');
+  locate.onclick=()=>focusLocation(r);lead.append(locate)
+ }
  card.append(lead,spec,price,a,btn);list.append(card)
  }
+ showLocations(items)
 }
 async function load(){
  $('refresh').disabled=true;
@@ -138,4 +228,6 @@ async function load(){
  finally{$('refresh').disabled=false}
 }
 $('order').onchange=render;$('saved').onclick=()=>{only=!only;render()};$('refresh').onclick=load;load();setInterval(load,900000);
-</script><script src="./alerts.js"></script></html>
+</script>
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" onload="render()" onerror="mapFailed=true;render()"></script>
+<script src="./alerts.js"></script></html>

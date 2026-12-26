@@ -380,7 +380,12 @@
       "price": 3950,
       "note": "Bedingungen prüfen",
       "first": "2026-12-26T12:41:49+00:00",
-      "seen": "2026-12-26T12:41:49+00:00"
+      "seen": "2026-12-26T12:41:49+00:00",
+      "point": {
+        "lat": 47.340488,
+        "lon": 8.53752,
+        "kind": "zipcode"
+      }
     },
     {
       "url": "https://flatfox.ch/en/flat/8004-zurich/86419439/",
@@ -391,7 +396,12 @@
       "price": 3400,
       "note": "Bedingungen prüfen",
       "first": "2026-12-26T12:41:49+00:00",
-      "seen": "2026-12-26T12:41:49+00:00"
+      "seen": "2026-12-26T12:41:49+00:00",
+      "point": {
+        "lat": 47.378006,
+        "lon": 8.52337,
+        "kind": "zipcode"
+      }
     },
     {
       "url": "https://flatfox.ch/en/flat/hagenholzstr-94-8050-zurich/86621709/",
@@ -405,7 +415,12 @@
       "price": 3700,
       "note": "",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.413567,
+        "lon": 8.558337,
+        "kind": "address"
+      }
     },
     {
       "url": "https://www.homegate.ch/mieten/4003717749",
@@ -420,7 +435,12 @@
       "price": 3503,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.414009,
+        "lon": 8.557575,
+        "kind": "address"
+      }
     },
     {
       "url": "https://www.homegate.ch/mieten/4003717514",
@@ -435,7 +455,12 @@
       "price": 3503,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.414009,
+        "lon": 8.557575,
+        "kind": "address"
+      }
     },
     {
       "url": "https://www.homegate.ch/mieten/4003690387",
@@ -450,7 +475,12 @@
       "price": 3700,
       "note": "Brutto prüfen",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.413567,
+        "lon": 8.558337,
+        "kind": "address"
+      }
     },
     {
       "url": "https://www.homegate.ch/mieten/4003677060",
@@ -465,7 +495,12 @@
       "price": 3950,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.415367,
+        "lon": 8.511477,
+        "kind": "address"
+      }
     },
     {
       "url": "https://www.homegate.ch/mieten/4003660179",
@@ -480,7 +515,12 @@
       "price": 3600,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.378925,
+        "lon": 8.528816,
+        "kind": "address"
+      }
     },
     {
       "url": "https://www.homegate.ch/mieten/4003637687",
@@ -495,7 +535,12 @@
       "price": 3507,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.413567,
+        "lon": 8.558337,
+        "kind": "address"
+      }
     },
     {
       "url": "https://www.homegate.ch/mieten/4003609473",
@@ -510,7 +555,12 @@
       "price": 3490,
       "note": "Brutto prüfen",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.386993,
+        "lon": 8.473866,
+        "kind": "address"
+      }
     },
     {
       "url": "https://www.immoscout24.ch/mieten/4003717749",
@@ -524,7 +574,12 @@
       "price": 3503,
       "note": "",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.414009,
+        "lon": 8.557575,
+        "kind": "address"
+      }
     },
     {
       "url": "https://www.immoscout24.ch/mieten/4003717514",
@@ -538,7 +593,12 @@
       "price": 3503,
       "note": "",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.414009,
+        "lon": 8.557575,
+        "kind": "address"
+      }
     },
     {
       "url": "https://www.immoscout24.ch/mieten/4003690387",
@@ -552,7 +612,12 @@
       "price": 3700,
       "note": "",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.413567,
+        "lon": 8.558337,
+        "kind": "address"
+      }
     },
     {
       "url": "https://www.immoscout24.ch/mieten/4003660179",
@@ -566,7 +631,12 @@
       "price": 3600,
       "note": "",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.378925,
+        "lon": 8.528816,
+        "kind": "address"
+      }
     },
     {
       "url": "https://www.immoscout24.ch/mieten/4003609473",
@@ -580,7 +650,12 @@
       "price": 3490,
       "note": "",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.386993,
+        "lon": 8.473866,
+        "kind": "address"
+      }
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38639178",
@@ -594,7 +669,12 @@
       "price": 3503,
       "note": "Brutto prüfen",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.414009,
+        "lon": 8.557575,
+        "kind": "address"
+      }
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38609443",
@@ -608,7 +688,12 @@
       "price": 2350,
       "note": "Brutto prüfen, Bedingungen prüfen",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.378006,
+        "lon": 8.52337,
+        "kind": "zipcode"
+      }
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38549510",
@@ -622,7 +707,12 @@
       "price": 3700,
       "note": "Brutto prüfen",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.413567,
+        "lon": 8.558337,
+        "kind": "address"
+      }
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38509009",
@@ -636,7 +726,12 @@
       "price": 3600,
       "note": "Brutto prüfen",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.378925,
+        "lon": 8.528816,
+        "kind": "address"
+      }
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38392074",
@@ -650,7 +745,12 @@
       "price": 3490,
       "note": "Brutto prüfen",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.386993,
+        "lon": 8.473866,
+        "kind": "address"
+      }
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564838",
@@ -664,7 +764,12 @@
       "price": 3896,
       "note": "Brutto prüfen",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.408718,
+        "lon": 8.50045,
+        "kind": "zipcode"
+      }
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564961",
@@ -678,7 +783,12 @@
       "price": 3400,
       "note": "Brutto prüfen, Bedingungen prüfen",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.378006,
+        "lon": 8.52337,
+        "kind": "zipcode"
+      }
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564966",
@@ -692,7 +802,12 @@
       "price": 3950,
       "note": "Brutto prüfen, Bedingungen prüfen",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.340488,
+        "lon": 8.53752,
+        "kind": "zipcode"
+      }
     },
     {
       "url": "https://rentumo.ch/inserate/5-5-zimmer-122-m-1-stock-765892",
@@ -706,7 +821,12 @@
       "price": 3310,
       "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.378925,
+        "lon": 8.528816,
+        "kind": "address"
+      }
     },
     {
       "url": "https://rentumo.ch/inserate/5-zimmer-130-m-untergeschoss-689484",
@@ -720,7 +840,12 @@
       "price": 3800,
       "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.370224,
+        "lon": 8.563405,
+        "kind": "address"
+      }
     },
     {
       "url": "https://rentumo.ch/inserate/5-5-zimmer-153-m-1-stock-649218",
@@ -734,7 +859,12 @@
       "price": 2200,
       "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.356426,
+        "lon": 8.560146,
+        "kind": "address"
+      }
     },
     {
       "url": "https://rentumo.ch/inserate/ihr-neues-zuhause-am-zuerichberg-682941",
@@ -748,7 +878,12 @@
       "price": 3800,
       "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00"
+      "seen": "2026-12-26T18:39:27+00:00",
+      "point": {
+        "lat": 47.370224,
+        "lon": 8.563405,
+        "kind": "address"
+      }
     }
   ]
 }
