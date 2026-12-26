@@ -31,6 +31,8 @@ jobs:
       - if: inputs.test_push != true
         name: Inserate sammeln und gefilterte Daten veröffentlichen
         env:
+          SCRAPPA_API_KEY: ${{ github.event_name == 'schedule' && github.run_attempt == '1' && secrets.SCRAPPA_API_KEY || '' }}
+          APISH_KEY: ${{ github.event_name == 'schedule' && github.run_attempt == '1' && secrets.APISH_KEY || '' }}
           BACKFILL: ${{ github.event_name != 'push' && '1' || '' }}
           PAGES: ${{ github.event_name == 'push' && '2' || '12' }}
         run: |

@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import scan
 import coops
+import rental_api
 
 
 def public(results, previous, at):
@@ -93,4 +94,11 @@ def save(results):
 if __name__ == "__main__":
     os.environ["PUBLIC_RUN"] = "1"
     with ThreadPoolExecutor(8) as pool:
-        save(list(pool.map(scan.scan, scan.sources)))
+        save(
+            list(
+                pool.map(
+                    lambda n: rental_api.collect(n, scan.row, scan.limit, scan.scan),
+                    scan.sources,
+                )
+            )
+        )

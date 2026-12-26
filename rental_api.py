@@ -1,0 +1,221 @@
+"""Optional server-side rental searches. One request per configured portal."""
+
+import os
+import re
+import requests
+
+ENDPOINTS = {
+    "Homegate": ("SCRAPPA_API_KEY", "https://scrappa.co/api/homegate/search"),
+    "ImmoScout24": ("SCRAPPA_API_KEY", "https://scrappa.co/api/immoscout24-ch/search"),
+    "Comparis": ("APISH_KEY", "https://api.api.sh/comparis/v1/search"),
+}
+
+
+def params(name, limit):
+    if name == "Comparis":
+        return dict(
+            location="Zürich",
+            deal="rent",
+            property_type="apartment",
+            rooms_min=5,
+            area_min=120,
+            price_max=limit,
+            sort="newest",
+            language="de",
+            page=1,
+        )
+    args = dict(
+        offer_type="rent", min_rooms=5, min_area=120, max_price=limit, page=1, size=50
+    )
+    if name == "Homegate":
+        return dict(args, location="city-zurich", sort="newest")
+    return dict(
+        args,
+        geo_tags="geo-city-zurich",
+        property_type="apartment",
+        language="de",
+        sort_by="date",
+        sort_direction="desc",
+    )
+
+
+def pick(obj, *fields):
+    if isinstance(obj, dict):
+        for k in fields:
+            if obj.get(k) is not None:
+                return obj[k]
+
+
+def number(v):
+    if isinstance(v, bool):
+        return None
+    t = str(v).replace("’", "").replace("'", "").replace(",", ".").strip()
+    if not re.fullmatch(r"\d{1,7}(?:\.\d+)?", t):
+        return None
+    return float(t)
+
+
+def address(x):
+    a = x.get("address") or x
+    if isinstance(a, str):
+        m = re.fullmatch(
+            r"(?:(.{1,82}?)\s*,?\s+)?(80\d\d)\s+Z(?:ü|ue|u)rich(?:,? (?:ZH|Schweiz|Switzerland))?",
+            a.strip(),
+            re.I,
+        )
+        if not m:
+            return
+        street, code = m.groups()
+    else:
+        city = pick(a, "locality", "city", "town", "municipality")
+        code = str(
+            pick(
+                a, "postal_code", "postcode", "zip_code", "zip", "postalCode", "zipCode"
+            )
+        )
+        if not re.fullmatch(r"Z(?:ü|ue|u)rich", str(city), re.I) or not re.fullmatch(
+            "80[0-9]{2}", code
+        ):
+            return
+        street = pick(a, "street", "street_address", "streetAddress")
+        house = pick(a, "house_number", "street_number", "houseNumber")
+        if street and house and not str(street).endswith(str(house)):
+            street = f"{street} {house}"
+    return (
+        (street.rstrip(",") + ", " if isinstance(street, str) and street else "")
+        + code
+        + " Zürich"
+    )
+
+
+def listing(name, x, row):
+    if not isinstance(x, dict) or x.get("offer_type", x.get("deal", "rent")) != "rent":
+        return
+    addr = address(x)
+    if not addr:
+        return
+    ident = str(pick(x, "id", "listing_id", "property_id"))
+    if not re.fullmatch(r"[0-9]{1,18}", ident):
+        return
+    # Construct only known public listing links. Never forward provider query strings.
+    link = {
+        "Homegate": "https://www.homegate.ch/mieten/",
+        "ImmoScout24": "https://www.immoscout24.ch/mieten/",
+        "Comparis": "https://www.comparis.ch/immobilien/marktplatz/details/show/",
+    }[name] + ident
+    body = " ".join(
+        str(x.get(k) or "")
+        for k in ("title", "description", "property_type", "categories")
+    )
+    if re.search(
+        r"\b(?:einfamilienhaus|reihenhaus|doppelhaushälfte|familienhaus|villa|house|maison individuelle|wg[- ]zimmer|wohnungstausch|tauschwohnung|gewerberaum|bürofläche)\b",
+        str(x.get("title", ""))
+        + " "
+        + str(x.get("property_type", ""))
+        + " "
+        + str(x.get("categories", "")),
+        re.I,
+    ):
+        return
+    if x.get("is_temporary") or x.get("fixed_term") or x.get("available_until"):
+        body += " befristet"
+    p = x.get("price")
+    if (pick(p, "currency") or x.get("currency") or "CHF") != "CHF":
+        return
+    if str(pick(p, "interval") or "MONTH").upper() not in ("MONTH", "MONTHLY"):
+        return
+    gross = number(pick(p, "gross", "gross_rent") or x.get("gross_rent"))
+    price = gross or number(
+        pick(p, "amount", "value", "number") if isinstance(p, dict) else p
+    )
+    area = number(
+        pick(x, "living_space", "area", "living_area", "area_m2", "living_space_m2")
+    )
+    rooms = number(pick(x, "rooms", "number_of_rooms", "room_count"))
+    if name == "Comparis":
+        facts = pick(x, "key_facts", "facts", "keyFacts")
+        rooms = rooms or number(pick(facts, "rooms", "number_of_rooms"))
+        if not rooms:
+            m = re.search(
+                r"(?<![\d.,])(\d{1,2}(?:[.,]\d)?)\s*[- ]?\s*(?:Zimmer|Zi\.|rooms)",
+                str(facts) + " " + str(x.get("title", "")),
+                re.I,
+            )
+            if m:
+                rooms = number(m[1])
+    if not all((price, rooms, area)):
+        return
+    return row(name, link, addr, rooms, price, bool(gross), body, area)
+
+
+def decode(name, payload, row):
+    if (
+        not isinstance(payload, dict)
+        or payload.get("success") is False
+        or payload.get("error")
+    ):
+        raise ValueError
+    data = payload.get("data", payload)
+    entries = (
+        data
+        if isinstance(data, list)
+        else pick(data, "results", "listings", "properties", "items", "offers")
+    )
+    if not isinstance(entries, list):
+        raise ValueError
+    rows = {}
+    for x in entries:
+        r = listing(name, x, row)
+        if r:
+            rows[r["Link"]] = r
+    more = (
+        pick(pick(data, "pagination"), "has_more")
+        or pick(data, "next_page")
+        or payload.get("next_page")
+    )
+    note = "Seite 1" + (" · weitere Seiten vorhanden" if more else "")
+    if entries and not rows:
+        note += " · keine auswertbaren Inserate"
+    return rows, note
+
+
+def collect(name, row, limit, fallback):
+    if name not in ENDPOINTS:
+        return fallback(name)
+    secret, url = ENDPOINTS[name]
+    key = os.getenv(secret, "").strip()
+    provider = "API.SH" if name == "Comparis" else "Scrappa"
+    issue = (
+        "nur im Zeitplan"
+        if os.getenv("GITHUB_ACTIONS")
+        and (
+            os.getenv("GITHUB_EVENT_NAME") != "schedule"
+            or os.getenv("GITHUB_RUN_ATTEMPT") != "1"
+        )
+        else "kein Schlüssel"
+    )
+    if key:
+        try:
+            resp = requests.get(
+                url,
+                params=params(name, limit),
+                headers={"x-api-key": key},
+                timeout=(6, 120),
+                allow_redirects=False,
+            )
+            if resp.status_code == 200:
+                rows, note = decode(name, resp.json(), row)
+                if rows or "keine auswertbaren" not in note:
+                    return name, rows, provider + " · " + note, 1
+                issue = "keine auswertbaren Inserate"
+            else:
+                issue = f"HTTP {resp.status_code}"
+        except requests.RequestException:
+            issue = "Abruf fehlgeschlagen"
+        except (ValueError, TypeError, AttributeError, KeyError):
+            issue = "Antwortformat prüfen"
+    _, rows, status, count = fallback(name)
+    if status.startswith("Unvollständig"):
+        code = re.search(r"HTTP \d{3}|robots.txt", status)
+        status = code[0] if code else "Abruf fehlgeschlagen"
+    return name, rows, f"{provider} · {issue} · Webseite: {status}", count

@@ -47,3 +47,16 @@ Die Datei coops.py enthält 27 Quellen, darunter 23 direkte Genossenschaftsseite
 Die App verlinkt die Quellen mit ihrem letzten Abrufstatus. Wohnschaft wird auf der Stadtseite nach öffentlichen Inseraten durchsucht. Bei Genossenschaffen sind nur sichtbare Eckdaten berücksichtigt. Als offline markierte Objekte werden verworfen. Der Anbieter kann für den Direktlink ein Abo verlangen. Bei mehreren Wohnungen auf einer Anbieterübersicht führt der Link zur Übersicht. Bei der PWG fallen Nebenobjekte und Gewerbe weg.
 
 Für die direkten Genossenschaftsseiten sind teils noch keine echten Wohnungskarten verfügbar gewesen. Der Parser versucht einzelne, eindeutig lesbare HTML-Angebote mit Ortsangabe, Preis, Fläche und Zimmerzahl zu erfassen. PDF-Anhänge, Mitgliederbereiche und dynamisch nachgeladene Angebote sind nicht abgedeckt. Ein leerer Bericht bedeutet darum nicht zwingend, dass es keine Angebote gibt. Zusätzliche Bewerbungswege sind im Abschnitt «Genossenschaften & weitere Anbieter» als manuelle Links gekennzeichnet. Alle aufgenommenen Angebote durchlaufen dieselben Filter und die bestehende Push-Logik.
+
+## Optionale Such-APIs
+
+Unter [Actions-Secrets](https://github.com/kebohn/flat-search/settings/secrets/actions) jeweils ein Repository-Secret hinterlegen. Beide Zugänge funktionieren unabhängig voneinander. Schlüssel gehören weder in Dateien noch in die öffentliche Web-App.
+
+| Secret | Suchen |
+| --- | --- |
+| `SCRAPPA_API_KEY` | [Homegate](https://scrappa.co/docs/homegate-api/homegate_search) und [ImmoScout24 Schweiz](https://scrappa.co/docs/immoscout24-ch-api/immoscout24_ch_search) |
+| `APISH_KEY` | [Comparis](https://api.sh/docs/comparis-search) |
+
+Der Workflow reicht die Schlüssel nur beim ersten Versuch eines planmässigen Laufs an die Suche weiter. Pushes, manuelle Läufe und Wiederholungen verwenden den Webseitenabruf. Bei drei Läufen pro Tag und 31 Tagen entstehen bis zu 186 Scrappa-Aufrufe und 93 API.SH-Aufrufe. Jede Suche fragt nur die erste Seite ab, ohne Wiederholungen oder Detailabrufe. Anbieterpreise können sich ändern. Diese Begrenzung gilt nur für die geplanten Läufe dieses Projekts. Lokal verwendet `python publish.py` explizit gesetzte Umgebungsvariablen bei jedem Start.
+
+Der Quellenstatus zeigt die verwendete API und gegebenenfalls den Rückfall auf die Webseite. Fehlende Schlüssel, Fehler und nicht auswertbare Antworten verhindern die anderen Suchen nicht. Eine erfolgreiche leere Suche löst keinen zweiten Abruf aus. Fehlende oder unklare Angaben können dazu führen, dass Inserate fehlen. Eine Befristung lässt sich nur erkennen, wenn sie in den Suchdaten steht. Veröffentlicht werden die bisherigen Eckdaten und Inseratelinks, keine Rohantworten, Bilder oder Kontaktfelder.
