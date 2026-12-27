@@ -48,7 +48,7 @@ article.project{grid-template-columns:minmax(0,1fr) auto auto;gap:14px}
 <path fill="#093e3e" d="M0 187V150h178v-9l27-15 26 15v21h12v-55l12-20 11 20v54h15v-54l11-20 12 20v52h17v-19l23-13 23 13v22h45v-61l11-64 11 64v61h23v-21l31-17 29 17v17h12v-32l21-13 22 13v30h28v42H0Z"/>
 <g fill="#f4cf89"><circle cx="423" cy="114" r="7"/><path d="M249 110h4v16h-4zm8 0h4v16h-4zm29 0h4v16h-4zm8 0h4v16h-4z"/></g><path fill="url(#windows)" d="M178 146h51v28h-51zm142 0h47v28h-47zm143 0h49v28h-49zm73-12h32v40h-32z"/>
 <path fill="#458f83" d="M0 184h600v46H0z"/><path d="M177 191h134m51 8h75m-25 16h44m-251-9h87m187-15h100m-83 16h54m-232 15h42m-87-26h42" stroke="#98cebc" stroke-width="2"/><path d="M445 189h48m-35 6h35m-42 7h31m-8 8h16" stroke="#fbd38c" stroke-width="2"/><path fill="url(#fade)" d="M0 0h215v230H0Z"/></svg></section>
-<div class="pushbar"><small>Erkannte Befristungen ausgeblendet</small><button id="bell">Push einrichten</button></div>
+<div class="pushbar"><small>⚠️ Befristet · ausgeblendet</small><button id="bell">Push einrichten</button></div>
 <dialog id="setup" aria-labelledby="pushTitle">
 <div class="row"><h2 id="pushTitle">Neue Wohnungen</h2><button id="closePush" aria-label="Schliessen">✕</button></div>
 <p>Bei neuen Treffern bekommst du nach dem Suchlauf eine Nachricht mit Adresse, Grösse und Miete.</p>
@@ -197,6 +197,8 @@ function infoTags(r){
  }else place.append(infoBadge('📍','Kreis und Quartier offen','timing'));
  if(r.swap)place.append(infoBadge('🔄','Tauschwohnung','warning'));
  else if(r.signals.has('swap'))place.append(infoBadge('🔄','Tausch möglich · Bildhinweis','warning'));
+ if(r.leaseHint)place.append(infoBadge('⚠️','Evtl. befristet · Text prüfen','warning'));
+ else if(r.leaseUnchecked)place.append(infoBadge('⚠️','Befristung ungeprüft','warning'));
  if(r.signals.has('temporary'))place.append(infoBadge('⚠️','Evtl. befristet · Bildhinweis','warning'));
  let when=r.moveIn||'offen';
  if(/^\d{4}-/.test(when))when='ab '+when.split('-').reverse().join('.');
@@ -260,6 +262,8 @@ function render(){
   group.point=r.point;group.kreis=r.kreis;group.quartier=r.quartier
  }
  if(r.newBuild)group.newBuild=true;
+ if(r.leaseHint)group.leaseHint=true;
+ if(r.leaseUnchecked)group.leaseUnchecked=true;
  if(r.swap)group.swap=true;
  for(const flag of Object.values(r.pictureCheck||{}).flat())group.signals.add(flag);
  if(r.moveIn&&!group.moveIn)group.moveIn=r.moveIn;
