@@ -460,7 +460,38 @@
         "bis CHF 4’000",
         "bevorzugt Kreis 3/4/6/7",
         "Haustiere erlaubt"
-      ]
+      ],
+      "flatId": "a17434ea2d1ecad0f400eddf"
+    },
+    {
+      "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564966",
+      "source": "Comparis",
+      "providers": [
+        "Comparis"
+      ],
+      "address": "8038 Zürich",
+      "rooms": 5.5,
+      "area": 160.0,
+      "price": 3950,
+      "note": "Brutto prüfen, Bedingungen prüfen",
+      "first": "2026-12-26T12:41:49+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "point": {
+        "lat": 47.340488,
+        "lon": 8.53752,
+        "kind": "zipcode"
+      },
+      "kreis": 2,
+      "quartier": "Wollishofen",
+      "portalSeen": "2026-10-04",
+      "swap": true,
+      "swapWanted": [
+        "ab 3 Zi.",
+        "bis CHF 4’000",
+        "bevorzugt Kreis 3/4/6/7",
+        "Haustiere erlaubt"
+      ],
+      "flatId": "a17434ea2d1ecad0f400eddf"
     },
     {
       "url": "https://flatfox.ch/en/flat/8004-zurich/86419439/",
@@ -486,7 +517,37 @@
         "3–5 Zi.",
         "mind. CHF 1’000 günstiger",
         "Kreis 4"
-      ]
+      ],
+      "flatId": "116e3e9aad299fea4b03ede6"
+    },
+    {
+      "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564961",
+      "source": "Comparis",
+      "providers": [
+        "Comparis"
+      ],
+      "address": "8004 Zürich",
+      "rooms": 5.5,
+      "area": 120.0,
+      "price": 3400,
+      "note": "Brutto prüfen, Bedingungen prüfen",
+      "first": "2026-12-26T12:41:49+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "point": {
+        "lat": 47.378006,
+        "lon": 8.52337,
+        "kind": "zipcode"
+      },
+      "kreis": 4,
+      "quartier": "Langstrasse",
+      "portalSeen": "2026-10-05",
+      "swap": true,
+      "swapWanted": [
+        "3–5 Zi.",
+        "mind. CHF 1’000 günstiger",
+        "Kreis 4"
+      ],
+      "flatId": "116e3e9aad299fea4b03ede6"
     },
     {
       "url": "https://flatfox.ch/en/flat/hagenholzstr-94-8050-zurich/86621709/",
@@ -499,7 +560,7 @@
       "area": 148.0,
       "price": 3700,
       "note": "",
-      "first": "2026-12-26T18:39:27+00:00",
+      "first": "2026-12-26T06:45:27+00:00",
       "seen": "2026-12-26T18:39:27+00:00",
       "point": {
         "lat": 47.413567,
@@ -509,88 +570,8 @@
       "kreis": 11,
       "quartier": "Seebach",
       "moveIn": "nach Vereinbarung",
-      "published": "2026-12-09"
-    },
-    {
-      "url": "https://flatfox.ch/en/flat/8004-zurich/86636594/",
-      "source": "Flatfox",
-      "providers": [
-        "Flatfox"
-      ],
-      "address": "8004 Zürich",
-      "rooms": 5.5,
-      "area": 150.0,
-      "price": 2350,
-      "note": "Bedingungen prüfen",
-      "first": "2026-12-27T06:44:58+00:00",
-      "seen": "2026-12-27T06:44:58+00:00",
-      "point": {
-        "lat": 47.378006,
-        "lon": 8.52337,
-        "kind": "zipcode"
-      },
-      "kreis": 4,
-      "quartier": "Langstrasse",
-      "moveIn": "sofort",
-      "published": "2026-12-15",
-      "swap": true,
-      "swapWanted": [
-        "ab 3 Zi.",
-        "Zürich"
-      ],
-      "swapShare": true
-    },
-    {
-      "url": "https://www.homegate.ch/mieten/4003717749",
-      "source": "Home",
-      "providers": [
-        "Homegate",
-        "Home"
-      ],
-      "address": "Hagenholzstrasse 86",
-      "rooms": 5.0,
-      "area": 125.0,
-      "price": 3503,
-      "note": "Brutto prüfen",
-      "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T06:44:58+00:00",
-      "point": {
-        "lat": 47.414009,
-        "lon": 8.557575,
-        "kind": "address"
-      },
-      "kreis": 11,
-      "quartier": "Seebach",
-      "pictureCheck": {
-        "e42adfef6c74a2c0523b": [],
-        "6b293cb154c7ca4e39d9": []
-      }
-    },
-    {
-      "url": "https://www.homegate.ch/mieten/4003717514",
-      "source": "Home",
-      "providers": [
-        "Homegate",
-        "Home"
-      ],
-      "address": "Hagenholzstrasse 86",
-      "rooms": 5.5,
-      "area": 133.0,
-      "price": 3503,
-      "note": "Brutto prüfen",
-      "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T06:44:58+00:00",
-      "point": {
-        "lat": 47.414009,
-        "lon": 8.557575,
-        "kind": "address"
-      },
-      "kreis": 11,
-      "quartier": "Seebach",
-      "pictureCheck": {
-        "ab1f58cacda59754dd2a": [],
-        "65b4212c9e6ac19ad10d": []
-      }
+      "published": "2026-12-09",
+      "flatId": "0243d5d6c8782c5eb8adb472"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003690387",
@@ -616,7 +597,175 @@
       "pictureCheck": {
         "87b8b86c22941290663c": [],
         "1e2e3dc6bac0422d8206": []
-      }
+      },
+      "flatId": "0243d5d6c8782c5eb8adb472"
+    },
+    {
+      "url": "https://www.immoscout24.ch/mieten/4003690387",
+      "source": "ImmoScout24",
+      "providers": [
+        "ImmoScout24"
+      ],
+      "address": "Hagenholzstr. 94, 8050 Zürich",
+      "rooms": 5.5,
+      "area": 148.0,
+      "price": 3700,
+      "note": "",
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "point": {
+        "lat": 47.413567,
+        "lon": 8.558337,
+        "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "flatId": "0243d5d6c8782c5eb8adb472"
+    },
+    {
+      "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38549510",
+      "source": "Comparis",
+      "providers": [
+        "Comparis"
+      ],
+      "address": "Hagenholzstrasse 94, 8050 Zürich",
+      "rooms": 5.5,
+      "area": 148.0,
+      "price": 3700,
+      "note": "Brutto prüfen",
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "point": {
+        "lat": 47.413567,
+        "lon": 8.558337,
+        "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "portalSeen": "2026-12-10",
+      "flatId": "0243d5d6c8782c5eb8adb472"
+    },
+    {
+      "url": "https://www.homegate.ch/mieten/4003717749",
+      "source": "Home",
+      "providers": [
+        "Homegate",
+        "Home"
+      ],
+      "address": "Hagenholzstrasse 86",
+      "rooms": 5.0,
+      "area": 125.0,
+      "price": 3503,
+      "note": "Brutto prüfen",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "point": {
+        "lat": 47.414009,
+        "lon": 8.557575,
+        "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "pictureCheck": {
+        "e42adfef6c74a2c0523b": [],
+        "6b293cb154c7ca4e39d9": []
+      },
+      "flatId": "25a85c013f6c21b20914e501"
+    },
+    {
+      "url": "https://www.immoscout24.ch/mieten/4003717749",
+      "source": "ImmoScout24",
+      "providers": [
+        "ImmoScout24"
+      ],
+      "address": "Hagenholzstrasse 86, 8050 Zürich",
+      "rooms": 5.0,
+      "area": 125.0,
+      "price": 3503,
+      "note": "",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "point": {
+        "lat": 47.414009,
+        "lon": 8.557575,
+        "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "flatId": "25a85c013f6c21b20914e501"
+    },
+    {
+      "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38639178",
+      "source": "Comparis",
+      "providers": [
+        "Comparis"
+      ],
+      "address": "Hagenholzstrasse 86, 8050 Zürich",
+      "rooms": 5.0,
+      "area": 125.0,
+      "price": 3503,
+      "note": "Brutto prüfen",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "point": {
+        "lat": 47.414009,
+        "lon": 8.557575,
+        "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "portalSeen": "2026-12-22",
+      "flatId": "25a85c013f6c21b20914e501"
+    },
+    {
+      "url": "https://www.homegate.ch/mieten/4003717514",
+      "source": "Home",
+      "providers": [
+        "Homegate",
+        "Home"
+      ],
+      "address": "Hagenholzstrasse 86",
+      "rooms": 5.5,
+      "area": 133.0,
+      "price": 3503,
+      "note": "Brutto prüfen",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "point": {
+        "lat": 47.414009,
+        "lon": 8.557575,
+        "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "pictureCheck": {
+        "ab1f58cacda59754dd2a": [],
+        "65b4212c9e6ac19ad10d": []
+      },
+      "flatId": "0b3172c02579031f2583d3b4"
+    },
+    {
+      "url": "https://www.immoscout24.ch/mieten/4003717514",
+      "source": "ImmoScout24",
+      "providers": [
+        "ImmoScout24"
+      ],
+      "address": "Hagenholzstrasse 86, 8050 Zürich",
+      "rooms": 5.5,
+      "area": 133.0,
+      "price": 3503,
+      "note": "",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "point": {
+        "lat": 47.414009,
+        "lon": 8.557575,
+        "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "moveIn": "2027-02-01",
+      "flatId": "0b3172c02579031f2583d3b4"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003677060",
@@ -642,7 +791,8 @@
       "pictureCheck": {
         "7616b143acf4b73c7005": [],
         "c7437a62a584854a67cd": []
-      }
+      },
+      "flatId": "040dafed4bab3e85a233fe48"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003660179",
@@ -669,7 +819,77 @@
         "6f02c11ba8344adf258b": [],
         "4852b3a9bba2f69530e0": []
       },
-      "netRent": 3310
+      "netRent": 3310,
+      "flatId": "0792d574413f5efc00f3ce33"
+    },
+    {
+      "url": "https://www.immoscout24.ch/mieten/4003660179",
+      "source": "ImmoScout24",
+      "providers": [
+        "ImmoScout24"
+      ],
+      "address": "Militärstr. 105, 8004 Zürich",
+      "rooms": 5.5,
+      "area": 122.0,
+      "price": 3600,
+      "note": "",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "point": {
+        "lat": 47.378925,
+        "lon": 8.528816,
+        "kind": "address"
+      },
+      "kreis": 4,
+      "quartier": "Langstrasse",
+      "moveIn": "2027-01-16",
+      "netRent": 3310,
+      "flatId": "0792d574413f5efc00f3ce33"
+    },
+    {
+      "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38509009",
+      "source": "Comparis",
+      "providers": [
+        "Comparis"
+      ],
+      "address": "Militärstrasse 105, 8004 Zürich",
+      "rooms": 5.5,
+      "area": 122.0,
+      "price": 3600,
+      "note": "Brutto prüfen",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "point": {
+        "lat": 47.378925,
+        "lon": 8.528816,
+        "kind": "address"
+      },
+      "kreis": 4,
+      "quartier": "Langstrasse",
+      "portalSeen": "2026-11-28",
+      "flatId": "0792d574413f5efc00f3ce33"
+    },
+    {
+      "url": "https://rentumo.ch/inserate/5-5-zimmer-122-m-1-stock-765892",
+      "source": "Rentumo",
+      "providers": [
+        "Rentumo"
+      ],
+      "address": "Militärstrasse 105, Zürich",
+      "rooms": 5.5,
+      "area": 122.0,
+      "price": 3310,
+      "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "point": {
+        "lat": 47.378925,
+        "lon": 8.528816,
+        "kind": "address"
+      },
+      "kreis": 4,
+      "quartier": "Langstrasse",
+      "flatId": "0792d574413f5efc00f3ce33"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003637687",
@@ -695,7 +915,8 @@
       "pictureCheck": {
         "0483876fe810006180f9": [],
         "ed127ab7b8321ef23346": []
-      }
+      },
+      "flatId": "1adf81a8d575618d65840228"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003609473",
@@ -722,94 +943,8 @@
       "pictureCheck": {
         "82cb3046b3c78d40c093": [],
         "a0c80d8407c44d9cf291": []
-      }
-    },
-    {
-      "url": "https://www.immoscout24.ch/mieten/4003717749",
-      "source": "ImmoScout24",
-      "providers": [
-        "ImmoScout24"
-      ],
-      "address": "Hagenholzstrasse 86, 8050 Zürich",
-      "rooms": 5.0,
-      "area": 125.0,
-      "price": 3503,
-      "note": "",
-      "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T06:44:58+00:00",
-      "point": {
-        "lat": 47.414009,
-        "lon": 8.557575,
-        "kind": "address"
       },
-      "kreis": 11,
-      "quartier": "Seebach"
-    },
-    {
-      "url": "https://www.immoscout24.ch/mieten/4003717514",
-      "source": "ImmoScout24",
-      "providers": [
-        "ImmoScout24"
-      ],
-      "address": "Hagenholzstrasse 86, 8050 Zürich",
-      "rooms": 5.5,
-      "area": 133.0,
-      "price": 3503,
-      "note": "",
-      "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T06:44:58+00:00",
-      "point": {
-        "lat": 47.414009,
-        "lon": 8.557575,
-        "kind": "address"
-      },
-      "kreis": 11,
-      "quartier": "Seebach",
-      "moveIn": "2027-02-01"
-    },
-    {
-      "url": "https://www.immoscout24.ch/mieten/4003690387",
-      "source": "ImmoScout24",
-      "providers": [
-        "ImmoScout24"
-      ],
-      "address": "Hagenholzstr. 94, 8050 Zürich",
-      "rooms": 5.5,
-      "area": 148.0,
-      "price": 3700,
-      "note": "",
-      "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T06:44:58+00:00",
-      "point": {
-        "lat": 47.413567,
-        "lon": 8.558337,
-        "kind": "address"
-      },
-      "kreis": 11,
-      "quartier": "Seebach"
-    },
-    {
-      "url": "https://www.immoscout24.ch/mieten/4003660179",
-      "source": "ImmoScout24",
-      "providers": [
-        "ImmoScout24"
-      ],
-      "address": "Militärstr. 105, 8004 Zürich",
-      "rooms": 5.5,
-      "area": 122.0,
-      "price": 3600,
-      "note": "",
-      "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T06:44:58+00:00",
-      "point": {
-        "lat": 47.378925,
-        "lon": 8.528816,
-        "kind": "address"
-      },
-      "kreis": 4,
-      "quartier": "Langstrasse",
-      "moveIn": "2027-01-16",
-      "netRent": 3310
+      "flatId": "2ffa885b7634e6fb08eb5534"
     },
     {
       "url": "https://www.immoscout24.ch/mieten/4003609473",
@@ -822,7 +957,7 @@
       "area": 142.0,
       "price": 3490,
       "note": "",
-      "first": "2026-12-26T18:39:27+00:00",
+      "first": "2026-12-26T06:45:27+00:00",
       "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.386993,
@@ -831,101 +966,8 @@
       },
       "kreis": 9,
       "quartier": "Altstetten",
-      "moveIn": "2027-02-01"
-    },
-    {
-      "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38639178",
-      "source": "Comparis",
-      "providers": [
-        "Comparis"
-      ],
-      "address": "Hagenholzstrasse 86, 8050 Zürich",
-      "rooms": 5.0,
-      "area": 125.0,
-      "price": 3503,
-      "note": "Brutto prüfen",
-      "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T06:44:58+00:00",
-      "point": {
-        "lat": 47.414009,
-        "lon": 8.557575,
-        "kind": "address"
-      },
-      "kreis": 11,
-      "quartier": "Seebach",
-      "portalSeen": "2026-12-22"
-    },
-    {
-      "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38609443",
-      "source": "Comparis",
-      "providers": [
-        "Comparis"
-      ],
-      "address": "8004 Zürich",
-      "rooms": 5.5,
-      "area": 150.0,
-      "price": 2350,
-      "note": "Brutto prüfen, Bedingungen prüfen",
-      "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T06:44:58+00:00",
-      "point": {
-        "lat": 47.378006,
-        "lon": 8.52337,
-        "kind": "zipcode"
-      },
-      "kreis": 4,
-      "quartier": "Langstrasse",
-      "portalSeen": "2026-12-15",
-      "swap": true,
-      "swapWanted": [
-        "ab 3 Zi.",
-        "Zürich"
-      ],
-      "swapShare": true
-    },
-    {
-      "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38549510",
-      "source": "Comparis",
-      "providers": [
-        "Comparis"
-      ],
-      "address": "Hagenholzstrasse 94, 8050 Zürich",
-      "rooms": 5.5,
-      "area": 148.0,
-      "price": 3700,
-      "note": "Brutto prüfen",
-      "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T06:44:58+00:00",
-      "point": {
-        "lat": 47.413567,
-        "lon": 8.558337,
-        "kind": "address"
-      },
-      "kreis": 11,
-      "quartier": "Seebach",
-      "portalSeen": "2026-12-10"
-    },
-    {
-      "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38509009",
-      "source": "Comparis",
-      "providers": [
-        "Comparis"
-      ],
-      "address": "Militärstrasse 105, 8004 Zürich",
-      "rooms": 5.5,
-      "area": 122.0,
-      "price": 3600,
-      "note": "Brutto prüfen",
-      "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T06:44:58+00:00",
-      "point": {
-        "lat": 47.378925,
-        "lon": 8.528816,
-        "kind": "address"
-      },
-      "kreis": 4,
-      "quartier": "Langstrasse",
-      "portalSeen": "2026-11-28"
+      "moveIn": "2027-02-01",
+      "flatId": "2ffa885b7634e6fb08eb5534"
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38392074",
@@ -938,7 +980,7 @@
       "area": 142.0,
       "price": 3490,
       "note": "Brutto prüfen",
-      "first": "2026-12-26T18:39:27+00:00",
+      "first": "2026-12-26T06:45:27+00:00",
       "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.386993,
@@ -948,7 +990,8 @@
       "kreis": 9,
       "quartier": "Altstetten",
       "moveIn": "2027-02-01",
-      "portalSeen": "2026-11-07"
+      "portalSeen": "2026-11-07",
+      "flatId": "2ffa885b7634e6fb08eb5534"
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564838",
@@ -978,85 +1021,8 @@
         "bis ca. CHF 3’300",
         "bevorzugt Kreis 2 (Enge)/3/4/5/6/7/8 (Nähe Kreuzplatz) · Wipkingen",
         "grosser Balkon oder Terrasse"
-      ]
-    },
-    {
-      "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564961",
-      "source": "Comparis",
-      "providers": [
-        "Comparis"
       ],
-      "address": "8004 Zürich",
-      "rooms": 5.5,
-      "area": 120.0,
-      "price": 3400,
-      "note": "Brutto prüfen, Bedingungen prüfen",
-      "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T06:44:58+00:00",
-      "point": {
-        "lat": 47.378006,
-        "lon": 8.52337,
-        "kind": "zipcode"
-      },
-      "kreis": 4,
-      "quartier": "Langstrasse",
-      "portalSeen": "2026-10-05",
-      "swap": true,
-      "swapWanted": [
-        "3–5 Zi.",
-        "mind. CHF 1’000 günstiger",
-        "Kreis 4"
-      ]
-    },
-    {
-      "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564966",
-      "source": "Comparis",
-      "providers": [
-        "Comparis"
-      ],
-      "address": "8038 Zürich",
-      "rooms": 5.5,
-      "area": 160.0,
-      "price": 3950,
-      "note": "Brutto prüfen, Bedingungen prüfen",
-      "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T06:44:58+00:00",
-      "point": {
-        "lat": 47.340488,
-        "lon": 8.53752,
-        "kind": "zipcode"
-      },
-      "kreis": 2,
-      "quartier": "Wollishofen",
-      "portalSeen": "2026-10-04",
-      "swap": true,
-      "swapWanted": [
-        "ab 3 Zi.",
-        "bis CHF 4’000",
-        "bevorzugt Kreis 3/4/6/7",
-        "Haustiere erlaubt"
-      ]
-    },
-    {
-      "url": "https://rentumo.ch/inserate/5-5-zimmer-122-m-1-stock-765892",
-      "source": "Rentumo",
-      "providers": [
-        "Rentumo"
-      ],
-      "address": "Militärstrasse 105, Zürich",
-      "rooms": 5.5,
-      "area": 122.0,
-      "price": 3310,
-      "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
-      "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T06:44:58+00:00",
-      "point": {
-        "lat": 47.378925,
-        "lon": 8.528816,
-        "kind": "address"
-      },
-      "kreis": 4,
-      "quartier": "Langstrasse"
+      "flatId": "2d983431ed1dc8d8f80227a3"
     },
     {
       "url": "https://rentumo.ch/inserate/5-zimmer-130-m-untergeschoss-689484",
@@ -1077,7 +1043,8 @@
         "kind": "address"
       },
       "kreis": 7,
-      "quartier": "Hottingen"
+      "quartier": "Hottingen",
+      "flatId": "6330ffb4d585fe9927cc9aba"
     },
     {
       "url": "https://rentumo.ch/inserate/ihr-neues-zuhause-am-zuerichberg-682941",
@@ -1098,7 +1065,8 @@
         "kind": "address"
       },
       "kreis": 7,
-      "quartier": "Hottingen"
+      "quartier": "Hottingen",
+      "flatId": "6330ffb4d585fe9927cc9aba"
     }
   ],
   "projects": [
@@ -1347,5 +1315,260 @@
   ],
   "shortLetIds": [
     "b31964bbb0738954efd2cf08"
-  ]
+  ],
+  "flatHistory": {
+    "f5e166f88b9751e3af053ae4": {
+      "id": "a17434ea2d1ecad0f400eddf",
+      "first": "2026-12-26T12:41:49+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "b2168ae65aabe6d42ea53d92": {
+      "id": "a17434ea2d1ecad0f400eddf",
+      "first": "2026-12-26T12:41:49+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "a17434ea2d1ecad0f400eddf": {
+      "id": "a17434ea2d1ecad0f400eddf",
+      "first": "2026-12-26T12:41:49+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "57df198050a46d1de7d8b94e": {
+      "id": "116e3e9aad299fea4b03ede6",
+      "first": "2026-12-26T12:41:49+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "116e3e9aad299fea4b03ede6": {
+      "id": "116e3e9aad299fea4b03ede6",
+      "first": "2026-12-26T12:41:49+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "5a4f51f2e4969d19afebdb8a": {
+      "id": "116e3e9aad299fea4b03ede6",
+      "first": "2026-12-26T12:41:49+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "9a7f9e4ef604f1b09406560b": {
+      "id": "0243d5d6c8782c5eb8adb472",
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "street": "0243d5d6c8782c5eb8adb472"
+    },
+    "562a20d48af7bfca693c67f7": {
+      "id": "0243d5d6c8782c5eb8adb472",
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "street": "0243d5d6c8782c5eb8adb472"
+    },
+    "ea6d1a08289cf6f778e779d0": {
+      "id": "0243d5d6c8782c5eb8adb472",
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "63c63403f3e3eac0e990a8fc": {
+      "id": "0243d5d6c8782c5eb8adb472",
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "0243d5d6c8782c5eb8adb472": {
+      "id": "0243d5d6c8782c5eb8adb472",
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "413b3732dec49b1d0460cfe5": {
+      "id": "0243d5d6c8782c5eb8adb472",
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "a657727c3b610c5b3c1e48ae": {
+      "id": "0243d5d6c8782c5eb8adb472",
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "c817216200c1950e0f9778a1": {
+      "id": "3189596047a22c6bf448b567",
+      "first": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "partial": true
+    },
+    "3189596047a22c6bf448b567": {
+      "id": "3189596047a22c6bf448b567",
+      "first": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "partial": true
+    },
+    "37d9a3d8e4500f2b2a298286": {
+      "id": "3189596047a22c6bf448b567",
+      "first": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "partial": true
+    },
+    "ee1b3a9735a93c47250198e7": {
+      "id": "25a85c013f6c21b20914e501",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "ed56afda10675574679a7042": {
+      "id": "25a85c013f6c21b20914e501",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "27576cb928bfc0751f8c819d": {
+      "id": "25a85c013f6c21b20914e501",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "25a85c013f6c21b20914e501": {
+      "id": "25a85c013f6c21b20914e501",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "street": "27576cb928bfc0751f8c819d"
+    },
+    "f966450c24f289dfb7c0bc04": {
+      "id": "25a85c013f6c21b20914e501",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "0b3172c02579031f2583d3b4": {
+      "id": "0b3172c02579031f2583d3b4",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "0b54c2a8c4efb97e2a8d1b38": {
+      "id": "0b3172c02579031f2583d3b4",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "d337c763b08d75f1b203dbf3": {
+      "id": "0b3172c02579031f2583d3b4",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "26393a5d4a7d9c562b3a5210": {
+      "id": "040dafed4bab3e85a233fe48",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "040dafed4bab3e85a233fe48": {
+      "id": "040dafed4bab3e85a233fe48",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "f81db6a86f1503911adba093": {
+      "id": "040dafed4bab3e85a233fe48",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "377677349d89ebb5490937ea": {
+      "id": "0792d574413f5efc00f3ce33",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "0792d574413f5efc00f3ce33": {
+      "id": "0792d574413f5efc00f3ce33",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "f07c058eb466b1f1030f162c": {
+      "id": "0792d574413f5efc00f3ce33",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "bd1dd2b4d8b043bc18be559e": {
+      "id": "0792d574413f5efc00f3ce33",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "7e5ad858f57cfd0a626e41cf": {
+      "id": "0792d574413f5efc00f3ce33",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "e5da44508bef1f6219972df9": {
+      "id": "0792d574413f5efc00f3ce33",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "street": "7695aa70fb87b307727a296a"
+    },
+    "fe9b4688e952466f4e0741f9": {
+      "id": "0792d574413f5efc00f3ce33",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "7695aa70fb87b307727a296a": {
+      "id": "0792d574413f5efc00f3ce33",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "fc3052ccba6ff90ea1c42af8": {
+      "id": "1adf81a8d575618d65840228",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "e911b11a3ac326666fc059cf": {
+      "id": "1adf81a8d575618d65840228",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "1adf81a8d575618d65840228": {
+      "id": "1adf81a8d575618d65840228",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "d0ce72e6b0629a54fbc0e444": {
+      "id": "2ffa885b7634e6fb08eb5534",
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "street": "328a8ee187d300c6f73ebb22"
+    },
+    "2ffa885b7634e6fb08eb5534": {
+      "id": "2ffa885b7634e6fb08eb5534",
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "e0cddaff38d9c613317daddd": {
+      "id": "2ffa885b7634e6fb08eb5534",
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "d9df8147b49c0438730ad7fb": {
+      "id": "2ffa885b7634e6fb08eb5534",
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "328a8ee187d300c6f73ebb22": {
+      "id": "2ffa885b7634e6fb08eb5534",
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "4af46b7c14c81a1dceaf3f4f": {
+      "id": "2d983431ed1dc8d8f80227a3",
+      "first": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "2d983431ed1dc8d8f80227a3": {
+      "id": "2d983431ed1dc8d8f80227a3",
+      "first": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "a005587ea2873f07a61b4cfe": {
+      "id": "6330ffb4d585fe9927cc9aba",
+      "first": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "97cfbc3854ac2d2a154c479e": {
+      "id": "6330ffb4d585fe9927cc9aba",
+      "first": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "6330ffb4d585fe9927cc9aba": {
+      "id": "6330ffb4d585fe9927cc9aba",
+      "first": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    },
+    "9b651689d6c8547fc88d6909": {
+      "id": "6330ffb4d585fe9927cc9aba",
+      "first": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00"
+    }
+  }
 }

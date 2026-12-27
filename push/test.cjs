@@ -8,3 +8,8 @@ assert.equal(run(r,{...r,first:'earlier'}),null);
 assert.equal(run(r,r).title,'Neue Wohnung in Zürich');
 assert.equal(run(r,{...r,address:'Testweg 5'}).title,'2 neue Wohnungen in Zürich');
 assert.equal(msg({},true).tag,'radar-test');
+const flat={...r,flatId:'same',address:'8004 Zürich'};
+assert.equal(run(flat,{...flat,address:'Testweg 4',first:'earlier'}),null);
+assert.equal(run(flat,{...flat,address:'Testweg 4'},{...flat,url:'other'}).title,'Neue Wohnung in Zürich');
+assert.equal(run({...r,swapShare:true},{...r,area:119},{...r,rooms:4.5},{...r,area:undefined}),null);
+assert.match(run({...flat,price:3300},{...flat,price:3600,netRent:3300}).body,/3600/);

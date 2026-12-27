@@ -137,12 +137,124 @@ def public(results, previous, at):
     )
 
 
+def identify_flats(feed, previous):
+    """Match portal records before publishing and before deciding what is new."""
+    cutoff = (datetime.fromisoformat(feed["updated"]) - timedelta(days=30)).isoformat()
+    history = {
+        k: v for k, v in previous.get("flatHistory", {}).items() if v["seen"] >= cutoff
+    }
+    rows = [
+        r
+        for r in feed["items"]
+        if r["rooms"] >= 5 and r["area"] >= 120 and 0 < r["price"] <= scan.limit
+    ]
+    aliases = {r["url"]: [fingerprint(lease_key(r["url"]))] for r in rows}
+    by_zip = {}
+    zip_streets = {}
+    net_keys = {}
+    for r in rows:
+        street = r["address"].split(",")[0].strip().casefold()
+        street = re.sub(r"str\.?(?=\s*\d)", "strasse", street)
+        street = re.sub(r"\s+", " ", street)
+        spec = (float(r["rooms"]), float(r["area"]))
+        if re.search(r"[a-zäöü] \d+[a-z]?$", street):
+            key = (street, *spec)
+            aliases[r["url"]].append(fingerprint(str((*key, float(r["price"])))))
+            if 0 < r.get("netRent", 0) < r["price"]:
+                net_key = fingerprint(str((*key, float(r["netRent"]))))
+                net_keys.setdefault(net_key, set()).add(aliases[r["url"]][-1])
+            elif "Brutto prüfen" in r.get("note", ""):
+                aliases[r["url"]].append(fingerprint("net:" + aliases[r["url"]][-1]))
+        day = r.get("published") or r.get("portalSeen")
+        zipcode = re.search(r"\b80\d\d\b", r["address"])
+        if (
+            day
+            and zipcode
+            and (len(aliases[r["url"]]) > 1 or re.fullmatch(r"80\d\d zürich", street))
+        ):
+            key = (zipcode[0], *spec, float(r["price"]), day, bool(r.get("swap")))
+            by_zip.setdefault(key, []).append(r)
+    # Only use a postcode match with a common publication date and no
+    # competing address, move-in date or multiple candidates per source.
+    for key, candidates in by_zip.items():
+        streets = {
+            aliases[r["url"]][1] for r in candidates if len(aliases[r["url"]]) > 1
+        }
+        postcode_key = fingerprint(str(key))
+        saved = history.get(postcode_key, {})
+        if saved.get("street"):
+            streets.add(saved["street"])
+        moves = {r["moveIn"] for r in candidates if r.get("moveIn")}
+        if (
+            len(streets) > 1
+            or len(moves) > 1
+            or len({r["source"] for r in candidates}) != len(candidates)
+        ):
+            continue
+        for r in candidates:
+            aliases[r["url"]].append(postcode_key)
+        if streets:
+            zip_streets[postcode_key] = next(iter(streets))
+    for r in rows:
+        keys = aliases[r["url"]]
+        if r.get("netRent") and len(keys) > 1:
+            keys.extend(
+                fingerprint("net:" + k)
+                for k, values in net_keys.items()
+                if values == {keys[1]}
+            )
+
+    # Connected components allow A and C to match through a third portal B.
+    parents = {}
+
+    def root(k):
+        while parents.get(k, k) != k:
+            k = parents[k]
+        return k
+
+    for keys in aliases.values():
+        for k in keys.copy():
+            if k in history:
+                keys.append(history[k]["id"])
+        for k in keys[1:]:
+            parents[root(k)] = root(keys[0])
+    groups = {}
+    for r in rows:
+        groups.setdefault(root(aliases[r["url"]][0]), []).append(r)
+    keep = []
+    for group in groups.values():
+        keys = {k for r in group for k in aliases[r["url"]]}
+        past = [history[k] for k in keys if k in history]
+        uid = min((p["id"] for p in past), default=min(keys))
+        first = min([r["first"] for r in group] + [p["first"] for p in past])
+        seen = max(r["seen"] for r in group)
+        partial = any(r.get("swapShare") for r in group) or any(
+            p.get("partial") for p in past
+        )
+        entry = dict(id=uid, first=first, seen=seen)
+        if partial:
+            entry["partial"] = True
+        for k in keys:
+            history[k] = (
+                dict(entry, street=zip_streets[k]) if k in zip_streets else entry
+            )
+        if partial:
+            continue
+        for r in group:
+            r.update(flatId=uid, first=first)
+            keep.append(r)
+    feed["items"] = keep
+    feed["flatHistory"] = history
+    print(len({r["flatId"] for r in keep}), "eindeutige Wohnungen")
+
+
 def save(results):
     path = Path("docs/flats.json")
     previous = json.loads(path.read_text()) if path.exists() else {}
     feed = public(results, previous, datetime.now(timezone.utc))
     locations.locate(feed, previous)
     listing_info.annotate(feed, previous, results, scan.fixed_term)
+    identify_flats(feed, previous)
     projects.refresh(feed, previous)
     path.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n")
     print(len(feed["items"]), "Angebote einschliesslich früherer Sichtungen")

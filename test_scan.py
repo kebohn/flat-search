@@ -301,3 +301,71 @@ class TextLeaseTests(unittest.TestCase):
                 self.assertFalse(feed["items"])
             else:
                 self.assertTrue(all(i.get("leaseHint") for i in feed["items"]))
+
+
+class FlatIdentity(unittest.TestCase):
+    def group(self, *rows, previous=None, day="2026-12-01"):
+        import publish
+
+        stamp = day + "T12:00:00+00:00"
+        base = dict(
+            address="Teststr. 2, 8004 Zürich",
+            rooms=5,
+            area=120,
+            price=3500,
+            seen=stamp,
+            first=stamp,
+        )
+        feed = dict(
+            updated=stamp,
+            items=[dict(base, source=url, url=url, **data) for url, data in rows],
+        )
+        publish.identify_flats(feed, previous or {})
+        return feed
+
+    def test_three_portals_then_later_repost(self):
+        a = "https://www.homegate.ch/mieten/4001234567"
+        b = a.replace("homegate", "immoscout24")
+        f = self.group(
+            (a, {}),
+            (b, dict(address="8004 Zürich")),
+            ("c", dict(address="Teststrasse 2")),
+        )
+        self.assertEqual(len({x["flatId"] for x in f["items"]}), 1)
+        later = self.group(("d", {}), previous=f, day="2026-12-14")
+        self.assertEqual(later["items"][0]["first"], f["updated"])
+        self.assertEqual(later["items"][0]["flatId"], f["items"][0]["flatId"])
+        expired = self.group(("d", {}), previous=f, day="2027-01-15")
+        self.assertEqual(expired["items"][0]["first"], expired["updated"])
+
+    def test_zip_conflicts_and_size(self):
+        d = dict(published="2026-11-30")
+        f = self.group(
+            ("a", d),
+            ("b", dict(d, address="8004 Zürich")),
+            ("c", dict(area=119)),
+            ("d", dict(rooms=4.5)),
+        )
+        self.assertEqual(len(f["items"]), 2)
+        self.assertEqual(len({x["flatId"] for x in f["items"]}), 1)
+        other = self.group(
+            ("e", dict(d, address="Teststr. 4, 8004 Zürich")),
+            previous=f,
+            day="2026-12-02",
+        )
+        self.assertEqual(other["items"][0]["first"], other["updated"])
+        f = self.group(
+            ("a", d),
+            ("b", dict(d, address="Teststr. 4, 8004 Zürich")),
+            ("c", dict(d, address="8004 Zürich")),
+        )
+        self.assertEqual(len({x["flatId"] for x in f["items"]}), 3)
+
+    def test_net_and_partial(self):
+        f = self.group(
+            ("a", dict(netRent=3200)),
+            ("b", dict(price=3200, note="Brutto prüfen")),
+            ("c", dict(area=130)),
+        )
+        self.assertEqual(len({x["flatId"] for x in f["items"]}), 2)
+        self.assertFalse(self.group(("a", dict(swapShare=True)), ("b", {}))["items"])

@@ -200,8 +200,11 @@ def details(text, x=None):
         result["swap"] = True
         if wanted := swap_wanted(t):
             result["swapWanted"] = wanted
-        if re.search(r"flat[- ]share swap|wg[- ]anteil", t):
-            result["swapShare"] = True
+    if re.search(
+        r"\b(?:flat[- ]share swap|wg[- ]anteil|zimmer in (?:einer |unserer )?wg|room in a shared (?:flat|apartment))\b",
+        t,
+    ):
+        result["swapShare"] = True
     move = next(
         (
             day(x.get(k))

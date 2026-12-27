@@ -4,10 +4,11 @@ function message(feed, test) {
   if (test) return {title:'Wohnungsradar Zürich',body:'Browser-Push funktioniert.',tag:'radar-test'};
   const unique = new Map();
   for (const r of feed.items) {
-    if (r.rooms<5 || r.area<120 || !(r.price>0 && r.price<=4000) || /\bbefristet/i.test(r.note)) continue;
+    if (r.swapShare || !(r.rooms>=5 && r.area>=120) || !(r.price>0 && r.price<=4000) || /\bbefristet/i.test(r.note)) continue;
     const street = r.address.split(',')[0].toLowerCase().replace('str.','strasse');
-    const key = /[a-z] \d/.test(street) ? [street,r.area,r.rooms,r.price].join('|') : r.url;
-    if (!unique.has(key) || r.first < unique.get(key).first) unique.set(key,r);
+    const key = r.flatId || (/[a-z] \d/.test(street) ? [street,r.area,r.rooms,r.price].join('|') : r.url);
+    const prior=unique.get(key);
+    if (!prior || r.first < prior.first || (r.first===prior.first && r.netRent)) unique.set(key,r);
   }
   const fresh = [...unique.values()].filter(r=>r.first===feed.updated);
   if (!fresh.length) return null;
