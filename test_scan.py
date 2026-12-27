@@ -212,3 +212,92 @@ class LeaseTests(unittest.TestCase):
             "Bewerbung bis 1. März",
         ]:
             self.assertFalse(scan.fixed_term(t), t)
+
+
+class TextLeaseTests(unittest.TestCase):
+    def test_details(self):
+        import publish
+        from datetime import datetime, timezone
+
+        url = "https://rentumo.ch/inserate/5-zimmer-123"
+
+        def make():
+            return {
+                url: scan.row("Rentumo", url, "Testweg 1, Zürich", 5, 3900, area=125)
+            }
+
+        def page(text):
+            return (
+                '<script type="application/ld+json">'
+                + json.dumps({"@type": "Apartment", "description": text})
+                + "</script><p>Weitere Wohnung befristet</p>"
+            )
+
+        rows = make()
+        scan.check_details(
+            rows, lambda _: page("Befristete Zwischennutzung bis 30.06.2027"), 0
+        )
+
+        def run(rows, prev):
+            return publish.public(
+                [("Rentumo", rows, "", 1)], prev, datetime.now(timezone.utc)
+            )
+
+        f = run(rows, {})
+        self.assertFalse(f["items"])
+        rows = make()
+        scan.check_details(rows, lambda _: "", 0)
+        self.assertFalse(run(rows, f)["items"])
+        rows = make()
+        scan.check_details(
+            rows, lambda _: page("Unbefristet, Mindestmietdauer 1 Jahr"), 0
+        )
+        self.assertTrue(run(rows, f)["items"])
+
+    def test_terms(self):
+        for t in (
+            "Zwischennutzung",
+            "Be- fristet",
+            "Mietvertrag endet am 1. Mai 2027",
+            "Verfügbar bis spätestens Ende April 2027",
+            "limited until 31 May 2027",
+            "Mietdauer 01.01.2027 – 01.02.2028",
+        ):
+            self.assertTrue(scan.fixed_term(t), t)
+        for t in (
+            "Keine Befristung",
+            "Bewerbung bis Ende Mai",
+            "Vermietung ab sofort. Besichtigung bis 1. Mai",
+            "Mindestmietdauer 12 Monate",
+            "Unbefristet ab Mai",
+        ):
+            self.assertFalse(scan.fixed_term(t) or scan.possible_term(t), t)
+        self.assertTrue(scan.possible_term("Wohnen bis Ende Juli 2027"))
+
+    def test_duplicate(self):
+        import publish
+        from datetime import datetime, timezone
+
+        def entry(site, t):
+            u = "https://www." + site.lower() + ".ch/mieten/4000000100"
+            return (
+                site,
+                {
+                    u: scan.row(
+                        site, u, "Testweg 1, 8004 Zürich", 5, 3800, extra=t, area=120
+                    )
+                },
+                "",
+                1,
+            )
+
+        for term in ("Befristet", "Wohnen bis Ende März 2027"):
+            feed = publish.public(
+                [entry("Homegate", term), entry("ImmoScout24", "")],
+                {},
+                datetime.now(timezone.utc),
+            )
+            if term == "Befristet":
+                self.assertFalse(feed["items"])
+            else:
+                self.assertTrue(all(i.get("leaseHint") for i in feed["items"]))

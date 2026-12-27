@@ -117,7 +117,7 @@
       "name": "Rentumo",
       "count": 62,
       "pages": 3,
-      "note": "Seiten 1–3",
+      "note": "Seiten 1–3 · 4 Detailtexte geprüft",
       "url": "https://rentumo.ch/miete-wohnung/zuerich-kanton-zuerich/5-zimmer",
       "overlap": 0
     },
@@ -997,27 +997,6 @@
       "swap": true
     },
     {
-      "url": "https://rentumo.ch/inserate/5-5-zimmer-153-m-1-stock-649218",
-      "source": "Rentumo",
-      "providers": [
-        "Rentumo"
-      ],
-      "address": "Zollikerstrasse 134, Zürich",
-      "rooms": 5.5,
-      "area": 153.0,
-      "price": 2200,
-      "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
-      "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T06:44:58+00:00",
-      "point": {
-        "lat": 47.356426,
-        "lon": 8.560146,
-        "kind": "address"
-      },
-      "kreis": 8,
-      "quartier": "Mühlebach"
-    },
-    {
       "url": "https://rentumo.ch/inserate/5-5-zimmer-122-m-1-stock-765892",
       "source": "Rentumo",
       "providers": [
@@ -1324,5 +1303,8 @@
       },
       "checked": "2026-12-27"
     }
+  ],
+  "shortLetIds": [
+    "b31964bbb0738954efd2cf08"
   ]
 }

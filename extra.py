@@ -1,4 +1,4 @@
-"""Parsers for publicly visible Swiss rental results. No detail-page requests."""
+"""Parsers for publicly visible Swiss rental results. Detail checks for Rentumo run separately in scan.py."""
 
 import json, re
 from urllib.parse import urljoin, urlsplit

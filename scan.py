@@ -19,27 +19,126 @@ pages = int(os.getenv("PAGES", "12"))
 now = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def fixed_term(text):
+def lease_text(text):
+    import unicodedata
+    from html import unescape
+
+    text = unescape(str(text))
+    if "<" in text:
+        text = BeautifulSoup(text, "html.parser").get_text(" ", strip=True)
     text = (
-        " ".join(BeautifulSoup(str(text), "html.parser").stripped_strings)
-        if "<" in str(text)
-        else str(text)
+        unicodedata.normalize("NFKC", text)
+        .casefold()
+        .replace("\xad", "")
+        .replace("\u200b", "")
     )
-    text = " ".join(text.lower().split())
+    text = re.sub(r"\bbe[-\s]+frist", "befrist", text)
     text = re.sub(
-        r"\b(?:nicht|kein(?:e|er|en)?)\s+(?:befrist\w*|zeitlich begrenzt|zwischenmiete)\b",
+        r"\b(?:nicht|ohne|kein\w*)\s+(?:eine?\s+)?(?:befrist\w*|zeitlich begrenzt|zwischenmiet\w*|zwischennutzung)\b",
         "",
         text,
     )
+    text = re.sub(
+        r"\b(?:bewerb\w*|anmeld\w*|besichtigung\w*|eingabefrist|antworten|rückmeldung|unterlagen|angebote? gültig|garagenplatz|parkplatz)\b[^.!?]{0,40}?\bbis\b",
+        "",
+        text,
+    )
+    return " ".join(text.split())
+
+
+_END = (
+    r"(?:(?:zum|ende|mitte|anfang|maximal|spätestens)\s+)*(?:\d{1,2}[./]\s*(?:\d{1,2}[./]|[a-zäöü]+)|20\d{2}\b|(?:"
+    + "|".join(listing_info.MONTHS)
+    + r")\b)"
+)
+
+
+def fixed_term(text):
+    t = lease_text(text)
     return bool(
         re.search(
-            r"\b(?:befrist\w*|nur bis (?:ende |zum )?\d{1,2}\.\d{1,2}\.\d{4}|zeitmiet\w*|zwischenmiet\w*|temporär\w*|temporaer\w*|temporary|temporarily|temporary housing|fixed[- ]term|short[- ]term|zeitlich (?:limitiert|begrenzt)|auf zeit|durée déterminée|temporaire|tempo determinato)\b"
-            r"|\b(?:mietdauer|miete|mietende|mietzeit|mietvertrag|vermietung|vermieten|mieten|verfügbar|mietbar|verfügbar ab|ab|vom|von)\b.{0,55}?\bbis (?:zum |ende |mitte |anfang |max\. )?(?:\d|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)"
-            r"|\b(?:nur|maximal|höchstens|für maximal|für genau) (?:für )?\d+ (?:monate|wochen|jahre)\b"
-            r"|\bmietdauer\s*:?\s*\d{1,2} (?:monate|wochen|jahre)\b",
-            text,
+            r"\b(?:befrist\w*|zeitmiet\w*|zwischen[- ]?(?:miet\w*|nutzung\w*)|temporär\w*|temporaer\w*|temporary|temporarily|fixed[- ]term|short[- ]term|zeitlich (?:limitiert|begrenzt)|auf zeit|durée déterminée|temporaire|tempo determinato)\b"
+            r"|\b(?:mietdauer|miete|mietende|mietzeit|mietvertrag|vermietung|vermieten|mieten|verfügbar|mietbar|ab|vom|von|nur)\b.{0,55}?\bbis\s+"
+            + _END
+            + r"|\b(?:nur|maximal|höchstens|für maximal|für genau) (?:für )?\d+ (?:monate|wochen|jahre)\b"
+            r"|\b(?:mietdauer|mietzeit)\s*:?\s*\d{1,2} (?:monate|wochen|jahre)\b"
+            r"|\b(?:vertragsende|mietende|mietvertrag endet|mietverhältnis endet|rückgabe der wohnung)\s*:?\s*(?:am |per |auf den )?"
+            + _END
+            + r"|\b(?:limited until|available (?:only )?until|lease ends|à louer jusqu['’]au|disponible jusqu['’]au)\s+\w+"
+            r"|\b(?:mietdauer|mietzeit|vermietung|mietvertrag)\s*:?\s*(?:vom |ab )?"
+            + listing_info.DATE
+            + r"\s*[-–—]\s*"
+            + listing_info.DATE,
+            t,
         )
     )
+
+
+def possible_term(text):
+    t = lease_text(text)
+    if re.search(r"\b(?:unbefrist\w*|unbegrenzte mietdauer|auf unbestimmte zeit)\b", t):
+        return False
+    return bool(
+        re.search(
+            r"\bbis\s+"
+            + _END
+            + r"|\b(?:für|auf) (?:ca\.? )?(?:\d+|ein|eine|zwei|drei|sechs|zwölf) (?:monate?|wochen?|jahre?)\b|\b(?:übergangslösung|zwischennutz\w*|short stay|auf begrenzte zeit)\b|"
+            + listing_info.DATE
+            + r"\s*[-–—]\s*"
+            + listing_info.DATE,
+            t,
+        )
+    )
+
+
+def rentumo_text(raw):
+    # Only the listing itself, never related offers, site-wide notices or FAQs.
+    soup = BeautifulSoup(raw, "html.parser")
+    for tag in soup.select('script[type="application/ld+json"]'):
+        try:
+            data = json.loads(tag.string or "")
+        except ValueError:
+            continue
+        for ad in data if isinstance(data, list) else [data]:
+            if (
+                isinstance(ad, dict)
+                and ad.get("@type") in ("Apartment", "Residence", "House")
+                and ad.get("description")
+            ):
+                return str(ad.get("name", "")) + " " + str(ad["description"])
+    return ""
+
+
+def check_details(rows, fetch, delay):
+    attempted = read = 0
+    for url, r in rows.items():
+        if not matches(r):
+            continue
+        r["leaseUnchecked"] = True
+        if (
+            attempted >= 12
+            or delay > 10
+            or not url.startswith("https://rentumo.ch/inserate/")
+        ):
+            continue
+        time.sleep(delay)
+        attempted += 1
+        try:
+            text = rentumo_text(fetch(url))
+        except (requests.RequestException, ValueError) as error:
+            if str(error) in ("HTTP 403", "HTTP 429"):
+                attempted = 12
+            continue
+        if not text:
+            continue
+        read += 1
+        r.pop("leaseUnchecked")
+        r.update(listing_info.details(text))
+        if fixed_term(text):
+            r["Hinweise"] += ", Befristet"
+        elif possible_term(text):
+            r["leaseHint"] = True
+    return read
 
 
 def row(n, url, address, rooms, price, gross=False, extra="", area=None):
@@ -67,6 +166,7 @@ def row(n, url, address, rooms, price, gross=False, extra="", area=None):
         m2=area,
         Hinweise=", ".join(flags),
         Link=url,
+        leaseHint=possible_term(extra),
         **listing_info.details(extra),
     )
 
@@ -369,11 +469,17 @@ def scan(n):
 
             for r in parse(n, u, raw):
                 if r:
+                    old = rows.get(r["Link"])
+                    if old and "Befristet" in old["Hinweise"]:
+                        continue
                     rows[r["Link"]] = r
         if not rows:
             status += " · keine auswertbaren Inserate"
     except Exception as e:
         status = f"Unvollständig · {str(e)[:105]}"
+    if n == "Rentumo" and rows:
+        number = check_details(rows, fetch, delay)
+        status += f" · {number} Detailtexte geprüft"
     if n in PATHS and not os.getenv("PUBLIC_RUN"):
         local, files, errors = imports(n, url, row)
         if files:

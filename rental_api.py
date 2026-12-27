@@ -106,7 +106,16 @@ def listing(name, x, row):
     }[name] + ident
     body = " ".join(
         str(x.get(k) or "")
-        for k in ("title", "description", "property_type", "categories")
+        for k in (
+            "title",
+            "description",
+            "summary",
+            "description_text",
+            "key_facts",
+            "subtitle",
+            "property_type",
+            "categories",
+        )
     )
     if re.search(
         r"\b(?:einfamilienhaus|reihenhaus|doppelhaushälfte|familienhaus|villa|house|maison individuelle|wg[- ]zimmer|gewerberaum|bürofläche)\b",
@@ -118,7 +127,13 @@ def listing(name, x, row):
         re.I,
     ):
         return
-    if x.get("is_temporary") or x.get("fixed_term") or x.get("available_until"):
+    if any(
+        str(x.get(k)).lower() in ("true", "1", "yes")
+        for k in ("is_temporary", "fixed_term", "is_fixed_term", "isTemporary")
+    ) or any(
+        listing_info.day(x.get(k))
+        for k in ("available_until", "availableUntil", "lease_end", "rental_end_date")
+    ):
         body += " befristet"
     p = x.get("price")
     if (pick(p, "currency") or x.get("currency") or "CHF") != "CHF":

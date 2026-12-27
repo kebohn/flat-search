@@ -1,6 +1,7 @@
 """Generate the minimal public GitHub Pages feed from online results only."""
 
 import json, os, re
+from hashlib import sha256
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -13,6 +14,19 @@ import listing_info
 import projects
 
 
+def fingerprint(link):
+    return sha256(link.encode()).hexdigest()[:24]
+
+
+def lease_key(link):
+    # The two Swiss portals also publish the same SMG listing ID.
+    m = re.fullmatch(
+        r"https://(?:www\.)?(?:homegate|immoscout24)\.ch/(?:de/)?(?:mieten|rent)/(4[0-9]{9})/?",
+        link,
+    )
+    return "smg:" + m[1] if m else link
+
+
 def public(results, previous, at):
     cutoff = (at - timedelta(hours=48)).isoformat(timespec="seconds")
     stamp = at.isoformat(timespec="seconds")
@@ -23,6 +37,24 @@ def public(results, previous, at):
         for _, rows, _, _ in results
         for link, r in rows.items()
         if "Befristet" in r["Hinweise"]
+    }
+    # A missing detail page must not resurrect a confirmed short let.
+    excluded.update(
+        link
+        for _, rows, _, _ in results
+        for link, r in rows.items()
+        if r.get("leaseUnchecked")
+        and fingerprint(link) in previous.get("shortLetIds", [])
+    )
+    keys = {lease_key(link) for link in excluded}
+    excluded.update(link for link in items if lease_key(link) in keys)
+    for link in excluded:
+        items.pop(link, None)
+    hints = {
+        lease_key(link)
+        for _, rows, _, _ in results
+        for link, r in rows.items()
+        if r.get("leaseHint")
     }
     states = []
     origins = {}
@@ -50,7 +82,11 @@ def public(results, previous, at):
                 ),
             )
         for link, r in rows.items():
-            if link in excluded or not scan.matches(r) or "Import" in r["Hinweise"]:
+            if (
+                lease_key(link) in keys
+                or not scan.matches(r)
+                or "Import" in r["Hinweise"]
+            ):
                 continue
             host = urlsplit(link).hostname or ""
             if not any(
@@ -76,12 +112,29 @@ def public(results, previous, at):
                 area=float(str(r["m2"]).replace(",", ".")),
                 price=r["CHF"],
                 note=r["Hinweise"],
+                leaseUnchecked=bool(r.get("leaseUnchecked")),
                 first=old.get(link, {}).get("first", stamp),
                 seen=stamp,
             )
             if name in coops.DIRECT or r.get("Genossenschaft"):
                 items[link]["coop"] = r.get("Genossenschaft", name)
-    return dict(updated=stamp, sources=states, items=list(items.values()))
+    for link, item in items.items():
+        if lease_key(link) in hints:
+            item["leaseHint"] = True
+    blocked = sorted(
+        {
+            fingerprint(link)
+            for _, rows, _, _ in results
+            for link, r in rows.items()
+            if link in excluded
+            and r["Quelle"] == "Rentumo"
+            and re.fullmatch(r"https://rentumo.ch/inserate/[a-zA-Z0-9-]+", link)
+            and scan.matches(dict(r, Hinweise=""))
+        }
+    )
+    return dict(
+        updated=stamp, sources=states, items=list(items.values()), shortLetIds=blocked
+    )
 
 
 def save(results):

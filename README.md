@@ -38,7 +38,7 @@ In der [App](https://kebohn.github.io/flat-search/) auf **Push einrichten** und 
 
 Für einen Test im Workflow Wohnungsradar unter **Run workflow** auf main die Option **Nur Push testen** wählen. Die lokale Testmeldung nach der Browserfreigabe bestätigt lediglich die Anzeige auf dem Gerät. Bei neuen Treffern sendet der Workflow eine Sammelmeldung. Inserate, die nach mehr als 48 Stunden wieder auftauchen, können erneut als neu gelten. Ohne WEB_PUSH läuft die Suche weiter. Zum Abschalten das Abo in der App deaktivieren und das Secret löschen.
 
-Erkannte Befristungen und Zwischenmieten werden ausgeschlossen. Wenn eine Befristung nur im vollständigen Inserat steht und auf der Suchseite fehlt, kann das Angebot trotzdem erscheinen.
+Erkannte Befristungen und Zwischenmieten werden ausgeschlossen. Bei Rentumo prüft der Radar zusätzlich bis zu zwölf öffentliche Detailbeschreibungen pro Lauf. Unsichere Hinweise im Text und fehlende Rentumo-Detailtexte werden gekennzeichnet. Wenn eine Befristung nur im vollständigen Inserat steht und auf der Suchseite fehlt, kann das Angebot trotzdem erscheinen.
 
 ## Genossenschaften und weitere Quellen
 
