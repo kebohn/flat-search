@@ -337,6 +337,7 @@ def read_picture(url):
 
 
 FIELDS = (
+    "netRent",
     "newBuild",
     "moveIn",
     "published",
@@ -359,6 +360,8 @@ def annotate(feed, previous, results, fixed):
         url = item["url"]
         prior = old.get(url, {})
         for field in (*FIELDS, "pictureCheck"):
+            if field == "netRent" and prior.get("price") != item.get("price"):
+                continue
             if field in prior:
                 item.setdefault(field, prior[field])
         images = []

@@ -161,9 +161,14 @@ def listing(name, x, row):
                 rooms = number(m[1])
     if not all((price, rooms, area)):
         return
-    return listing_info.enrich(
+    result = listing_info.enrich(
         row(name, link, addr, rooms, price, bool(gross), body, area), x
     )
+
+    net = number(pick(p, "net", "net_rent") or x.get("net_rent"))
+    if result and gross and net and 0 < net < gross:
+        result["netRent"] = net
+    return result
 
 
 def decode(name, payload, row):

@@ -41,6 +41,13 @@ class RentalApi(unittest.TestCase):
     def run_portal(self, name="Homegate"):
         return api.collect(name, scan.row, 4000, self.fallback)
 
+    def test_net_rent(self):
+        for net in (3310, 4100, None):
+            x = dict(SAMPLE, price=dict(SAMPLE["price"], net=net))
+            row = api.listing("ImmoScout24", x, scan.row)
+            self.assertEqual(row["CHF"], 4000)
+            self.assertEqual(row.get("netRent"), 3310 if net == 3310 else None)
+
     def test_scrappa(self):
         self.get.return_value.json.return_value = {
             "success": True,

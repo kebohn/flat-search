@@ -668,7 +668,8 @@
       "pictureCheck": {
         "6f02c11ba8344adf258b": [],
         "4852b3a9bba2f69530e0": []
-      }
+      },
+      "netRent": 3310
     },
     {
       "url": "https://www.homegate.ch/mieten/4003637687",
@@ -807,7 +808,8 @@
       },
       "kreis": 4,
       "quartier": "Langstrasse",
-      "moveIn": "2027-01-16"
+      "moveIn": "2027-01-16",
+      "netRent": 3310
     },
     {
       "url": "https://www.immoscout24.ch/mieten/4003609473",
