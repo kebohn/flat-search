@@ -454,7 +454,13 @@
       "quartier": "Wollishofen",
       "moveIn": "sofort",
       "published": "2026-10-04",
-      "swap": true
+      "swap": true,
+      "swapWanted": [
+        "ab 3 Zi.",
+        "bis CHF 4’000",
+        "bevorzugt Kreis 3/4/6/7",
+        "Haustiere erlaubt"
+      ]
     },
     {
       "url": "https://flatfox.ch/en/flat/8004-zurich/86419439/",
@@ -475,7 +481,12 @@
       "quartier": "Langstrasse",
       "moveIn": "sofort",
       "published": "2026-10-05",
-      "swap": true
+      "swap": true,
+      "swapWanted": [
+        "3–5 Zi.",
+        "mind. CHF 1’000 günstiger",
+        "Kreis 4"
+      ]
     },
     {
       "url": "https://flatfox.ch/en/flat/hagenholzstr-94-8050-zurich/86621709/",
@@ -522,7 +533,12 @@
       "quartier": "Langstrasse",
       "moveIn": "sofort",
       "published": "2026-12-15",
-      "swap": true
+      "swap": true,
+      "swapWanted": [
+        "ab 3 Zi.",
+        "Zürich"
+      ],
+      "swapShare": true
     },
     {
       "url": "https://www.homegate.ch/mieten/4003717749",
@@ -858,7 +874,12 @@
       "kreis": 4,
       "quartier": "Langstrasse",
       "portalSeen": "2026-12-15",
-      "swap": true
+      "swap": true,
+      "swapWanted": [
+        "ab 3 Zi.",
+        "Zürich"
+      ],
+      "swapShare": true
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38549510",
@@ -948,7 +969,14 @@
       "kreis": 10,
       "quartier": "Höngg",
       "portalSeen": "2026-11-01",
-      "swap": true
+      "swap": true,
+      "swapWanted": [
+        "3.5 oder grosse 2.5 Zi.",
+        "ab 80 m²",
+        "bis ca. CHF 3’300",
+        "bevorzugt Kreis 2 (Enge)/3/4/5/6/7/8 (Nähe Kreuzplatz) · Wipkingen",
+        "grosser Balkon oder Terrasse"
+      ]
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564961",
@@ -971,7 +999,12 @@
       "kreis": 4,
       "quartier": "Langstrasse",
       "portalSeen": "2026-10-05",
-      "swap": true
+      "swap": true,
+      "swapWanted": [
+        "3–5 Zi.",
+        "mind. CHF 1’000 günstiger",
+        "Kreis 4"
+      ]
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564966",
@@ -994,7 +1027,13 @@
       "kreis": 2,
       "quartier": "Wollishofen",
       "portalSeen": "2026-10-04",
-      "swap": true
+      "swap": true,
+      "swapWanted": [
+        "ab 3 Zi.",
+        "bis CHF 4’000",
+        "bevorzugt Kreis 3/4/6/7",
+        "Haustiere erlaubt"
+      ]
     },
     {
       "url": "https://rentumo.ch/inserate/5-5-zimmer-122-m-1-stock-765892",

@@ -26,7 +26,7 @@ a.badge{text-decoration:none}a.badge:hover,a.badge:focus-visible{text-decoration
 article:focus{outline:3px solid #178474;outline-offset:2px}
 .tagIcon{font:14px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;flex:none}
 .badge.place{background:#e4f2ef;color:#12564d}
-.badge.warning{background:#ffe8ca;color:#863a00}
+.badge.wanted{background:#e8e5fc;color:#453187}.badge.warning{background:#ffe8ca;color:#863a00}
 .badge.timing{background:#f2f2ef;color:#424b46;font-weight:550}
 @media(min-width:801px){article{grid-template-columns:minmax(280px,2.4fr) 1fr 1fr auto auto;gap:14px}}
 
@@ -195,7 +195,10 @@ function infoTags(r){
   place.append(infoBadge('📍',rough+'Kreis '+r.kreis,'place'),infoBadge('🏘️',rough+r.quartier,'place'));
   if(rough)place.title='Ungefähre Zuordnung anhand der PLZ-Mitte'
  }else place.append(infoBadge('📍','Kreis und Quartier offen','timing'));
- if(r.swap)place.append(infoBadge('🔄','Tauschwohnung','warning'));
+ if(r.swap){
+  place.append(infoBadge('🔄',r.swapShare?'Tausch · nur WG-Anteil':'Tauschwohnung','warning'));
+  place.append(infoBadge('🔎','Gesucht · '+(r.swapWanted?.join(' · ')||'keine Angaben'),'wanted'))
+ }
  else if(r.signals.has('swap'))place.append(infoBadge('🔄','Tausch möglich · Bildhinweis','warning'));
  if(r.leaseHint)place.append(infoBadge('⚠️','Evtl. befristet · Text prüfen','warning'));
  else if(r.leaseUnchecked)place.append(infoBadge('⚠️','Befristung ungeprüft','warning'));
@@ -265,6 +268,8 @@ function render(){
  if(r.leaseHint)group.leaseHint=true;
  if(r.leaseUnchecked)group.leaseUnchecked=true;
  if(r.swap)group.swap=true;
+ if(r.swapShare)group.swapShare=true;
+ if((r.swapWanted?.length||0)>(group.swapWanted?.length||0))group.swapWanted=r.swapWanted;
  for(const flag of Object.values(r.pictureCheck||{}).flat())group.signals.add(flag);
  if(r.moveIn&&!group.moveIn)group.moveIn=r.moveIn;
  for(const field of ['published','portalSeen','first']){

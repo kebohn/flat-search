@@ -101,3 +101,45 @@ class InfoTest(TestCase):
         self.assertTrue(
             info.swap(info.read_picture("https://media2.homegate.ch/a.png"))
         )
+
+
+class SwapTest(TestCase):
+    def test_request_only(self):
+        text = "Wohnungstausch 5.5 Zi. Kreis 2 CHF 3500. Wir suchen ab 3 Zimmer in Zürich, max. Miete 4000 CHF. Idealerweise im Kreis 3/4/6/7."
+        self.assertEqual(
+            info.details(text)["swapWanted"],
+            ["ab 3 Zi.", "bis CHF 4’000", "bevorzugt Kreis 3/4/6/7"],
+        )
+        for t in (
+            "Wohnungstausch 5.5 Zi. Kreis 2",
+            "Kein Tausch. Suche 3 Zimmer",
+            "Tauschwohnung gesucht. Wir bieten 5 Zimmer in Zürich",
+        ):
+            self.assertNotIn("swapWanted", info.details(t))
+
+    def test_discount(self):
+        t = "Wohnungstausch. Ich suche eine Wohnung min. 1000.- günstiger als meine im K4. Zwischen 3-5 Zi."
+        self.assertEqual(
+            info.details(t)["swapWanted"],
+            ["3–5 Zi.", "mind. CHF 1’000 günstiger", "Kreis 4"],
+        )
+
+    def test_share(self):
+        d = info.details(
+            "Flat-share swap. Looking for a minimum of 3 rooms in the city of Zürich."
+        )
+        self.assertTrue(d["swapShare"])
+        self.assertEqual(d["swapWanted"], ["ab 3 Zi.", "Zürich"])
+
+    def test_alternatives(self):
+        d = info.details(
+            "Ich suche 3½ oder grosse 2,5 Zimmer mit mindestens 80 m². Budget maximal ca. CHF 3'300.",
+            {"is_swap": True},
+        )
+        self.assertEqual(
+            d["swapWanted"],
+            ["3.5 oder grosse 2.5 Zi.", "ab 80 m²", "bis ca. CHF 3’300"],
+        )
+        self.assertEqual(
+            info.details("Tauschwohnung. 4½ Zimmer gesucht.")["swapWanted"], ["4.5 Zi."]
+        )

@@ -66,6 +66,123 @@ def swap(text):
     )
 
 
+def swap_wanted(text):
+    """Only publish controlled labels from the request side of a swap."""
+    starts = list(
+        re.finditer(
+            r"\b(?:ich suche|wir suchen|suche|gesucht|wunschwohnung|im tausch gegen|"
+            r"im gegenzug suche ich|looking for|in exchange for|wanted|tauschen? gegen)\b"
+            r"(?!\s+(?:eine?n? )?(?:nachmieter|tauschpartner|mitbewohner))",
+            text,
+        )
+    )
+    if not starts:
+        return []
+    # The offer may be described between a short intro and a detailed request.
+    s = text[starts[-1].end() :][:600]
+    s = re.split(
+        r"\b(?:wir bieten|ich biete|meine wohnung|unsere wohnung|das angebot|"
+        r"bei interesse|interested|we offer|our apartment|my apartment|the offer|kontakt)\b",
+        s,
+    )[0]
+    if starts[-1][0] == "gesucht":
+        before = re.search(
+            r"\b(?:ab |mindestens )?[1-9](?:[.,]5|½)?[- ]?(?:zimmer(?:-wohnung)?|zi\.?)\s*$",
+            text[: starts[-1].start()],
+        )
+        if before:
+            s = before[0] + " " + s
+    s = re.sub(r"(\d)½", r"\1.5", s).replace(",5", ".5")
+    tags = []
+    num = r"[1-9](?:\.5)?"
+    rooms = re.search(
+        rf"(?<![\d.])(?:(ab|min\.?|mind\.?|mindestens|minimum of|at least|bis|max\.?|maximal)\s*)?"
+        rf"({num})(?:\s*(bis|[-–]|oder|or)\s*(grosse |große )?({num}))?\s*[- ]?\s*"
+        r"(?:zimmer[n]?|zi|rooms?|pièces?)\b",
+        s,
+    )
+    if rooms:
+        limit, a, sep, large, b = rooms.groups()
+        prefix = (
+            ("bis " if limit.startswith(("bis", "max")) else "ab ") if limit else ""
+        )
+        if sep in ("oder", "or"):
+            a += " oder " + ("grosse " if large else "") + b
+        elif b:
+            a += "–" + b
+        tags.append(prefix + a + " Zi.")
+    area = re.search(
+        r"\b(ab|min\.?|mind\.?|mindestens|at least|bis|max\.?|maximal)?\s*(\d{2,3})\s*m[²2]\b",
+        s,
+    )
+    if area:
+        prefix = (
+            ("bis " if area[1].startswith(("bis", "max")) else "ab ") if area[1] else ""
+        )
+        tags.append(prefix + area[2] + " m²")
+    money = r"(?<!\d)(\d{1,2}['’ ]?\d{3}|\d{3})(?!\d)"
+    discount = re.search(
+        r"(min\.?|mindestens|mind\.?)?\s*(?:chf\s*)?"
+        + money
+        + r"(?:\.-)?\s*(?:chf\s*)?(?:günstiger|weniger|cheaper)",
+        s,
+    )
+    budget = re.search(
+        r"\b(max\.?|maximal|höchstens|bis(?: zu)?|up to|budget)\s*(?:miete|liegt bei)?\s*:?\s*(ca\.?\s*)?(?:chf\s*)?"
+        + money
+        + r"(?!\s*(?:m²|m2)\b)",
+        s,
+    )
+
+    def francs(value):
+        return "CHF " + f"{int(re.sub('[^0-9]', '', value)):,}".replace(",", "’")
+
+    if discount:
+        tags.append(
+            ("mind. " if discount[1] else "") + francs(discount[2]) + " günstiger"
+        )
+    elif budget:
+        tags.append("bis " + ("ca. " if budget[2] else "") + francs(budget[3]))
+    districts = []
+    for m in re.finditer(
+        r"\b(?:kreise?n?|k)\s*((?:1[0-2]|[1-9])\b(?:\s*(?:\(enge\)\s*)?(?:/|,|oder|und)\s*(?:1[0-2]|[1-9])\b)*)",
+        s,
+    ):
+        districts.extend(re.findall(r"\d+", m[1]))
+    places = [
+        name
+        for name in dict.fromkeys(n for _, n, _ in POLYGONS)
+        if name not in ("City", "Hard", "Werd")
+        and re.search(r"\b" + re.escape(name.lower()) + r"\b", s)
+    ]
+    if "2 (enge)" in s and "Enge" in places and "2" in districts:
+        districts[districts.index("2")] = "2 (Enge)"
+        places.remove("Enge")
+    if "8" in districts and "kreuzplatz" in s:
+        districts[districts.index("8")] = "8 (Nähe Kreuzplatz)"
+    if districts:
+        places.insert(0, "Kreis " + "/".join(dict.fromkeys(districts)))
+    if places:
+        tags.append(
+            (
+                "bevorzugt "
+                if re.search(r"bevorzugt|idealerweise|am liebsten", s)
+                else ""
+            )
+            + " · ".join(places)
+        )
+    elif re.search(r"\bz(?:ü|ue|u)rich\b", s):
+        tags.append("Zürich")
+    if re.search(r"gross\w* balkon oder (?:einer? )?terrasse", s):
+        tags.append("grosser Balkon oder Terrasse")
+    if re.search(
+        r"haustiere (?:müssen|sollten) erlaubt|haustiere sind erlaubt.{0,30}müsste es in deiner wohnung auch",
+        text,
+    ):
+        tags.append("Haustiere erlaubt")
+    return tags
+
+
 def details(text, x=None):
     x = x or {}
     t = " ".join(str(text).lower().split())
@@ -81,6 +198,10 @@ def details(text, x=None):
         result["newBuild"] = True
     if swap(t) or x.get("is_swap") is True or x.get("is_exchange") is True:
         result["swap"] = True
+        if wanted := swap_wanted(t):
+            result["swapWanted"] = wanted
+        if re.search(r"flat[- ]share swap|wg[- ]anteil", t):
+            result["swapShare"] = True
     move = next(
         (
             day(x.get(k))
@@ -144,7 +265,16 @@ def details(text, x=None):
 
 def enrich(record, x):
     if record:
-        record.update(details("", x))
+        record.update(
+            details(
+                (
+                    x.get("description")
+                    if x.get("is_swap") or x.get("is_exchange")
+                    else ""
+                ),
+                x,
+            )
+        )
         images = x.get("images") or x.get("image_urls") or []
         if isinstance(images, list):
             record["_images"] = [
@@ -206,7 +336,15 @@ def read_picture(url):
         return
 
 
-FIELDS = ("newBuild", "moveIn", "published", "portalSeen", "swap")
+FIELDS = (
+    "newBuild",
+    "moveIn",
+    "published",
+    "portalSeen",
+    "swap",
+    "swapWanted",
+    "swapShare",
+)
 
 
 def annotate(feed, previous, results, fixed):
