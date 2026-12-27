@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-26T18:39:27+00:00",
+  "updated": "2026-12-27T06:44:58+00:00",
   "sources": [
     {
       "name": "Flatfox",
-      "count": 183,
+      "count": 179,
       "pages": 32,
-      "note": "Bis zu 3200 von 37246 CH-Einträgen",
+      "note": "Bis zu 3200 von 37229 CH-Einträgen",
       "url": "https://flatfox.ch/api/v1/public-listing/?limit=100",
       "overlap": 0
     },
@@ -99,7 +99,7 @@
     },
     {
       "name": "UrbanHome",
-      "count": 106,
+      "count": 107,
       "pages": 6,
       "note": "Seiten 1–6",
       "url": "https://www.urbanhome.ch/suchen/mieten/wohnen/zh/zuerich",
@@ -364,8 +364,8 @@
     {
       "name": "Stadt Zürich",
       "count": 0,
-      "pages": 2,
-      "note": "Nächste Ausschreibung am 8. Januar 2027 · E-Vermietung leitet zur Anmeldung weiter",
+      "pages": 0,
+      "note": "robots.txt",
       "url": "https://www.stadt-zuerich.ch/de/lebenslagen/wohnen/freie-wohnungen.html",
       "group": "Weitere Wohnungsangebote"
     },
@@ -501,12 +501,35 @@
       "published": "2026-12-09"
     },
     {
+      "url": "https://flatfox.ch/en/flat/8004-zurich/86636594/",
+      "source": "Flatfox",
+      "providers": [
+        "Flatfox"
+      ],
+      "address": "8004 Zürich",
+      "rooms": 5.5,
+      "area": 150.0,
+      "price": 2350,
+      "note": "Bedingungen prüfen",
+      "first": "2026-12-27T06:44:58+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "point": {
+        "lat": 47.378006,
+        "lon": 8.52337,
+        "kind": "zipcode"
+      },
+      "kreis": 4,
+      "quartier": "Langstrasse",
+      "moveIn": "sofort",
+      "published": "2026-12-15",
+      "swap": true
+    },
+    {
       "url": "https://www.homegate.ch/mieten/4003717749",
       "source": "Home",
       "providers": [
         "Homegate",
-        "Home",
-        "ImmoStreet"
+        "Home"
       ],
       "address": "Hagenholzstrasse 86",
       "rooms": 5.0,
@@ -514,7 +537,7 @@
       "price": 3503,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.414009,
         "lon": 8.557575,
@@ -523,8 +546,8 @@
       "kreis": 11,
       "quartier": "Seebach",
       "pictureCheck": {
-        "11044a4e99fa3b901c9a": [],
-        "f71646374bdaceacef26": []
+        "e42adfef6c74a2c0523b": [],
+        "6b293cb154c7ca4e39d9": []
       }
     },
     {
@@ -532,8 +555,7 @@
       "source": "Home",
       "providers": [
         "Homegate",
-        "Home",
-        "ImmoStreet"
+        "Home"
       ],
       "address": "Hagenholzstrasse 86",
       "rooms": 5.5,
@@ -541,7 +563,7 @@
       "price": 3503,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.414009,
         "lon": 8.557575,
@@ -550,8 +572,8 @@
       "kreis": 11,
       "quartier": "Seebach",
       "pictureCheck": {
-        "52f09b4c1e673780ff10": [],
-        "73a85b923feb76b46df9": []
+        "ab1f58cacda59754dd2a": [],
+        "65b4212c9e6ac19ad10d": []
       }
     },
     {
@@ -559,8 +581,7 @@
       "source": "Home",
       "providers": [
         "Homegate",
-        "Home",
-        "ImmoStreet"
+        "Home"
       ],
       "address": "Hagenholzstr. 94",
       "rooms": 5.5,
@@ -568,7 +589,7 @@
       "price": 3700,
       "note": "Brutto prüfen",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.413567,
         "lon": 8.558337,
@@ -577,8 +598,8 @@
       "kreis": 11,
       "quartier": "Seebach",
       "pictureCheck": {
-        "ada39f93d65883b6a35d": [],
-        "105b79e579a2eff98432": []
+        "87b8b86c22941290663c": [],
+        "1e2e3dc6bac0422d8206": []
       }
     },
     {
@@ -586,8 +607,7 @@
       "source": "Home",
       "providers": [
         "Homegate",
-        "Home",
-        "ImmoStreet"
+        "Home"
       ],
       "address": "Regulastrasse 21B",
       "rooms": 5.5,
@@ -595,7 +615,7 @@
       "price": 3950,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.415367,
         "lon": 8.511477,
@@ -604,8 +624,8 @@
       "kreis": 11,
       "quartier": "Affoltern",
       "pictureCheck": {
-        "6e3fce42d2c34939f797": [],
-        "536192c269b7788a2ca8": []
+        "7616b143acf4b73c7005": [],
+        "c7437a62a584854a67cd": []
       }
     },
     {
@@ -613,8 +633,7 @@
       "source": "Home",
       "providers": [
         "Homegate",
-        "Home",
-        "ImmoStreet"
+        "Home"
       ],
       "address": "Militärstr. 105",
       "rooms": 5.5,
@@ -622,7 +641,7 @@
       "price": 3600,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.378925,
         "lon": 8.528816,
@@ -631,8 +650,8 @@
       "kreis": 4,
       "quartier": "Langstrasse",
       "pictureCheck": {
-        "655ba61f2ad78478d079": [],
-        "3720a35bdf9175fdbc4c": []
+        "6f02c11ba8344adf258b": [],
+        "4852b3a9bba2f69530e0": []
       }
     },
     {
@@ -640,8 +659,7 @@
       "source": "Home",
       "providers": [
         "Homegate",
-        "Home",
-        "ImmoStreet"
+        "Home"
       ],
       "address": "Hagenholzstrasse 94",
       "rooms": 5.5,
@@ -649,7 +667,7 @@
       "price": 3507,
       "note": "Brutto prüfen",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.413567,
         "lon": 8.558337,
@@ -658,8 +676,8 @@
       "kreis": 11,
       "quartier": "Seebach",
       "pictureCheck": {
-        "6625bfb56195184b4a0e": [],
-        "1cb83370821793892251": []
+        "0483876fe810006180f9": [],
+        "ed127ab7b8321ef23346": []
       }
     },
     {
@@ -667,8 +685,7 @@
       "source": "Home",
       "providers": [
         "Homegate",
-        "Home",
-        "ImmoStreet"
+        "Home"
       ],
       "address": "Rautihalde 28",
       "rooms": 5.5,
@@ -676,7 +693,7 @@
       "price": 3490,
       "note": "Brutto prüfen",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.386993,
         "lon": 8.473866,
@@ -686,8 +703,8 @@
       "quartier": "Altstetten",
       "moveIn": "2027-02-01",
       "pictureCheck": {
-        "1d8f64b51f533bcd1757": [],
-        "954dd5ff7ce419309122": []
+        "82cb3046b3c78d40c093": [],
+        "a0c80d8407c44d9cf291": []
       }
     },
     {
@@ -702,7 +719,7 @@
       "price": 3503,
       "note": "",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.414009,
         "lon": 8.557575,
@@ -723,14 +740,15 @@
       "price": 3503,
       "note": "",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.414009,
         "lon": 8.557575,
         "kind": "address"
       },
       "kreis": 11,
-      "quartier": "Seebach"
+      "quartier": "Seebach",
+      "moveIn": "2027-02-01"
     },
     {
       "url": "https://www.immoscout24.ch/mieten/4003690387",
@@ -744,7 +762,7 @@
       "price": 3700,
       "note": "",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.413567,
         "lon": 8.558337,
@@ -765,14 +783,15 @@
       "price": 3600,
       "note": "",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.378925,
         "lon": 8.528816,
         "kind": "address"
       },
       "kreis": 4,
-      "quartier": "Langstrasse"
+      "quartier": "Langstrasse",
+      "moveIn": "2027-01-16"
     },
     {
       "url": "https://www.immoscout24.ch/mieten/4003609473",
@@ -786,14 +805,15 @@
       "price": 3490,
       "note": "",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.386993,
         "lon": 8.473866,
         "kind": "address"
       },
       "kreis": 9,
-      "quartier": "Altstetten"
+      "quartier": "Altstetten",
+      "moveIn": "2027-02-01"
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38639178",
@@ -807,14 +827,15 @@
       "price": 3503,
       "note": "Brutto prüfen",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.414009,
         "lon": 8.557575,
         "kind": "address"
       },
       "kreis": 11,
-      "quartier": "Seebach"
+      "quartier": "Seebach",
+      "portalSeen": "2026-12-22"
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38609443",
@@ -828,14 +849,16 @@
       "price": 2350,
       "note": "Brutto prüfen, Bedingungen prüfen",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.378006,
         "lon": 8.52337,
         "kind": "zipcode"
       },
       "kreis": 4,
-      "quartier": "Langstrasse"
+      "quartier": "Langstrasse",
+      "portalSeen": "2026-12-15",
+      "swap": true
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38549510",
@@ -849,14 +872,15 @@
       "price": 3700,
       "note": "Brutto prüfen",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.413567,
         "lon": 8.558337,
         "kind": "address"
       },
       "kreis": 11,
-      "quartier": "Seebach"
+      "quartier": "Seebach",
+      "portalSeen": "2026-12-10"
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38509009",
@@ -870,14 +894,15 @@
       "price": 3600,
       "note": "Brutto prüfen",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.378925,
         "lon": 8.528816,
         "kind": "address"
       },
       "kreis": 4,
-      "quartier": "Langstrasse"
+      "quartier": "Langstrasse",
+      "portalSeen": "2026-11-28"
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38392074",
@@ -891,14 +916,16 @@
       "price": 3490,
       "note": "Brutto prüfen",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.386993,
         "lon": 8.473866,
         "kind": "address"
       },
       "kreis": 9,
-      "quartier": "Altstetten"
+      "quartier": "Altstetten",
+      "moveIn": "2027-02-01",
+      "portalSeen": "2026-11-07"
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564838",
@@ -912,14 +939,16 @@
       "price": 3896,
       "note": "Brutto prüfen",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.408718,
         "lon": 8.50045,
         "kind": "zipcode"
       },
       "kreis": 10,
-      "quartier": "Höngg"
+      "quartier": "Höngg",
+      "portalSeen": "2026-11-01",
+      "swap": true
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564961",
@@ -933,14 +962,16 @@
       "price": 3400,
       "note": "Brutto prüfen, Bedingungen prüfen",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.378006,
         "lon": 8.52337,
         "kind": "zipcode"
       },
       "kreis": 4,
-      "quartier": "Langstrasse"
+      "quartier": "Langstrasse",
+      "portalSeen": "2026-10-05",
+      "swap": true
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564966",
@@ -954,14 +985,37 @@
       "price": 3950,
       "note": "Brutto prüfen, Bedingungen prüfen",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.340488,
         "lon": 8.53752,
         "kind": "zipcode"
       },
       "kreis": 2,
-      "quartier": "Wollishofen"
+      "quartier": "Wollishofen",
+      "portalSeen": "2026-10-04",
+      "swap": true
+    },
+    {
+      "url": "https://rentumo.ch/inserate/5-5-zimmer-153-m-1-stock-649218",
+      "source": "Rentumo",
+      "providers": [
+        "Rentumo"
+      ],
+      "address": "Zollikerstrasse 134, Zürich",
+      "rooms": 5.5,
+      "area": 153.0,
+      "price": 2200,
+      "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
+      "first": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
+      "point": {
+        "lat": 47.356426,
+        "lon": 8.560146,
+        "kind": "address"
+      },
+      "kreis": 8,
+      "quartier": "Mühlebach"
     },
     {
       "url": "https://rentumo.ch/inserate/5-5-zimmer-122-m-1-stock-765892",
@@ -975,7 +1029,7 @@
       "price": 3310,
       "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.378925,
         "lon": 8.528816,
@@ -996,7 +1050,7 @@
       "price": 3800,
       "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.370224,
         "lon": 8.563405,
@@ -1004,27 +1058,6 @@
       },
       "kreis": 7,
       "quartier": "Hottingen"
-    },
-    {
-      "url": "https://rentumo.ch/inserate/5-5-zimmer-153-m-1-stock-649218",
-      "source": "Rentumo",
-      "providers": [
-        "Rentumo"
-      ],
-      "address": "Zollikerstrasse 134, Zürich",
-      "rooms": 5.5,
-      "area": 153.0,
-      "price": 2200,
-      "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
-      "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
-      "point": {
-        "lat": 47.356426,
-        "lon": 8.560146,
-        "kind": "address"
-      },
-      "kreis": 8,
-      "quartier": "Mühlebach"
     },
     {
       "url": "https://rentumo.ch/inserate/ihr-neues-zuhause-am-zuerichberg-682941",
@@ -1038,7 +1071,7 @@
       "price": 3800,
       "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-27T06:44:58+00:00",
       "point": {
         "lat": 47.370224,
         "lon": 8.563405,
