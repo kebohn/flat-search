@@ -59,7 +59,7 @@ article.project{grid-template-columns:minmax(0,1fr) auto auto;gap:14px}
 <small>Der Code ist privat und nur bis zum Schliessen dieses Dialogs verfügbar. Nicht teilen oder ins Repository schreiben.</small></div>
 <p><a href="https://github.com/kebohn/flat-search/actions/workflows/scan.yml" target="_blank" rel="noopener">Test über GitHub Actions</a> mit «Run workflow» und «Nur Push testen».</p>
 </dialog>
-<nav class="views" aria-label="Angebotsart"><button id="rentals" aria-pressed="true">Wohnungen</button><button id="developments" aria-pressed="false">🏗️ Neubauprojekte</button></nav>
+<nav class="views" aria-label="Angebotsart"><button id="rentals" aria-pressed="true">🏠 Wohnungen</button><button id="developments" aria-pressed="false">🏗️ Neubauprojekte</button></nav>
 <section class="tools"><h2 id="title">Wohnungen</h2><div class="row"><button id="saved" aria-pressed="false">Gemerkt (0)</button><select id="order" aria-label="Sortierung"><option value="first">Neueste zuerst</option><option value="price">Günstigste zuerst</option><option value="area">Grösste zuerst</option></select></div></section>
 <p id="projectIntro" class="sub" hidden>Geplanter Bezug in den nächsten 24 Monaten. Die Projekte umfassen Wohnungen ab 5 Zimmern. Fläche, Bruttomiete und Verfügbarkeit sind für einzelne Wohnungen noch zu prüfen.</p>
 <section id="mapBox" aria-label="Standorte der Wohnungen" hidden>
@@ -248,15 +248,6 @@ function render(){
  $('developments').setAttribute('aria-pressed',projectsView);
  $('order').hidden=projectsView;$('projectIntro').hidden=!projectsView;
  $('addrLegend').hidden=projectsView;$('roughLegend').textContent=projectsView?'≈ Gebiet, keine Hausadresse':'≈ PLZ-Gebiet';
- if(projectsView){
-  const items=projects.filter(r=>!only||stars.has(r.key));
-  $('saved').textContent='Gemerkt ('+projects.filter(r=>stars.has(r.key)).length+')';
-  $('saved').setAttribute('aria-pressed',only);
-  $('title').textContent=items.length+(items.length===1?' Projekthinweis':' Projekthinweise');
-  $('list').replaceChildren(...items.map(projectCard));
-  if(!items.length)$('list').append(el('div',only?'Keine gemerkten Projekte.':'Zurzeit keine passenden Neubauprojekte.','empty'));
-  showLocations(items);return
- }
  const groups=new Map();
  const direct=new Set(feed.sources.filter(s=>s.group==='Genossenschaften').map(s=>s.name));
  for(const r of [...feed.items].sort((a,b)=>b.seen.localeCompare(a.seen))){
@@ -283,6 +274,16 @@ function render(){
  }
  }
  const rows=[...groups.values()];
+ $('rentals').textContent='🏠 Wohnungen ('+rows.length+')';
+ if(projectsView){
+  const items=projects.filter(r=>!only||stars.has(r.key));
+  $('saved').textContent='Gemerkt ('+projects.filter(r=>stars.has(r.key)).length+')';
+  $('saved').setAttribute('aria-pressed',only);
+  $('title').textContent=items.length+(items.length===1?' Projekthinweis':' Projekthinweise');
+  $('list').replaceChildren(...items.map(projectCard));
+  if(!items.length)$('list').append(el('div',only?'Keine gemerkten Projekte.':'Zurzeit keine passenden Neubauprojekte.','empty'));
+  showLocations(items);return
+ }
  $('saved').textContent='Gemerkt ('+rows.filter(r=>stars.has(r.key)).length+')';
  $('saved').setAttribute('aria-pressed',only);
  const order=$('order').value,items=rows.filter(r=>!only||stars.has(r.key)).sort((a,b)=>order==='price'?a.price-b.price:order==='area'?b.area-a.area:b.first.localeCompare(a.first)||a.price-b.price);
