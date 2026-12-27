@@ -287,11 +287,13 @@ function render(){
  $('addrLegend').hidden=projectsView;$('roughLegend').textContent=projectsView?'≈ Gebiet, keine Hausadresse':'≈ PLZ-Gebiet';
  const groups=new Map();
  const direct=new Set(feed.sources.filter(s=>s.group==='Genossenschaften').map(s=>s.name));
- const active=feed.items.filter(r=>Date.now()-Date.parse(r.seen)<=48*3600000&&r.area>=120&&r.rooms>=5&&r.price>0&&r.price<=4000&&r.url.startsWith('https://'));
+ const active=feed.items.filter(r=>Date.now()-Date.parse(r.seen)<=48*3600000&&!r.swapShare&&r.area>=120&&r.rooms>=5&&r.price>0&&r.price<=4000&&r.url.startsWith('https://'));
  const keys=listingKeys(active);
  let migrated=false;
  for(const r of active.sort((a,b)=>b.seen.localeCompare(a.seen))){
- const {key,old}=keys.get(r);
+ const {key:legacy,old}=keys.get(r);
+ const key=r.flatId||legacy;
+ if(legacy!==key&&stars.delete(legacy)){stars.add(key);migrated=true}
  if(!groups.has(key))groups.set(key,{...r,key,signals:new Set(),links:new Map(),coops:new Set()});
  const group=groups.get(key);
  if(old!==key&&stars.delete(old)){stars.add(key);migrated=true}
