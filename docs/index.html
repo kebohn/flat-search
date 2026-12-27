@@ -38,6 +38,29 @@ article:focus{outline:3px solid #178474;outline-offset:2px}
 article.project{grid-template-columns:minmax(0,1fr) auto auto;gap:14px}
 .project h3{margin:0 0 6px}.project p{margin:7px 0 1px;font-size:14px}
 @media(max-width:580px){.views{width:100%}.views button{flex:auto;padding:9px 5px;font-size:13px}article.project{grid-template-columns:1fr auto}.project .lead{grid-column:1}.project .heart{grid-column:2}.project .visit{grid-column:1/-1}}
+.contactBtn{display:flex;align-items:center;gap:7px;margin-top:8px;font-weight:650;background:#edf6f1;color:#125950;border-color:#cfe3d9;padding:9px 12px}
+#contact{width:min(610px,96vw);max-width:96vw;max-height:94dvh;padding:20px;overscroll-behavior:contain}
+#contactObject{font-weight:600;margin-bottom:12px}
+#wishSummary:not(:empty){border-radius:10px;background:#f2effc;color:#453187;padding:9px 12px;font-size:14px;margin-bottom:12px}
+#contact label{display:block;font-size:14px;font-weight:650;min-width:0}
+#contact label[hidden]{display:none}
+#contact input,#contact textarea,#contact select{font:400 16px/1.45 system-ui;color:inherit;width:100%;margin:4px 0 10px;padding:9px 10px;border:1px solid #becfc9;border-radius:10px;background-color:white}
+#contact select{padding-right:30px}
+#contact textarea{display:block;resize:vertical;min-height:180px;margin-bottom:0}
+#contact small{font-weight:400;font-size:13px}
+#contact .locate{flex:none}
+#contact .composeOptions label{flex:1}
+#contact .composeActions{margin:8px 0;flex-wrap:wrap}
+#contact .composeActions>*{flex:1 1 auto;margin:0;font-size:14px;font-weight:600}
+#contact #destination{width:auto;max-width:100%}
+#contact #copyDraft{background:#125950;color:white;border:1px solid #125950}
+#contact #openAd{background:#edf6f1;color:#125950}
+@media(max-width:520px){
+ #contact{padding:14px}
+ #contact .composeOptions{display:block}
+ #contact #copyDraft{flex-basis:100%}
+ #contact textarea{height:32dvh}
+}
 </style>
 <header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#126355" stroke-width="2.5"><path d="M3 15 16 4l13 11v13H3z"/><path d="M10 28V15h12v13M16 15v13"/></svg>Wohnungsradar</div><div class="row"><small id="stamp" role="status">Lade Ergebnisse …</small><button id="refresh" aria-label="Daten neu laden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1 6"/></svg></button></div></header>
 <main><section class="hero"><div class="kicker">Mietwohnungen</div><h1>Stadt Zürich</h1><div class="tags"><span>Ab 5 Zimmern</span><span>Ab 120 m²</span><span>Bis CHF 4’000</span></div>
@@ -58,6 +81,26 @@ article.project{grid-template-columns:minmax(0,1fr) auto auto;gap:14px}
 <p>Öffne <a href="https://github.com/kebohn/flat-search/settings/secrets/actions/new" target="_blank" rel="noopener">GitHub Secrets</a>. Trage als Name <b>WEB_PUSH</b> ein und füge den Code unter Secret ein. Wähle «Add secret». Ein vorhandenes Secret über «Update» ersetzen.</p>
 <small>Der Code ist privat und nur bis zum Schliessen dieses Dialogs verfügbar. Nicht teilen oder ins Repository schreiben.</small></div>
 <p><a href="https://github.com/kebohn/flat-search/actions/workflows/scan.yml" target="_blank" rel="noopener">Test über GitHub Actions</a> mit «Run workflow» und «Nur Push testen».</p>
+</dialog>
+<dialog id="contact" aria-labelledby="contactTitle">
+ <div class="row"><h2 id="contactTitle">Kontakt aufnehmen</h2><button id="closeContact" aria-label="Schliessen">✕</button></div>
+ <div id="contactObject"></div>
+ <div id="wishSummary"></div>
+ <div class="row composeOptions">
+  <label>Vorlage<select id="tone"><option value="family">Als Familie</option><option value="short">Kurz &amp; neutral</option></select></label>
+  <label>Unterschrift<input id="signature" placeholder="Vor- und Nachname" autocomplete="name"></label>
+ </div>
+ <label id="offerField">Unsere Tauschwohnung<input id="offer" placeholder="z. B. 3.5 Zimmer in Wiedikon, CHF 2’400"></label>
+ <label>Persönlicher Satz <small>optional</small><input id="intro" placeholder="Was gefällt euch gerade an dieser Wohnung?"></label>
+ <div class="row"><label for="draft">Nachricht</label><small id="count"></small></div>
+ <textarea id="draft" rows="11" lang="de-CH" spellcheck="true"></textarea>
+ <div class="row"><small id="contactFeedback" role="status"></small><button class="locate" id="rebuild">Neu erstellen</button></div>
+ <div class="row composeActions">
+  <button id="copyDraft">Text kopieren</button>
+  <select id="destination" aria-label="Portal auswählen"></select>
+  <a id="openAd" class="visit" target="_blank" rel="noopener noreferrer">Inserat öffnen ↗</a>
+ </div>
+ <small>Entwürfe bleiben bis zum Neuladen in diesem Tab. Zum Senden den Text im Portal einfügen.</small>
 </dialog>
 <nav class="views" aria-label="Angebotsart"><button id="rentals" aria-pressed="true">🏠 Wohnungen</button><button id="developments" aria-pressed="false">🏗️ Neubauprojekte</button></nav>
 <section class="tools"><h2 id="title">Wohnungen</h2><div class="row"><button id="saved" aria-pressed="false">Gemerkt (0)</button><select id="order" aria-label="Sortierung"><option value="first">Neueste zuerst</option><option value="price">Günstigste zuerst</option><option value="area">Grösste zuerst</option></select></div></section>
@@ -216,6 +259,102 @@ function viewProjects(enabled){
 }
 $('rentals').onclick=()=>viewProjects(false);
 $('developments').onclick=()=>viewProjects(true);
+// Keep personal information in page memory only. Never include it in portal URLs.
+const drafts=new Map();
+let target,generated='';
+function contactButton(r){
+ const button=el('button','Kontakt aufnehmen','contactBtn');
+ button.setAttribute('aria-label','Kontakt aufnehmen · '+(r.name||r.address));
+ button.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>');
+ button.onclick=()=>openContact(r);
+ return button
+}
+function compose(r){
+ const family=$('tone').value==='family',offer=$('offer').value.trim();
+ const personal=$('intro').value.trim(),signature=$('signature').value.trim();
+ const paragraphs=['Guten Tag'];
+ if(r.project){
+  paragraphs.push('Wir interessieren uns für das Projekt «'+r.name+'». '+(family?'Für unsere Familie suchen wir':'Wir suchen')+' eine Wohnung mit mindestens 5 Zimmern und 120 m² Wohnfläche. Unser Budget liegt bei maximal CHF 4’000 pro Monat inklusive Nebenkosten.')
+ }else{
+  const street=r.address.split(',')[0].replace(/str\.(?=\s*\d)/i,'strasse');
+  const locality=/^\d{4} Zürich$/i.test(street)?' in '+street:/strasse \d/i.test(street)?' an der '+street:/weg \d/i.test(street)?' am '+street:' ('+street+')';
+  const flat=r.rooms+'-Zimmer-Wohnung'+locality;
+  const opening=r.swap?'Ihr Tauschangebot für die '+flat+' hat uns angesprochen.':'Wir interessieren uns für Ihre '+flat+'.';
+  paragraphs.push(opening+(family?' Wir suchen als Familie ein langfristiges Zuhause in Zürich. Die '+r.area+' m² würden uns den Platz bieten, den wir uns für unseren Alltag wünschen.':''))
+ }
+ if(personal)paragraphs.push(personal);
+ if(r.project){
+  paragraphs.push(r.closed?'Gibt es eine Warteliste für den Fall, dass eine passende Wohnung frei wird?':'Sind Wohnungen in dieser Grösse und Preisklasse vorgesehen? Wir würden gerne erfahren, wann die Vermietung beginnt und ob wir uns bereits vormerken lassen können.')
+ }else if(r.swap){
+  if(offer)paragraphs.push('Unsere Wohnung zum Tausch – '+offer);
+  paragraphs.push(offer?'Käme unsere Wohnung für Sie infrage? Gerne schicken wir Ihnen weitere Informationen und vereinbaren bei Interesse eine gegenseitige Besichtigung.':'Ist Ihr Tauschangebot noch aktuell? Gerne schicken wir Ihnen die Eckdaten und Fotos unserer Wohnung.')
+ }else{
+  if(r.coops?.size)paragraphs.push('Gerne würden wir mehr über die Genossenschaft und die Voraussetzungen für eine Bewerbung erfahren.');
+  paragraphs.push(family?'Wann könnten wir die Wohnung besichtigen? Wir freuen uns über einen Terminvorschlag und schicken Ihnen auf Wunsch gerne unsere Unterlagen.':'Dürften wir die Wohnung besichtigen? Wir freuen uns über einen Terminvorschlag.')
+ }
+ paragraphs.push('Freundliche Grüsse'+(signature?'\n'+signature:''));
+ return paragraphs.join('\n\n')
+}
+function rememberDraft(status=''){
+ const text=$('draft').value;
+ drafts.set(target.key,{text,generated,intro:$('intro').value});
+ $('count').textContent=text.length+' Zeichen';
+ $('copyDraft').disabled=!text.trim();
+ $('contactFeedback').textContent=status
+}
+function refreshDraft(force=false){
+ if(!force&&$('draft').value!==generated){
+  rememberDraft('Für geänderte Angaben «Neu erstellen» wählen.');
+  return
+ }
+ generated=compose(target);
+ $('draft').value=generated;
+ rememberDraft()
+}
+function openContact(r){
+ target=r;
+ const saved=drafts.get(r.key);
+ $('contactObject').textContent=r.project?r.name:r.address+' · '+r.rooms+' Zimmer · CHF '+chf.format(r.price);
+ $('wishSummary').textContent=r.swap?'🔎 Gesucht · '+(r.swapWanted?.join(' · ')||'Details im Inserat prüfen'):'';
+ $('offerField').hidden=!r.swap;
+ $('intro').value=saved?.intro||'';
+ $('intro').placeholder=r.project?'Was gefällt euch an diesem Projekt?':'Was gefällt euch gerade an dieser Wohnung?';
+ const portals=$('destination'),links=r.project?[[r.source,r.url]]:[...r.links];
+ const urls=new Set();
+ portals.replaceChildren();
+ for(const [name,url] of links){
+  if(urls.has(url))continue;
+  urls.add(url);
+  portals.add(new Option(platform(name),url,false,url===r.url))
+ }
+ portals.hidden=urls.size<2;
+ $('openAd').textContent=r.project?'Projekt öffnen ↗':'Inserat öffnen ↗';
+ portals.onchange=()=>$('openAd').href=portals.value;
+ portals.onchange();
+ generated=saved?.generated??'';
+ $('draft').value=saved?.text??'';
+ refreshDraft();
+ if(saved&&saved.text!==saved.generated)rememberDraft('Eigener Entwurf');
+ $('contact').showModal();
+ $('contact').scrollTop=0
+}
+for(const id of ['tone','intro','signature','offer'])$(id).oninput=()=>refreshDraft();
+$('draft').oninput=()=>rememberDraft();
+$('rebuild').onclick=()=>{
+ if($('draft').value===generated||confirm('Eigene Änderungen durch die aktuelle Vorlage ersetzen?'))refreshDraft(true)
+};
+$('closeContact').onclick=()=>$('contact').close();
+$('copyDraft').onclick=async()=>{
+ const field=$('draft'),text=field.value,key=target.key;
+ try{
+  await navigator.clipboard.writeText(text);
+  if(target.key===key&&field.value===text)rememberDraft('Text kopiert. Jetzt im Portal einfügen.')
+ }catch{
+  if(target.key!==key)return;
+  field.focus();field.select();
+  rememberDraft('Text markiert. Bitte manuell kopieren.')
+ }
+};
 function projectCard(r,i){
  const card=el('article','','project'),lead=el('div','','lead');
  card.id=r.cardId='project-'+i;card.tabIndex=-1;
@@ -234,6 +373,7 @@ function projectCard(r,i){
  }
  const a=el('a','Zum Projekt ↗','visit');
  a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',r.name+' öffnen');
+ lead.append(contactButton(r));
  card.append(lead,a,heart(r));
  return card
 }
@@ -366,6 +506,7 @@ function render(){
   const locate=el('button',r.point.kind!=='address'?'PLZ-Gebiet zeigen':'Auf Karte zeigen','locate');
   locate.onclick=()=>focusLocation(r);lead.append(locate)
  }
+ lead.append(contactButton(r));
  card.append(lead,spec,price,a,btn);list.append(card)
  }
  showLocations(items)
