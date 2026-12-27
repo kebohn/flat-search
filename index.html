@@ -245,6 +245,38 @@ function heart(r){
 
  return btn
 }
+function listingKeys(rows){
+ const keys=new Map(),net=new Map(),swaps=new Map();
+ for(const r of rows){
+  const street=r.address.split(',')[0].toLowerCase().replace('str.','strasse');
+  const exact=/[a-z] \d/.test(street);
+  const old=exact?[street,r.area,r.rooms,r.price].join('|'):r.url;
+  keys.set(r,{key:old,old});
+  if(exact&&r.netRent>0&&r.netRent<r.price){
+   const alias=[street,r.area,r.rooms,r.netRent].join('|');
+   if(!net.has(alias))net.set(alias,new Set());
+   net.get(alias).add(old)
+  }
+  // PLZ centroids alone cannot identify a flat. Require a matching ad date
+  // and a unique swap offer per portal with the same specifications.
+  const day=r.published||r.portalSeen;
+  if(!exact&&r.swap&&day&&/^\d{4} Zürich$/i.test(r.address)){
+   const id=['swap',r.address,r.rooms,r.area,r.price,day].join('|');
+   if(!swaps.has(id))swaps.set(id,[]);
+   swaps.get(id).push(r)
+  }
+ }
+ for(const [id,matches] of swaps){
+  if(new Set(matches.map(r=>r.source)).size!==matches.length)continue;
+  if(new Set(matches.map(r=>r.moveIn).filter(Boolean)).size>1)continue;
+  for(const r of matches)keys.get(r).key=id
+ }
+ for(const [r,entry] of keys){
+  const match=net.get(entry.old);
+  if(match?.size===1&&r.note?.includes('Brutto prüfen'))entry.key=[...match][0]
+ }
+ return keys
+}
 function render(){
  if(!feed)return;
  const projects=(feed.projects||[]).filter(r=>r.url?.startsWith('https://')&&r.end>=calendarDay(Date.now()));
@@ -255,12 +287,17 @@ function render(){
  $('addrLegend').hidden=projectsView;$('roughLegend').textContent=projectsView?'≈ Gebiet, keine Hausadresse':'≈ PLZ-Gebiet';
  const groups=new Map();
  const direct=new Set(feed.sources.filter(s=>s.group==='Genossenschaften').map(s=>s.name));
- for(const r of [...feed.items].sort((a,b)=>b.seen.localeCompare(a.seen))){
- if(Date.now()-Date.parse(r.seen)>48*3600000||r.area<120||r.rooms<5||!(r.price>0&&r.price<=4000)||!r.url.startsWith('https://'))continue;
- const street=r.address.split(',')[0].toLowerCase().replace('str.','strasse');
- const key=/[a-z] \d/.test(street)?[street,r.area,r.rooms,r.price].join('|'):r.url;
+ const active=feed.items.filter(r=>Date.now()-Date.parse(r.seen)<=48*3600000&&r.area>=120&&r.rooms>=5&&r.price>0&&r.price<=4000&&r.url.startsWith('https://'));
+ const keys=listingKeys(active);
+ let migrated=false;
+ for(const r of active.sort((a,b)=>b.seen.localeCompare(a.seen))){
+ const {key,old}=keys.get(r);
  if(!groups.has(key))groups.set(key,{...r,key,signals:new Set(),links:new Map(),coops:new Set()});
  const group=groups.get(key);
+ if(old!==key&&stars.delete(old)){stars.add(key);migrated=true}
+ if(r.netRent&&r.price>r.netRent){
+  group.price=r.price;group.url=r.url;group.note=r.note
+ }
  if(r.point&&(!group.point||group.point.kind==='zipcode')){
   group.point=r.point;group.kreis=r.kreis;group.quartier=r.quartier
  }
@@ -282,6 +319,7 @@ function render(){
   if(!group.links.has(name))group.links.set(name,r.url);
  }
  }
+ if(migrated)try{localStorage.setItem('flats',JSON.stringify([...stars]))}catch{}
  const rows=[...groups.values()];
  $('rentals').textContent='🏠 Wohnungen ('+rows.length+')';
  if(projectsView){
