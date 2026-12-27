@@ -61,6 +61,58 @@ article.project{grid-template-columns:minmax(0,1fr) auto auto;gap:14px}
  #contact #copyDraft{flex-basis:100%}
  #contact #draft{height:32dvh}
 }
+/* Rental cards */
+article.flat{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:18px 22px 14px}
+.flatTop,.flatFoot,.flatFacts,.flatHead,.flatActions,.flatMeta,.flatFlags{display:flex;align-items:center;gap:8px}
+.flatTop,.flatHead{align-items:flex-start}
+.flatTop{gap:20px}
+.flatHead{flex:1;flex-direction:column;gap:2px}
+.flat h3{margin:0;line-height:1.35;font-size:20px}
+.flat .heart{align-self:flex-start;flex:none;margin:-5px -5px 0 0}
+.flatFacts{margin-top:1px;gap:18px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.flatFacts .price{min-width:135px;text-align:right;font-size:21px;font-weight:750;color:#075950}
+.flatFacts .price small{font-weight:450;letter-spacing:0;font-size:12px}
+.flat .district,.flatMeta,.flat .sourceLinks{font-size:13px;font-weight:500;line-height:1.5;color:#516c67}
+.flat .district{background:none;border:0;padding:0;display:inline-flex;align-items:center;gap:5px;text-align:left}
+.flat button.district{color:#126657}
+.flat button.district:hover{text-decoration:underline}
+.flat .district svg,.flatMeta svg{width:15px;height:15px;flex:none}
+.flatMeta,.flatFlags,.flatFoot,.sourceLinks{flex-wrap:wrap}
+.flatMeta{gap:5px 16px}
+.flatMeta>span{display:inline-flex;align-items:center;gap:5px}
+.flat .flatFlags:empty{display:none}
+.flatFlags{gap:5px 8px}
+.flatFlags .hint{margin:0;font-size:12px}
+.flat .wanted{background:#f4f2fa;color:#504778;font-size:13px;border:0;margin:0;padding:7px 10px;border-radius:8px}
+.flat .wanted summary{padding:0;gap:8px;font-weight:600}
+.flat .wanted summary::after{font-size:16px;line-height:1}
+.flat .wanted div{padding-top:5px}
+.flatFoot{border-top:1px solid #e6ece9;padding-top:11px;justify-content:space-between}
+.flat .sourceLinks{display:flex;gap:4px 12px}
+.sourceLinks a{color:#35635c;text-decoration:underline;text-decoration-color:#c3d6d2;text-underline-offset:3px}
+.sourceLinks a:hover{color:#073f3e;text-decoration-color:currentColor}
+.flat .contactBtn,.flat .visit{margin:0;padding:9px 15px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px}
+.flat .contactBtn{background:white;border-color:#c6d9d4}
+.flat .contactBtn:hover{background:#edf6f1}
+.flat .visit svg{width:15px;height:15px}
+@media(max-width:760px){
+ article.flat{gap:9px;padding:15px}
+ .flatTop{display:grid;grid-template-columns:1fr auto;gap:9px}
+ .flat .heart{grid-column:2;grid-row:1;margin:-6px}
+ .flat h3{font-size:18px}
+ .flatFacts{grid-column:1/-1;gap:12px;font-size:15px}
+ .flatFacts .price{order:-1;min-width:0;font-size:19px;border-right:1px solid #dce5e2;padding-right:12px}
+ .flatFacts .price small{display:none}
+ .flatMeta{font-size:12px;gap:4px 12px}
+ .flatFoot{gap:11px;padding-top:9px}
+ .flatActions{width:100%}
+ .flat .contactBtn,.flat .visit{flex:1;padding:8px;min-height:42px}
+}
+@media(max-width:360px){
+ .flatFacts{gap:8px;font-size:14px}
+ .flatFacts .price{font-size:17px;padding-right:8px}
+ article.flat{padding:12px}
+}
 </style>
 <header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#126355" stroke-width="2.5"><path d="M3 15 16 4l13 11v13H3z"/><path d="M10 28V15h12v13M16 15v13"/></svg>Wohnungsradar</div><div class="row"><small id="stamp" role="status">Lade Ergebnisse …</small><button id="refresh" aria-label="Daten neu laden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1 6"/></svg></button></div></header>
 <main><section class="hero"><div class="kicker">Mietwohnungen</div><h1>Stadt Zürich</h1><div class="tags"><span>Ab 5 Zimmern</span><span>Ab 120 m²</span><span>Bis CHF 4’000</span></div>
@@ -231,31 +283,87 @@ function ageTag(r){
  const days=Math.round((Date.parse(calendarDay(Date.now()))-Date.parse(date))/86400000);
  const age=days===0?'heute':days===1?'gestern':days>1?'vor '+days+' Tagen':date.split('-').reverse().join('.');
  const label=source==='Inseriert'?source+' '+age:source+' seit '+(days>1?days+' Tagen':age);
- const tag=infoBadge('🕐',label,'timing');
+ const tag=fact('clock',label);
  tag.title=source+' · '+date.split('-').reverse().join('.');
  return tag
 }
-function infoTags(r){
- const place=el('div','','badges'),time=el('div','','badges timingRow');
- const rough=r.point?.kind==='zipcode'?'≈ ':'';
- if(r.kreis){
-  place.append(infoBadge('📍',rough+'Kreis '+r.kreis,'place'),infoBadge('🏘️',rough+r.quartier,'place'));
-  if(rough)place.title='Ungefähre Zuordnung anhand der PLZ-Mitte'
- }else place.append(infoBadge('📍','Kreis und Quartier offen','timing'));
- if(r.swap){
-  place.append(infoBadge('🔄',r.swapShare?'Tausch · nur WG-Anteil':'Tauschwohnung','warning'));
-  place.append(infoBadge('🔎','Gesucht · '+(r.swapWanted?.join(' · ')||'keine Angaben'),'wanted'))
+function lineIcon(name){
+ const paths={
+  external:'M5 19 19 5M6 5h13v13',
+  pin:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  calendar:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',
+  clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2'
+ };
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+ svg.innerHTML='<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="'+paths[name]+'"/>';
+ return svg
+}
+function fact(icon,label){
+ const item=el('span',label);
+ item.prepend(lineIcon(icon));
+ return item
+}
+const expandedWishes=new Set();
+function rentalCard(r,i){
+ const card=el('article','','flat'),head=el('div','','flatHead'),top=el('div','','flatTop');
+ card.id=r.cardId='flat-'+i;card.tabIndex=-1;
+ const rough=r.point?.kind==='zipcode',mapped=r.point&&window.L;
+ const area=r.kreis?(rough?'≈ ':'')+'Kreis '+r.kreis+(r.quartier?' · '+r.quartier:''):'Quartier offen';
+ const location=el(mapped?'button':'span',area,'district');
+ location.prepend(lineIcon('pin'));
+ if(mapped){
+  location.style.textDecoration='underline';location.style.textUnderlineOffset='3px';
+  location.title=rough?'Ungefähres PLZ-Gebiet zeigen':'Auf Karte zeigen';
+  location.setAttribute('aria-label',area+' · '+location.title);
+  location.onclick=()=>focusLocation(r)
  }
- else if(r.signals.has('swap'))place.append(infoBadge('🔄','Tausch möglich · Bildhinweis','warning'));
- if(r.leaseHint)place.append(infoBadge('⚠️','Evtl. befristet · Text prüfen','warning'));
- else if(r.leaseUnchecked)place.append(infoBadge('⚠️','Befristung ungeprüft','warning'));
- if(r.signals.has('temporary'))place.append(infoBadge('⚠️','Evtl. befristet · Bildhinweis','warning'));
+ head.append(el('h3',r.address),location);
+ const facts=el('div','','flatFacts'),price=el('b','CHF '+chf.format(r.price),'price');
+ price.append(el('small',' / Mt.'));
+ facts.append(el('span',r.rooms+' Zimmer'),el('span',r.area+' m²'),price);
+ top.append(head,facts,heart(r));
+ const meta=el('div','','flatMeta'),flags=el('div','','flatFlags');
  let when=r.moveIn||'offen';
  if(/^\d{4}-/.test(when))when='ab '+when.split('-').reverse().join('.');
- time.append(infoBadge('📅','Bezug '+when,'timing'),ageTag(r));
- return {place,time}
+ meta.append(fact('calendar','Bezug '+when),ageTag(r));
+ if(r.seen!==feed.updated)meta.append(el('span','Zuletzt gesehen '+fmt(r.seen)));
+ if(r.swap)flags.append(infoBadge('🔄','Tauschwohnung','warning'));
+ else if(r.signals.has('swap'))flags.append(infoBadge('🔄','Tausch möglich · Bildhinweis','warning'));
+ if(r.newBuild)flags.append(infoBadge('🏗️','Neubau','build'));
+ if(r.coops.size)flags.append(el('span','Genossenschaft','badge coop'));
+ if(r.leaseHint||r.signals.has('temporary'))flags.append(infoBadge('⚠️',r.leaseHint?'Evtl. befristet · Text prüfen':'Evtl. befristet · Bildhinweis','warning'));
+ else if(r.leaseUnchecked)flags.append(infoBadge('⚠️','Befristung ungeprüft','warning'));
+ if(r.note)flags.append(el('span',r.note,'hint'));
+ card.append(top,meta,flags);
+ if(r.swap){
+  const wishes=r.swapWanted||[],long=wishes.length>2&&wishes.join(' · ').length>72;
+  const wanted=el(long?'details':'div','','wanted');
+  const label='Gesucht · '+(wishes.length?(long?wishes.slice(0,2):wishes).join(' · '):'keine Angaben');
+  if(long){
+   wanted.append(el('summary',label),el('div',wishes.slice(2).join(' · ')));
+   wanted.open=expandedWishes.has(r.key);
+   wanted.ontoggle=()=>wanted.open?expandedWishes.add(r.key):expandedWishes.delete(r.key)
+  }
+  else wanted.textContent=label;
+  card.append(wanted)
+ }
+ const foot=el('div','','flatFoot'),links=el('div','','sourceLinks'),actions=el('div','','flatActions');
+ for(const name of new Set([...r.coops,...r.links.keys()])){
+  const url=r.links.get(name),label=platform(name);
+  const tag=el(url?'a':'span',label);
+  if(url){
+   tag.href=url;tag.target='_blank';tag.rel='noopener noreferrer';
+   tag.setAttribute('aria-label',label+' · '+r.address+' öffnen')
+  }
+  links.append(tag)
+ }
+ const a=el('a','Inserat','visit'),contact=contactButton(r);
+ a.append(lineIcon('external'));
+ a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','Inserat '+r.address);
+ actions.append(contact,a);foot.append(links,actions);card.append(foot);
+ return card
 }
-
 function viewProjects(enabled){
  projectsView=enabled;only=false;
  history.replaceState(null,'',enabled?'#neubau':location.pathname+location.search);
@@ -306,7 +414,7 @@ function loadOffer(){
 }
 loadOffer();
 function contactButton(r){
- const button=el('button','Kontakt aufnehmen','contactBtn');
+ const button=el('button',r.project?'Kontakt aufnehmen':'Kontakt','contactBtn');
  button.setAttribute('aria-label','Kontakt aufnehmen · '+(r.name||r.address));
  button.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>');
  button.onclick=()=>openContact(r);
@@ -526,36 +634,7 @@ function render(){
  $('title').textContent=items.length+(items.length===1?' Wohnung':' Wohnungen');
  const list=$('list');list.replaceChildren();
  if(!items.length)list.append(el('div',only?'Keine gemerkten Angebote in der aktuellen Auswahl.':'Derzeit keine passenden Angebote in den auswertbaren Quellen.','empty'));
- for(const [i,r] of items.entries()){
- r.cardId='flat-'+i;
- const card=el('article',''),lead=el('div','','lead'),price=el('div',''),spec=el('div','','spec'),a=el('a','Inserat','visit'),btn=heart(r);
- const badges=el('div','','badges');
- if(r.newBuild)badges.append(infoBadge('🏗️','Neubau','build'));
- if(r.coops.size)badges.append(el('span','Genossenschaft','badge coop'));
- for(const name of new Set([...r.coops,...r.links.keys()])){
-  const url=r.links.get(name),label=platform(name);
-  const tag=el(url?'a':'span',label,r.coops.has(name)?'badge coop':'badge');
-  if(url){
-   tag.href=url;tag.target='_blank';tag.rel='noopener noreferrer';
-   tag.setAttribute('aria-label',label+' · '+r.address+' öffnen');
-  }
-  badges.append(tag)
- }
- const {place,time}=infoTags(r);
- lead.append(el('h3',r.address),place,time,badges);
- if(r.seen!==feed.updated)lead.append(el('small','Zuletzt gesehen '+fmt(r.seen)));
- if(r.note)lead.append(el('div',r.note,'hint'));
- price.append(el('b','CHF '+chf.format(r.price),'price'),el('div','pro Monat','sub'));
- spec.append(el('div',r.rooms+' Zimmer'),el('div',r.area+' m²','sub'));
- a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label','Inserat '+r.address);
- card.id=r.cardId;card.tabIndex=-1;
- if(r.point&&window.L){
-  const locate=el('button',r.point.kind!=='address'?'PLZ-Gebiet zeigen':'Auf Karte zeigen','locate');
-  locate.onclick=()=>focusLocation(r);lead.append(locate)
- }
- lead.append(contactButton(r));
- card.append(lead,spec,price,a,btn);list.append(card)
- }
+ list.append(...items.map(rentalCard));
  showLocations(items)
 }
 async function load(){
