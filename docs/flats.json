@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-27T18:39:46+00:00",
+  "updated": "2026-12-28T06:46:20+00:00",
   "sources": [
     {
       "name": "Flatfox",
-      "count": 153,
+      "count": 113,
       "pages": 32,
-      "note": "Bis zu 3200 von 37208 CH-Einträgen",
+      "note": "Bis zu 3200 von 37246 CH-Einträgen",
       "url": "https://flatfox.ch/api/v1/public-listing/?limit=100",
       "overlap": 0
     },
@@ -15,11 +15,11 @@
       "pages": 1,
       "note": "Scrappa · Seite 1",
       "url": "https://www.homegate.ch/mieten/wohnung/ort-zuerich/trefferliste?ac=5",
-      "overlap": 9
+      "overlap": 3
     },
     {
       "name": "ImmoScout24",
-      "count": 6,
+      "count": 5,
       "pages": 1,
       "note": "Scrappa · Seite 1",
       "url": "https://www.immoscout24.ch/de/wohnung/mieten/ort-zuerich?nrf=5",
@@ -35,11 +35,11 @@
     },
     {
       "name": "Home",
-      "count": 53,
-      "pages": 3,
-      "note": "Seiten 1–3",
+      "count": 20,
+      "pages": 1,
+      "note": "Abruf fehlgeschlagen",
       "url": "https://www.home.ch/de/mieten/wohnung/in-zuerich/zimmer-5.0-20.0",
-      "overlap": 9
+      "overlap": 3
     },
     {
       "name": "Immobilier",
@@ -107,7 +107,7 @@
     },
     {
       "name": "iCasa",
-      "count": 8,
+      "count": 7,
       "pages": 5,
       "note": "Seiten 1–5",
       "url": "https://icasa.ch/mietangebote?geoid=ch-zurich-zurich-zurich",
@@ -164,8 +164,8 @@
     {
       "name": "BG Hagenbrünneli",
       "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
+      "pages": 0,
+      "note": "robots.txt",
       "url": "https://hagenbruenneli.ch/freie-objekte/",
       "group": "Genossenschaften"
     },
@@ -212,8 +212,8 @@
     {
       "name": "BG Freiblick",
       "count": 0,
-      "pages": 1,
-      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "pages": 0,
+      "note": "robots.txt",
       "url": "https://www.freiblick.ch/de/portrait/vermietung",
       "group": "Genossenschaften"
     },
@@ -221,15 +221,15 @@
       "name": "BSZ Schönau",
       "count": 0,
       "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
       "url": "https://www.bsz-schoenau.ch/vermietung/",
       "group": "Genossenschaften"
     },
     {
       "name": "BG Frohes Wohnen",
       "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
+      "pages": 0,
+      "note": "robots.txt",
       "url": "https://www.bgwohnen.ch/freie-wohnungen/",
       "group": "Genossenschaften"
     },
@@ -252,8 +252,8 @@
     {
       "name": "Zum Korn",
       "count": 0,
-      "pages": 1,
-      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "pages": 0,
+      "note": "robots.txt",
       "url": "https://www.zumkorn.ch/freie-objekte",
       "group": "Genossenschaften"
     },
@@ -268,32 +268,32 @@
     {
       "name": "ABZ",
       "count": 0,
-      "pages": 1,
-      "note": "Leere Angebotsliste",
+      "pages": 0,
+      "note": "robots.txt",
       "url": "https://www.abz.ch/wohnen/mieten/",
       "group": "Genossenschaften"
     },
     {
       "name": "FGZ",
       "count": 0,
-      "pages": 1,
-      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "pages": 0,
+      "note": "HTTP 520",
       "url": "https://fgzzh.ch/freie-objekte/",
       "group": "Genossenschaften"
     },
     {
       "name": "Wogeno Zürich",
       "count": 0,
-      "pages": 1,
-      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "pages": 0,
+      "note": "Abruf fehlgeschlagen",
       "url": "https://www.wogeno-zuerich.ch/genossenschaft/freie-wohnungen-und-objekte/",
       "group": "Genossenschaften"
     },
     {
       "name": "Sunnige Hof",
       "count": 0,
-      "pages": 1,
-      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "pages": 0,
+      "note": "robots.txt",
       "url": "https://sunnigehof.ch/siedlungen/freie-objekte/",
       "group": "Genossenschaften"
     },
@@ -308,32 +308,32 @@
     {
       "name": "BG Oberstrass",
       "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
+      "pages": 0,
+      "note": "robots.txt",
       "url": "https://www.bgoberstrass.ch/vermietung",
       "group": "Genossenschaften"
     },
     {
       "name": "BG Linth-Escher",
       "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
+      "pages": 0,
+      "note": "robots.txt",
       "url": "https://www.linthescher.ch/vermietung/wohnungen",
       "group": "Genossenschaften"
     },
     {
       "name": "Vitasana",
       "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
+      "pages": 0,
+      "note": "robots.txt",
       "url": "https://www.vitasana.ch/wohnungen/",
       "group": "Genossenschaften"
     },
     {
       "name": "GB Selbsthilfe",
       "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
+      "pages": 0,
+      "note": "robots.txt",
       "url": "https://gb-selbsthilfe.ch/siedlungen/mietobjekte/",
       "group": "Genossenschaften"
     },
@@ -390,8 +390,8 @@
       "url": "https://fgzzh.ch/vermietung-grossalbis/",
       "count": 1,
       "group": "Neubau",
-      "pages": 1,
-      "note": "Projektseite geprüft"
+      "pages": 0,
+      "note": "Abruf oder Auswertung fehlgeschlagen"
     },
     {
       "name": "ABZ Koch",
@@ -476,7 +476,7 @@
       "note": "Brutto prüfen, Bedingungen prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-26T12:41:49+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "point": {
         "lat": 47.340488,
         "lon": 8.53752,
@@ -534,7 +534,7 @@
       "note": "Brutto prüfen, Bedingungen prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-26T12:41:49+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "point": {
         "lat": 47.378006,
         "lon": 8.52337,
@@ -577,19 +577,18 @@
     },
     {
       "url": "https://www.homegate.ch/mieten/4003690387",
-      "source": "Home",
+      "source": "Homegate",
       "providers": [
-        "Homegate",
-        "Home"
+        "Homegate"
       ],
-      "address": "Hagenholzstr. 94",
+      "address": "Hagenholzstr. 94, 8050 Zürich",
       "rooms": 5.5,
       "area": 148.0,
       "price": 3700,
-      "note": "Brutto prüfen",
+      "note": "",
       "leaseUnchecked": false,
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "point": {
         "lat": 47.413567,
         "lon": 8.558337,
@@ -617,7 +616,7 @@
       "note": "",
       "leaseUnchecked": false,
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "point": {
         "lat": 47.413567,
         "lon": 8.558337,
@@ -641,7 +640,7 @@
       "note": "Brutto prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "point": {
         "lat": 47.413567,
         "lon": 8.558337,
@@ -679,19 +678,18 @@
     },
     {
       "url": "https://www.homegate.ch/mieten/4003609473",
-      "source": "Home",
+      "source": "Homegate",
       "providers": [
-        "Homegate",
-        "Home"
+        "Homegate"
       ],
-      "address": "Rautihalde 28",
+      "address": "Rautihalde 28, 8048 Zürich",
       "rooms": 5.5,
       "area": 142.0,
       "price": 3490,
-      "note": "Brutto prüfen",
+      "note": "",
       "leaseUnchecked": false,
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "point": {
         "lat": 47.386993,
         "lon": 8.473866,
@@ -720,7 +718,7 @@
       "note": "",
       "leaseUnchecked": false,
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "point": {
         "lat": 47.386993,
         "lon": 8.473866,
@@ -745,7 +743,7 @@
       "note": "Brutto prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "point": {
         "lat": 47.386993,
         "lon": 8.473866,
@@ -756,109 +754,6 @@
       "moveIn": "2027-02-01",
       "portalSeen": "2026-11-07",
       "flatId": "2ffa885b7634e6fb08eb5534"
-    },
-    {
-      "url": "https://www.homegate.ch/mieten/4003717749",
-      "source": "Home",
-      "providers": [
-        "Homegate",
-        "Home"
-      ],
-      "address": "Hagenholzstrasse 86",
-      "rooms": 5.0,
-      "area": 125.0,
-      "price": 3503,
-      "note": "Brutto prüfen",
-      "leaseUnchecked": false,
-      "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
-      "point": {
-        "lat": 47.414009,
-        "lon": 8.557575,
-        "kind": "address"
-      },
-      "kreis": 11,
-      "quartier": "Seebach",
-      "pictureCheck": {
-        "e42adfef6c74a2c0523b": [],
-        "6b293cb154c7ca4e39d9": []
-      },
-      "flatId": "25a85c013f6c21b20914e501"
-    },
-    {
-      "url": "https://www.immoscout24.ch/mieten/4003717749",
-      "source": "ImmoScout24",
-      "providers": [
-        "ImmoScout24"
-      ],
-      "address": "Hagenholzstrasse 86, 8050 Zürich",
-      "rooms": 5.0,
-      "area": 125.0,
-      "price": 3503,
-      "note": "",
-      "leaseUnchecked": false,
-      "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
-      "point": {
-        "lat": 47.414009,
-        "lon": 8.557575,
-        "kind": "address"
-      },
-      "kreis": 11,
-      "quartier": "Seebach",
-      "flatId": "25a85c013f6c21b20914e501"
-    },
-    {
-      "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38639178",
-      "source": "Comparis",
-      "providers": [
-        "Comparis"
-      ],
-      "address": "Hagenholzstrasse 86, 8050 Zürich",
-      "rooms": 5.0,
-      "area": 125.0,
-      "price": 3503,
-      "note": "Brutto prüfen",
-      "leaseUnchecked": false,
-      "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
-      "point": {
-        "lat": 47.414009,
-        "lon": 8.557575,
-        "kind": "address"
-      },
-      "kreis": 11,
-      "quartier": "Seebach",
-      "portalSeen": "2026-12-22",
-      "flatId": "25a85c013f6c21b20914e501"
-    },
-    {
-      "url": "https://www.homegate.ch/mieten/4003717514",
-      "source": "Home",
-      "providers": [
-        "Homegate",
-        "Home"
-      ],
-      "address": "Hagenholzstrasse 86",
-      "rooms": 5.5,
-      "area": 133.0,
-      "price": 3503,
-      "note": "Brutto prüfen",
-      "leaseUnchecked": false,
-      "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
-      "point": {
-        "lat": 47.414009,
-        "lon": 8.557575,
-        "kind": "address"
-      },
-      "kreis": 11,
-      "quartier": "Seebach",
-      "pictureCheck": {
-        "ab1f58cacda59754dd2a": [],
-        "65b4212c9e6ac19ad10d": []
-      },
-      "flatId": "0b3172c02579031f2583d3b4"
     },
     {
       "url": "https://www.immoscout24.ch/mieten/4003717514",
@@ -885,6 +780,107 @@
       "flatId": "0b3172c02579031f2583d3b4"
     },
     {
+      "url": "https://www.homegate.ch/mieten/4003717514",
+      "source": "Homegate",
+      "providers": [
+        "Homegate"
+      ],
+      "address": "Hagenholzstrasse 86, 8050 Zürich",
+      "rooms": 5.5,
+      "area": 133.0,
+      "price": 3503,
+      "note": "",
+      "leaseUnchecked": false,
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
+      "point": {
+        "lat": 47.414009,
+        "lon": 8.557575,
+        "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "pictureCheck": {
+        "ab1f58cacda59754dd2a": [],
+        "65b4212c9e6ac19ad10d": []
+      },
+      "flatId": "0b3172c02579031f2583d3b4"
+    },
+    {
+      "url": "https://www.homegate.ch/mieten/4003717749",
+      "source": "Homegate",
+      "providers": [
+        "Homegate"
+      ],
+      "address": "Hagenholzstrasse 86, 8050 Zürich",
+      "rooms": 5.0,
+      "area": 125.0,
+      "price": 3503,
+      "note": "",
+      "leaseUnchecked": false,
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
+      "point": {
+        "lat": 47.414009,
+        "lon": 8.557575,
+        "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "pictureCheck": {
+        "e42adfef6c74a2c0523b": [],
+        "6b293cb154c7ca4e39d9": []
+      },
+      "flatId": "25a85c013f6c21b20914e501"
+    },
+    {
+      "url": "https://www.immoscout24.ch/mieten/4003717749",
+      "source": "ImmoScout24",
+      "providers": [
+        "ImmoScout24"
+      ],
+      "address": "Hagenholzstrasse 86, 8050 Zürich",
+      "rooms": 5.0,
+      "area": 125.0,
+      "price": 3503,
+      "note": "",
+      "leaseUnchecked": false,
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
+      "point": {
+        "lat": 47.414009,
+        "lon": 8.557575,
+        "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "flatId": "25a85c013f6c21b20914e501"
+    },
+    {
+      "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38639178",
+      "source": "Comparis",
+      "providers": [
+        "Comparis"
+      ],
+      "address": "Hagenholzstrasse 86, 8050 Zürich",
+      "rooms": 5.0,
+      "area": 125.0,
+      "price": 3503,
+      "note": "Brutto prüfen",
+      "leaseUnchecked": false,
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
+      "point": {
+        "lat": 47.414009,
+        "lon": 8.557575,
+        "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "portalSeen": "2026-12-22",
+      "flatId": "25a85c013f6c21b20914e501"
+    },
+    {
       "url": "https://www.homegate.ch/mieten/4003677060",
       "source": "Home",
       "providers": [
@@ -898,7 +894,7 @@
       "note": "Brutto prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "point": {
         "lat": 47.415367,
         "lon": 8.511477,
@@ -927,7 +923,7 @@
       "note": "Brutto prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "point": {
         "lat": 47.378925,
         "lon": 8.528816,
@@ -955,7 +951,7 @@
       "note": "",
       "leaseUnchecked": false,
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "point": {
         "lat": 47.378925,
         "lon": 8.528816,
@@ -980,7 +976,7 @@
       "note": "Brutto prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "point": {
         "lat": 47.378925,
         "lon": 8.528816,
@@ -1004,7 +1000,7 @@
       "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
       "leaseUnchecked": false,
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "point": {
         "lat": 47.378925,
         "lon": 8.528816,
@@ -1016,19 +1012,18 @@
     },
     {
       "url": "https://www.homegate.ch/mieten/4003637687",
-      "source": "Home",
+      "source": "Homegate",
       "providers": [
-        "Homegate",
-        "Home"
+        "Homegate"
       ],
-      "address": "Hagenholzstrasse 94",
+      "address": "Hagenholzstrasse 94, 8050 Zürich",
       "rooms": 5.5,
       "area": 143.0,
       "price": 3507,
-      "note": "Brutto prüfen",
+      "note": "",
       "leaseUnchecked": false,
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "point": {
         "lat": 47.413567,
         "lon": 8.558337,
@@ -1055,7 +1050,7 @@
       "note": "Brutto prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "point": {
         "lat": 47.408718,
         "lon": 8.50045,
@@ -1087,7 +1082,7 @@
       "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
       "leaseUnchecked": false,
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "point": {
         "lat": 47.370224,
         "lon": 8.563405,
@@ -1111,7 +1106,7 @@
       "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
       "leaseUnchecked": false,
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "point": {
         "lat": 47.370224,
         "lon": 8.563405,
@@ -1130,80 +1125,80 @@
     "f5e166f88b9751e3af053ae4": {
       "id": "a17434ea2d1ecad0f400eddf",
       "first": "2026-12-26T12:41:49+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "b2168ae65aabe6d42ea53d92": {
       "id": "a17434ea2d1ecad0f400eddf",
       "first": "2026-12-26T12:41:49+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "a17434ea2d1ecad0f400eddf": {
       "id": "a17434ea2d1ecad0f400eddf",
       "first": "2026-12-26T12:41:49+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "57df198050a46d1de7d8b94e": {
       "id": "116e3e9aad299fea4b03ede6",
       "first": "2026-12-26T12:41:49+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "116e3e9aad299fea4b03ede6": {
       "id": "116e3e9aad299fea4b03ede6",
       "first": "2026-12-26T12:41:49+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "5a4f51f2e4969d19afebdb8a": {
       "id": "116e3e9aad299fea4b03ede6",
       "first": "2026-12-26T12:41:49+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "9a7f9e4ef604f1b09406560b": {
       "id": "0243d5d6c8782c5eb8adb472",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "street": "0243d5d6c8782c5eb8adb472"
     },
     "562a20d48af7bfca693c67f7": {
       "id": "0243d5d6c8782c5eb8adb472",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "street": "0243d5d6c8782c5eb8adb472"
     },
     "ea6d1a08289cf6f778e779d0": {
       "id": "0243d5d6c8782c5eb8adb472",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "63c63403f3e3eac0e990a8fc": {
       "id": "0243d5d6c8782c5eb8adb472",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "0243d5d6c8782c5eb8adb472": {
       "id": "0243d5d6c8782c5eb8adb472",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "413b3732dec49b1d0460cfe5": {
       "id": "0243d5d6c8782c5eb8adb472",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "a657727c3b610c5b3c1e48ae": {
       "id": "0243d5d6c8782c5eb8adb472",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "c817216200c1950e0f9778a1": {
       "id": "3189596047a22c6bf448b567",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "partial": true
     },
     "3189596047a22c6bf448b567": {
       "id": "3189596047a22c6bf448b567",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "partial": true
     },
     "37d9a3d8e4500f2b2a298286": {
@@ -1215,38 +1210,38 @@
     "ee1b3a9735a93c47250198e7": {
       "id": "25a85c013f6c21b20914e501",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "ed56afda10675574679a7042": {
       "id": "25a85c013f6c21b20914e501",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "27576cb928bfc0751f8c819d": {
       "id": "25a85c013f6c21b20914e501",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "25a85c013f6c21b20914e501": {
       "id": "25a85c013f6c21b20914e501",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "street": "27576cb928bfc0751f8c819d"
     },
     "f966450c24f289dfb7c0bc04": {
       "id": "25a85c013f6c21b20914e501",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "0b3172c02579031f2583d3b4": {
       "id": "0b3172c02579031f2583d3b4",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "0b54c2a8c4efb97e2a8d1b38": {
       "id": "0b3172c02579031f2583d3b4",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "d337c763b08d75f1b203dbf3": {
       "id": "0b3172c02579031f2583d3b4",
@@ -1256,155 +1251,155 @@
     "26393a5d4a7d9c562b3a5210": {
       "id": "040dafed4bab3e85a233fe48",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "040dafed4bab3e85a233fe48": {
       "id": "040dafed4bab3e85a233fe48",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "f81db6a86f1503911adba093": {
       "id": "040dafed4bab3e85a233fe48",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "377677349d89ebb5490937ea": {
       "id": "0792d574413f5efc00f3ce33",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "0792d574413f5efc00f3ce33": {
       "id": "0792d574413f5efc00f3ce33",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "f07c058eb466b1f1030f162c": {
       "id": "0792d574413f5efc00f3ce33",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "bd1dd2b4d8b043bc18be559e": {
       "id": "0792d574413f5efc00f3ce33",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "7e5ad858f57cfd0a626e41cf": {
       "id": "0792d574413f5efc00f3ce33",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "e5da44508bef1f6219972df9": {
       "id": "0792d574413f5efc00f3ce33",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "street": "7695aa70fb87b307727a296a"
     },
     "fe9b4688e952466f4e0741f9": {
       "id": "0792d574413f5efc00f3ce33",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "7695aa70fb87b307727a296a": {
       "id": "0792d574413f5efc00f3ce33",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "fc3052ccba6ff90ea1c42af8": {
       "id": "1adf81a8d575618d65840228",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "e911b11a3ac326666fc059cf": {
       "id": "1adf81a8d575618d65840228",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "1adf81a8d575618d65840228": {
       "id": "1adf81a8d575618d65840228",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "d0ce72e6b0629a54fbc0e444": {
       "id": "2ffa885b7634e6fb08eb5534",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "street": "328a8ee187d300c6f73ebb22"
     },
     "2ffa885b7634e6fb08eb5534": {
       "id": "2ffa885b7634e6fb08eb5534",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "e0cddaff38d9c613317daddd": {
       "id": "2ffa885b7634e6fb08eb5534",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "d9df8147b49c0438730ad7fb": {
       "id": "2ffa885b7634e6fb08eb5534",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "328a8ee187d300c6f73ebb22": {
       "id": "2ffa885b7634e6fb08eb5534",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "4af46b7c14c81a1dceaf3f4f": {
       "id": "2d983431ed1dc8d8f80227a3",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "2d983431ed1dc8d8f80227a3": {
       "id": "2d983431ed1dc8d8f80227a3",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "a005587ea2873f07a61b4cfe": {
       "id": "6330ffb4d585fe9927cc9aba",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "97cfbc3854ac2d2a154c479e": {
       "id": "6330ffb4d585fe9927cc9aba",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "6330ffb4d585fe9927cc9aba": {
       "id": "6330ffb4d585fe9927cc9aba",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "9b651689d6c8547fc88d6909": {
       "id": "6330ffb4d585fe9927cc9aba",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "8419e88e670250c040d9e90f": {
       "id": "0243d5d6c8782c5eb8adb472",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "957f1f846bd67c3b754a284f": {
       "id": "2ffa885b7634e6fb08eb5534",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "c2b0ac038e1a5e8da4772c5c": {
       "id": "2ffa885b7634e6fb08eb5534",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     },
     "e9d6c180622bdb3b103d3d5c": {
       "id": "2ffa885b7634e6fb08eb5534",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
+      "seen": "2026-12-28T06:46:20+00:00",
       "street": "328a8ee187d300c6f73ebb22"
     },
     "b8c42225becb2e4a1b64bea9": {
       "id": "040dafed4bab3e85a233fe48",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-27T18:39:46+00:00"
+      "seen": "2026-12-28T06:46:20+00:00"
     }
   },
   "projects": [
@@ -1428,7 +1423,7 @@
         "lat": 47.420616,
         "lon": 8.506743083169773
       },
-      "checked": "2026-12-27"
+      "checked": "2026-12-28"
     },
     {
       "key": "new:erst1",
@@ -1450,7 +1445,7 @@
         "lat": 47.4007995,
         "lon": 8.563590869972973
       },
-      "checked": "2026-12-27"
+      "checked": "2026-12-28"
     },
     {
       "key": "new:letzi",
@@ -1472,7 +1467,7 @@
         "lat": 47.3887335,
         "lon": 8.47985322177029
       },
-      "checked": "2026-12-27"
+      "checked": "2026-12-28"
     },
     {
       "key": "new:fgz",
@@ -1494,7 +1489,8 @@
         "lat": 47.3527905,
         "lon": 8.504323422567603
       },
-      "checked": "2026-12-27"
+      "checked": "2026-12-27",
+      "stale": true
     },
     {
       "key": "new:alt:4",
@@ -1516,7 +1512,7 @@
         "lat": 47.397964,
         "lon": 8.58562374996467
       },
-      "checked": "2026-12-27"
+      "checked": "2026-12-28"
     },
     {
       "key": "new:alt:5",
@@ -1538,7 +1534,7 @@
         "lat": 47.397964,
         "lon": 8.58562374996467
       },
-      "checked": "2026-12-27"
+      "checked": "2026-12-28"
     },
     {
       "key": "new:alt:1",
@@ -1560,7 +1556,7 @@
         "lat": 47.397964,
         "lon": 8.58562374996467
       },
-      "checked": "2026-12-27"
+      "checked": "2026-12-28"
     },
     {
       "key": "new:alt:7",
@@ -1582,7 +1578,7 @@
         "lat": 47.397964,
         "lon": 8.58562374996467
       },
-      "checked": "2026-12-27"
+      "checked": "2026-12-28"
     },
     {
       "key": "new:birch",
@@ -1604,7 +1600,7 @@
         "lat": 47.422842,
         "lon": 8.538142916560776
       },
-      "checked": "2026-12-27"
+      "checked": "2026-12-28"
     },
     {
       "key": "new:abz",
@@ -1626,7 +1622,7 @@
         "lat": 47.3887335,
         "lon": 8.47985322177029
       },
-      "checked": "2026-12-27"
+      "checked": "2026-12-28"
     },
     {
       "key": "new:wohn:projekt-8ee48ce0-defa-4b2e-8cd0-316ddcd088ca",
@@ -1648,7 +1644,7 @@
         "lat": 47.420616,
         "lon": 8.506743083169773
       },
-      "checked": "2026-12-27"
+      "checked": "2026-12-28"
     }
   ]
 }
