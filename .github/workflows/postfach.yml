@@ -1,6 +1,9 @@
 name: Suchabo-Postfach
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '35 5,11,17 * * *'
+      timezone: Europe/Zurich
   push:
     branches: [main]
     paths: ['.github/workflows/postfach.yml', 'mail_setup.py']
@@ -12,14 +15,31 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Mail.tm prüfen und öffentliche Domain anzeigen
+      - name: Verfügbarkeit von Mail.tm testen
+        if: github.event_name == 'push'
         run: python3 mail_setup.py
       - name: Postfach mit hinterlegtem Zugang einrichten
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'push'
         env:
           RADAR_MAIL_TM: ${{ secrets.RADAR_MAIL_TM }}
-        run: python3 mail_setup.py --setup
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            if [ -z "$RADAR_MAIL_TM" ]; then exit 0; fi
+            python3 mail_setup.py --scheduled
+          else
+            python3 mail_setup.py
+          fi
+      - name: Nur die öffentliche Domain und Einrichtungs-ID speichern
+        if: github.event_name != 'push'
+        run: |
+          if [ ! -f docs/mail-domain.json ]; then exit 0; fi
+          git add docs/mail-domain.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Suchabo-Postfach bereit"
+          git push

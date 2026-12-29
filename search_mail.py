@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
+import mail_setup
 import portals
 import scan
 
@@ -126,7 +127,7 @@ def parse_message(msg):
 
 def receive(secret):
     config = json.loads(secret)
-    login = {k: config[k] for k in ("address", "password")}
+    login = mail_setup.credentials(config, mail_setup.state())
     rows = {}
     start = time.monotonic()
     now = datetime.now(timezone.utc)
