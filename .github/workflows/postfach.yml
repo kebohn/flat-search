@@ -20,10 +20,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Verfügbarkeit von DuckMail testen
-        if: github.event_name == 'push' && github.event.before != 'cbc5d1644f1db5f4a2ece813da11aaaa5d56d4a5'
+        if: github.event_name == 'push'
         run: python3 mail_setup.py
       - name: Postfach mit hinterlegtem Zugang einrichten
-        if: github.event_name != 'push' || github.event.before == 'cbc5d1644f1db5f4a2ece813da11aaaa5d56d4a5'
+        if: github.event_name != 'push'
         env:
           RADAR_MAIL_TM: ${{ secrets.RADAR_MAIL_TM }}
         run: |
@@ -34,7 +34,7 @@ jobs:
             python3 mail_setup.py
           fi
       - name: Nur die öffentliche Domain und Einrichtungs-ID speichern
-        if: github.event_name != 'push' || github.event.before == 'cbc5d1644f1db5f4a2ece813da11aaaa5d56d4a5'
+        if: github.event_name != 'push'
         run: |
           if [ ! -f docs/mail-domain.json ]; then exit 0; fi
           git add docs/mail-domain.json

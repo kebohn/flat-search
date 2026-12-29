@@ -1,0 +1,23 @@
+name: Newhome Suchabo
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/abo.yml']
+permissions:
+  contents: read
+concurrency: newhome-anmeldung
+jobs:
+  subscribe:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == '1' && (github.event_name == 'workflow_dispatch' || github.event.before == 'd309fbb493b2541ace42dd0be134053636fa4e5d')
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install 'playwright>=1.50,<2'
+      - name: Suchabo einmalig anmelden und Eingang prüfen
+        env:
+          RADAR_MAIL_TM: ${{ secrets.RADAR_MAIL_TM }}
+        run: python3 abo.py
