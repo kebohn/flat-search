@@ -1,0 +1,25 @@
+name: Suchabo-Postfach
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/postfach.yml', 'mail_setup.py']
+permissions:
+  contents: read
+concurrency: radar-postfach
+jobs:
+  setup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Mail.tm prüfen und öffentliche Domain anzeigen
+        run: python3 mail_setup.py
+      - name: Postfach mit hinterlegtem Zugang einrichten
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          RADAR_MAIL_TM: ${{ secrets.RADAR_MAIL_TM }}
+        run: python3 mail_setup.py --setup
