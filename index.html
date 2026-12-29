@@ -113,6 +113,12 @@ article.flat{display:flex;flex-direction:column;align-items:stretch;gap:10px;pad
  .flatFacts .price{font-size:17px;padding-right:8px}
  article.flat{padding:12px}
 }
+#mailBox textarea,#mailBox input{display:block;width:100%;box-sizing:border-box;margin:12px 0;font:inherit}
+#mailBox textarea{padding:12px;border-radius:10px;border:1px solid #9fbcb4;resize:vertical}
+#mailBox button{height:auto;min-height:42px;white-space:normal}
+#directoryLinks a{overflow-wrap:anywhere}
+#sourceFilter{max-width:100%;padding:8px 12px;border:1px solid #aabdb7;background:white;color:inherit;border-radius:9px;font:inherit}
+.src[hidden]{display:none}
 </style>
 <header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#126355" stroke-width="2.5"><path d="M3 15 16 4l13 11v13H3z"/><path d="M10 28V15h12v13M16 15v13"/></svg>Wohnungsradar</div><div class="row"><small id="stamp" role="status">Lade Ergebnisse …</small><button id="refresh" aria-label="Daten neu laden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1 6"/></svg></button></div></header>
 <main><section class="hero"><div class="kicker">Mietwohnungen</div><h1>Stadt Zürich</h1><div class="tags"><span>Ab 5 Zimmern</span><span>Ab 120 m²</span><span>Bis CHF 4’000</span></div>
@@ -166,8 +172,19 @@ article.flat{display:flex;flex-direction:column;align-items:stretch;gap:10px;pad
 <div class="mapMeta"><span id="mapStatus"></span><b id="addrLegend">● Adresse</b><b class="rough" id="roughLegend">≈ PLZ-Gebiet</b><a href="https://map.geo.admin.ch/" target="_blank" rel="noopener">Orte · geo.admin.ch</a></div>
 </section>
 <div id="list" class="list" aria-live="polite"></div>
+<details id="mailBox"><summary>✉️ Newsletter prüfen</summary>
+<p class="sub">Text einfügen oder eine Textdatei wählen. Pro Angebot ein Absatz mit Adresse, Zimmern, Wohnfläche, Bruttomiete und öffentlichem Inseratelink. Die Prüfung läuft nur in diesem Tab. Bitte keine persönlichen Anmeldelinks einfügen.</p>
+<textarea id="mailText" rows="4" maxlength="100000" aria-label="Newslettertext" placeholder="Beispielweg 2, 8048 Zürich · 5½ Zimmer · 125 m² · Bruttomiete CHF 3’700 · https://…"></textarea>
+<input type="file" id="mailFile" accept=".txt,text/plain" aria-label="Textdatei auswählen">
+<div class="row"><button id="mailCheck">Angebote prüfen</button><button id="mailClear">Löschen</button></div>
+<p id="mailStatus" role="status"></p>
+</details>
+<details id="moreSources" hidden><summary id="directoryTitle"></summary>
+<p class="sub" id="directoryStatus"></p><div class="other" id="directoryLinks"></div>
+</details>
 <details><summary id="summary">Alle Quellen</summary>
-<p class="sub">Ausgelesene Inserate vor dem Filter. Gleiche Inseratelinks zählen als Überschneidung.</p>
+<p class="sub">Treffer nach Filter und Zusammenführung pro Suchlauf. «Exklusiv» bedeutet nur bei dieser Quelle erkannt. Die Anzahl ausgelesener Inserate steht vor dem Filter.</p>
+<select id="sourceFilter" aria-label="Quellen filtern"><option value="all">Alle Quellen</option><option value="hits">Mit Treffern</option><option value="unique">Exklusive Treffer</option><option value="coop">Genossenschaften</option><option value="open">Vermietungsstart und Bewerbungen</option><option value="error">Abruf fehlgeschlagen</option></select>
 <div id="sources"></div></details>
 <details><summary>Weitere Bewerbungswege</summary>
 <p class="sub">Direktlinks zu Wartelisten, Bewerbungsformularen und Vermietungsseiten. Den Abrufstatus findest du unter «Alle Quellen».</p>
@@ -572,6 +589,54 @@ function listingKeys(rows){
  }
  return keys
 }
+let mailRows=[];
+function readOffers(raw){
+ const items=new Map(),now=new Date().toISOString();
+ for(const part of raw.slice(0,100000).split(/\r?\n\s*\r?\n/)){
+  const t=part.replace(/\s+/g,' ').replace(/(\d+)\s*½/g,'$1.5');
+  if(/\b(?:befristet\w*|Untermiete|Zwischenmiete|subventioniert\w*|temporär\w*|reserviert|vermietet|Wohnungsgesuch|Mietdauer|fixed.term|bis (?:Ende |Mitte |Anfang )?(?:\d|\w+ 20\d\d))\b/i.test(t))continue;
+  const one=re=>{const m=[...t.matchAll(re)];return m.length===1?m[0][1]:''};
+  const address=one(/([\p{L}.-]+(?:strasse|str\.|weg|platz|gasse|rain|allee|quai|ring|hof|steig) \d+[a-z]?,? 80\d\d Zürich)\b(?![ -](?:Flughafen|Airport))/giu);
+  const rooms=Number(one(/\b(\d+(?:[.,]\d)?)\s*[- ]?\s*(?:Zimmer|Zi\.)/gi).replace(',','.'));
+  const area=Number(one(/\b(\d+(?:[.,]\d+)?)\s*m[²2]/gi).replace(',','.'));
+  const price=Number(one(/\b(?:Brutto(?:miete|mietzins)?|inkl\. NK)[: ]+(?:CHF )?(\d['’ .]?\d{3})(?!\d)/gi).replace(/\D/g,''));
+  const url=one(/(https:\/\/[^\s<>"]+)/gi);
+  if(!address||rooms<5||area<120||!price||price>4000||!url)continue;
+  try{
+   const u=new URL(url);
+   if(u.username||u.password||u.search||u.hash||u.port||!u.hostname.endsWith('.ch')||/unsubscribe|abmelden|token|login/i.test(u.pathname))continue;
+  }catch{continue}
+  items.set(url,{address,rooms,area,price,url,swap:/Tauschwohnung|Wohnungstausch|nur Tausch/i.test(t),source:'Newsletter',seen:now,first:now,leaseUnchecked:true});
+ }
+ return [...items.values()]
+}
+$('mailFile').onchange=async()=>{
+ const f=$('mailFile').files[0];if(!f)return;
+ if(f.size>100000||!f.name.toLowerCase().endsWith('.txt')){$('mailStatus').textContent='Bitte eine Textdatei bis 100 KB wählen.';return}
+ $('mailText').value=await f.text()
+};
+$('mailCheck').onclick=()=>{
+ const rows=readOffers($('mailText').value);
+ mailRows=[...new Map([...mailRows,...rows].map(x=>[x.url,x])).values()];
+ $('mailStatus').textContent=rows.length+' passende Angebote erkannt. Nur eindeutige Angaben mit einem .ch-Link ohne Parameter werden übernommen.';
+ $('mailText').value='';$('mailFile').value='';
+ if(feed)viewProjects(false)
+};
+$('mailClear').onclick=()=>{
+ mailRows=[];$('mailText').value='';$('mailFile').value='';$('mailStatus').textContent='Einträge aus diesem Tab gelöscht.';if(feed)render()
+};
+function directoryView(d){
+ $('moreSources').hidden=!d?.candidates?.length;
+ if(!d?.candidates?.length)return;
+ $('directoryTitle').textContent='Weitere Wohnbauträger ('+d.candidates.length+')';
+ $('directoryStatus').textContent='WBG Zürich · '+d.date+(d.stale?' · Abruf fehlgeschlagen':'')+' · '+d.local+' von '+d.total+' Einträgen mit Zürich-Bezug. Diese Links sind noch keine geprüften Inseratequellen.';
+ const box=$('directoryLinks');box.replaceChildren();
+ for(const entry of d.candidates){
+  if(!/^https:\/\/[a-z0-9.-]+\.ch\/$/.test(entry.url))continue;
+  const link=el('a',entry.name);link.href=entry.url;link.target='_blank';link.rel='noopener noreferrer';box.append(link)
+ }
+}
+
 function render(){
  if(!feed)return;
  const projects=(feed.projects||[]).filter(r=>r.url?.startsWith('https://')&&r.end>=calendarDay(Date.now()));
@@ -582,12 +647,14 @@ function render(){
  $('addrLegend').hidden=projectsView;$('roughLegend').textContent=projectsView?'≈ Gebiet, keine Hausadresse':'≈ PLZ-Gebiet';
  const groups=new Map();
  const direct=new Set(feed.sources.filter(s=>s.group==='Genossenschaften').map(s=>s.name));
- const active=feed.items.filter(r=>Date.now()-Date.parse(r.seen)<=48*3600000&&!r.swapShare&&r.area>=120&&r.rooms>=5&&r.price>0&&r.price<=4000&&r.url.startsWith('https://'));
+ const active=[...feed.items,...mailRows].filter(r=>Date.now()-Date.parse(r.seen)<=48*3600000&&!r.swapShare&&r.area>=120&&r.rooms>=5&&r.price>0&&r.price<=4000&&r.url.startsWith('https://'));
  const keys=listingKeys(active);
+ const aliases=new Map();
+ for(const x of active)if(x.flatId){aliases.set(keys.get(x).key,x.flatId);aliases.set(x.url,x.flatId)}
  let migrated=false;
  for(const r of active.sort((a,b)=>b.seen.localeCompare(a.seen))){
  const {key:legacy,old}=keys.get(r);
- const key=r.flatId||legacy;
+ const key=r.flatId||aliases.get(r.url)||aliases.get(legacy)||legacy;
  if(legacy!==key&&stars.delete(legacy)){stars.add(key);migrated=true}
  if(!groups.has(key))groups.set(key,{...r,key,signals:new Set(),links:new Map(),coops:new Set()});
  const group=groups.get(key);
@@ -644,6 +711,7 @@ async function load(){
  const res=await fetch('https://raw.githubusercontent.com/kebohn/flat-search/main/docs/flats.json',{cache:'no-store'});if(!res.ok)throw Error();
  feed=await res.json();$('stamp').textContent='Stand '+fmt(feed.updated);
  $('stamp').className=Date.now()-Date.parse(feed.updated)>14*3600000?'stale':'';
+ directoryView(feed.directory);
  $('summary').textContent='Alle Quellen ('+feed.sources.length+')';
  $('sources').replaceChildren();
  for(const s of [...feed.sources].sort((a,b)=>a.name.localeCompare(b.name,'de-CH'))){
@@ -652,8 +720,21 @@ async function load(){
   const note=s.count?s.count+(s.group==='Neubau'?' Projekthinweise':' Inserate')+(s.overlap?' · '+s.overlap+' auch auf anderen Portalen':'')+' · '+s.note:s.note;
   const heading=el('div','','sourceName'),coop=s.group==='Genossenschaften';
   heading.append(name,el('span',coop?'Genossenschaft':s.group==='Neubau'?'🏗️ Neubau':s.group?'Weitere Anbieter':'Portal',coop?'badge coop':s.group?'badge extra':'badge'));
+  const tags=['all'];
+  if(s.hits)tags.push('hits');
+  if(s.exclusive)tags.push('unique');
+  if(coop)tags.push('coop');
+  if(!s.pages)tags.push('error');
+  if(s.opened||/Vermietungsstart|Bewerbung prüfen/.test(s.note))tags.push('open');
+  d.dataset.tags=tags.join(' ');
+  if(s.hits)heading.append(el('small',s.hits+' Treffer · '+s.exclusive+' exklusiv'));
+  if(s.opened)heading.append(el('small','Geöffnet seit '+s.opened));
   d.append(heading,el('span',note,!s.pages?'stale':''));$('sources').append(d)
  }
+ $('sourceFilter').onchange=()=>{
+  for(const d of $('sources').children)d.hidden=!d.dataset.tags.split(' ').includes($('sourceFilter').value)
+ };
+ $('sourceFilter').onchange();
  render()
  }catch{$('stamp').textContent='Laden fehlgeschlagen';if(!feed)$('list').textContent='Bitte Daten erneut laden.'}
  finally{$('refresh').disabled=false}
