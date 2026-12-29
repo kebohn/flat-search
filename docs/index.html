@@ -119,6 +119,9 @@ article.flat{display:flex;flex-direction:column;align-items:stretch;gap:10px;pad
 #directoryLinks a{overflow-wrap:anywhere}
 #sourceFilter{max-width:100%;padding:8px 12px;border:1px solid #aabdb7;background:white;color:inherit;border-radius:9px;font:inherit}
 .src[hidden]{display:none}
+#news{margin:12px 0;padding:12px 16px;background:#d9f4e5;color:#10493e;border-radius:14px}
+#news .row{justify-content:space-between;flex-wrap:wrap;gap:8px}
+.fresh{display:inline-block;background:#126355;color:white;font:600 12px system-ui;border-radius:7px;padding:3px 7px;margin-right:7px;vertical-align:middle}
 </style>
 <header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#126355" stroke-width="2.5"><path d="M3 15 16 4l13 11v13H3z"/><path d="M10 28V15h12v13M16 15v13"/></svg>Wohnungsradar</div><div class="row"><small id="stamp" role="status">Lade Ergebnisse …</small><button id="refresh" aria-label="Daten neu laden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1 6"/></svg></button></div></header>
 <main><section class="hero"><div class="kicker">Mietwohnungen</div><h1>Stadt Zürich</h1><div class="tags"><span>Ab 5 Zimmern</span><span>Ab 120 m²</span><span>Bis CHF 4’000</span></div>
@@ -165,6 +168,7 @@ article.flat{display:flex;flex-direction:column;align-items:stretch;gap:10px;pad
  <small>Nur die gemerkte Tauschbeschreibung bleibt nach dem Neuladen gespeichert. Zum Senden den Text im Portal einfügen.</small>
 </dialog>
 <nav class="views" aria-label="Angebotsart"><button id="rentals" aria-pressed="true">🏠 Wohnungen</button><button id="developments" aria-pressed="false">🏗️ Neubauprojekte</button></nav>
+<div id="news" hidden><div class="row"><strong role="status" id="newsCount"></strong><button id="readAll">Als gesehen markieren</button></div></div>
 <section class="tools"><h2 id="title">Wohnungen</h2><div class="row"><button id="saved" aria-pressed="false">Gemerkt (0)</button><select id="order" aria-label="Sortierung"><option value="first">Neueste zuerst</option><option value="price">Günstigste zuerst</option><option value="area">Grösste zuerst</option></select></div></section>
 <p id="projectIntro" class="sub" hidden>Geplanter Bezug in den nächsten 24 Monaten. Die Projekte umfassen Wohnungen ab 5 Zimmern. Fläche, Bruttomiete und Verfügbarkeit sind für einzelne Wohnungen noch zu prüfen.</p>
 <section id="mapBox" aria-label="Standorte der Wohnungen" hidden>
@@ -172,7 +176,6 @@ article.flat{display:flex;flex-direction:column;align-items:stretch;gap:10px;pad
 <div class="mapMeta"><span id="mapStatus"></span><b id="addrLegend">● Adresse</b><b class="rough" id="roughLegend">≈ PLZ-Gebiet</b><a href="https://map.geo.admin.ch/" target="_blank" rel="noopener">Orte · geo.admin.ch</a></div>
 </section>
 <div id="list" class="list" aria-live="polite"></div>
-<p class="sub"><a href="./postfach.html">Suchabo-Postfach</a> · mit <a href="https://www.duckmail.sbs/en" target="_blank" rel="noopener">DuckMail</a></p>
 <details id="mailBox"><summary>✉️ Newsletter prüfen</summary>
 <p class="sub">Text einfügen oder eine Textdatei wählen. Pro Angebot ein Absatz mit Adresse, Zimmern, Wohnfläche, Bruttomiete und öffentlichem Inseratelink. Die Prüfung läuft nur in diesem Tab. Bitte keine persönlichen Anmeldelinks einfügen.</p>
 <textarea id="mailText" rows="4" maxlength="100000" aria-label="Newslettertext" placeholder="Beispielweg 2, 8048 Zürich · 5½ Zimmer · 125 m² · Bruttomiete CHF 3’700 · https://…"></textarea>
@@ -336,7 +339,9 @@ function rentalCard(r,i){
   location.setAttribute('aria-label',area+' · '+location.title);
   location.onclick=()=>focusLocation(r)
  }
- head.append(el('h3',r.address),location);
+ const heading=el('h3',r.address);
+ if(r.fresh)heading.prepend(el('span','Neu','fresh'));
+ head.append(heading,location);
  const facts=el('div','','flatFacts'),price=el('b','CHF '+chf.format(r.price),'price');
  price.append(el('small',' / Mt.'));
  facts.append(el('span',r.rooms+' Zimmer'),el('span',r.area+' m²'),price);
@@ -638,6 +643,24 @@ function directoryView(d){
  }
 }
 
+const readKey='radar.read.v1';
+let acknowledged=null;
+function restoreRead(){
+ try{const data=JSON.parse(localStorage.getItem(readKey));if(Array.isArray(data))acknowledged=new Map(data)}catch{}
+}
+restoreRead();
+window.addEventListener('storage',e=>{if(e.key===readKey){restoreRead();render()}});
+function markRows(rows){
+ const now=Date.now(),initial=acknowledged===null;
+ if(initial)acknowledged=new Map();
+ for(const [id,t] of acknowledged)if(now-t>90*86400000)acknowledged.delete(id);
+ for(const r of rows){
+  const ids=[r.key,r.url,...r.links.values()];
+  r.fresh=!initial&&!ids.some(id=>acknowledged.has(id));
+  if(!r.fresh)for(const id of ids)acknowledged.set(id,now)
+ }
+ try{localStorage.setItem(readKey,JSON.stringify([...acknowledged]))}catch{}
+}
 function render(){
  if(!feed)return;
  const projects=(feed.projects||[]).filter(r=>r.url?.startsWith('https://')&&r.end>=calendarDay(Date.now()));
@@ -687,6 +710,15 @@ function render(){
  }
  if(migrated)try{localStorage.setItem('flats',JSON.stringify([...stars]))}catch{}
  const rows=[...groups.values()];
+ const live=rows.filter(r=>!mailRows.some(m=>m.url===r.url));
+ markRows(live);
+ const fresh=live.filter(r=>r.fresh);
+ $('news').hidden=projectsView||!fresh.length;
+ $('newsCount').textContent=fresh.length===1?'1 neue Wohnung':fresh.length+' neue Wohnungen';
+ $('readAll').onclick=()=>{
+  for(const r of fresh)acknowledged.set(r.key,Date.now());
+  render()
+ };
  $('rentals').textContent='🏠 Wohnungen ('+rows.length+')';
  if(projectsView){
   const items=projects.filter(r=>!only||stars.has(r.key));
@@ -706,7 +738,9 @@ function render(){
  list.append(...items.map(rentalCard));
  showLocations(items)
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 async function load(){
+ if($('refresh').disabled)return;
  $('refresh').disabled=true;
  try{
  const res=await fetch('./flats.json',{cache:'no-store'});if(!res.ok)throw Error();
