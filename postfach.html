@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.mail.tm; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com https://api.mail.tm; base-uri 'none'; form-action 'none'">
 <title>Suchabo-Postfach · Wohnungsradar</title>
 <style>
 [hidden]{display:none!important}*{box-sizing:border-box}body{background:#f5f6f1;color:#163d38;font:16px/1.5 system-ui;margin:0}
@@ -18,24 +18,34 @@ small{color:#536b67}#status{font-weight:600;position:sticky;bottom:8px;backgroun
 <a href="./">← Wohnungsradar</a>
 <h1>Ein Postfach nur für Suchabos</h1>
 <p>Die Einwegadresse bleibt bestehen. <a href="https://mail.tm/" target="_blank" rel="noopener">Mail.tm</a> löscht Nachrichten nach sieben Tagen. Deine persönliche E-Mail-Adresse bleibt ungenutzt.</p>
-<section><h2>1 · Adresse erzeugen</h2>
-<p>Der Browser erstellt ein zufälliges Postfach bei Mail.tm. Lass diesen Tab bis zur Bestätigung offen. Beim Neuladen gehen die Zugangsdaten in diesem Tab verloren.</p>
-<button id="create">Postfach erstellen</button><output id="address"></output></section>
+<section><h2>1 · Zugang vorbereiten</h2>
+<p>Der Browser erzeugt die Zugangsdaten lokal. Nur der zufällige Adressname und die Einrichtungs-ID bleiben auf diesem Gerät. Das Passwort verschwindet beim Neuladen. Speichere es deshalb gleich im nächsten Schritt.</p>
+<button id="create">Zugang erzeugen</button><output id="address"></output></section>
 <div id="steps" hidden>
-<section><h2>2 · Radar verbinden</h2>
-<p>Speichere einmalig den kopierten Zugang im Repository <b>kebohn/flat-search</b> als Actions-Secret mit dem Namen <code>RADAR_MAIL_TM</code>. Nur im Feld «Secret» einfügen. Teile ihn weder im Chat noch im Repository.</p>
+<section id="secret"><h2>2 · Zugang bei GitHub speichern</h2>
+<p>Trage in GitHub als Name <code>RADAR_MAIL_TM</code> ein und füge die kopierten Daten ins Feld «Secret» ein. Klicke auf «Add secret». Bitte niemals im Chat oder als Datei teilen.</p>
 <button id="copy">Zugang kopieren</button>
 <a href="https://github.com/kebohn/flat-search/settings/secrets/actions/new" target="_blank" rel="noopener">GitHub öffnen ↗</a>
-<p><small>Der geplante Suchlauf liest passende Newhome-Mails. Einzelne Inseratedaten und bereinigte Inseratelinks erscheinen öffentlich im Radar. Nur für Suchabos verwenden.</small></p></section>
-<section><h2>3 · Bei Newhome eintragen</h2>
+<p><small>Nur für den Wohnungsradar verwenden. Der Radar veröffentlicht gefilterte Wohnungsdaten und bereinigte Inseratelinks auf GitHub Pages.</small></p></section>
+<section><h2>3 · Postfach erstellen lassen</h2>
+<p>GitHub prüft dreimal täglich, ob eine Domain verfügbar ist. Für einen Sofortversuch öffne den Workflow, wähle «Run workflow» und bestätige mit dem Branch «main». Danach hier den Status prüfen.</p>
+<a href="https://github.com/kebohn/flat-search/actions/workflows/postfach.yml" target="_blank" rel="noopener">Workflow öffnen ↗</a>
+<button id="refresh">Status prüfen</button>
+<small id="progress" role="status"></small>
+</section>
+<details><summary>Zugang vor dem Speichern verloren?</summary>
+<p>Nur wenn noch kein Postfach angelegt wurde, kannst du erneut einen Zugang erzeugen. Die bisherige Zuordnung auf diesem Gerät geht verloren.</p>
+<button id="reset">Lokale Einrichtung zurücksetzen</button></details>
+<div id="ready" hidden>
+<section><h2>4 · Bei Newhome eintragen</h2>
 <p>Stadt Zürich · ab 5 Zimmern · ab 120 m² · bis CHF 4’000 im Monat. Kopiere jetzt nur die Adresse und füge sie bei Newhome ein.</p>
 <button id="copyAddress">Adresse kopieren</button>
 <a href="https://www.newhome.ch/de/suchabo/erstellen?livingAreaMin=120&amp;location=1;2560&amp;offerType=2&amp;priceMax=4000&amp;propertyType=2&amp;roomsMin=5&amp;roomsMax=8.5" target="_blank" rel="noopener">Suchabo öffnen ↗</a></section>
-<section><h2>4 · Bestätigung prüfen</h2>
+<section><h2>5 · Bestätigung prüfen</h2>
 <p>Falls Newhome eine Bestätigung verlangt, prüfe hier den Posteingang. Kontrolliere den Link vor dem Öffnen. Es werden keine Links automatisch aufgerufen.</p>
 <button id="check">Eingang prüfen</button><div id="messages"></div>
 <small>Nach der Einrichtung kannst du den Tab schliessen. Der Radar prüft das Postfach bei seinen drei täglichen Suchläufen.</small></section>
-</div><p id="status" role="status"></p>
+</div></div><p id="status" role="status"></p>
 </main>
 <script>
 'use strict';
@@ -50,20 +60,46 @@ async function api(path,body,token){
  if(!r.ok)throw new Error();
  return r.json()
 }
-$('create').onclick=async()=>{
- if(account)return;
- $('create').disabled=true;statusText('Postfach wird erstellt …');
+const storageKey='radar.mail.setup.v1';
+async function refresh(){
+ $('progress').textContent='Prüfe den Status …';
  try{
-  const domains=await api('domains');
-  const domain=domains['hydra:member'].find(d=>d.isActive&&!d.isPrivate&&/^[a-z0-9.-]+$/i.test(d.domain)).domain;
-  const credentials={address:'radar'+random(9)+'@'+domain,password:random(24)};
-  const result=await api('accounts',credentials);
-  if(result.address!==credentials.address)throw new Error();
-  account=credentials;
-  $('address').textContent=account.address;$('create').hidden=true;$('steps').hidden=false;
-  statusText('Adresse erstellt. Speichere jetzt den Zugang in GitHub.')
- }catch{$('create').disabled=false;statusText('Postfach konnte nicht bestätigt werden. Bitte die Verbindung zu Mail.tm prüfen.')}
+  const r=await fetch('https://raw.githubusercontent.com/kebohn/flat-search/main/docs/mail-domain.json',{cache:'no-store',credentials:'omit',redirect:'error'});
+  const data=r.status===404?{}:await r.json();
+  if(data.id!==account.id||!/^([a-z0-9-]+\.)+[a-z]{2,}$/.test(data.domain)){
+   $('progress').textContent=' Noch kein bestätigtes Postfach für diesen Zugang. Prüfe den Workflow oder warte auf den nächsten Lauf.';return
+  }
+  account.address=account.local+'@'+data.domain;
+  $('address').textContent=account.address;
+  $('ready').hidden=false;$('progress').textContent=' Postfach ist bereit.';
+  $('secret').hidden=true;$('status').textContent='';
+  if(!account.password){
+   $('check').hidden=true;
+   $('check').previousElementSibling.textContent='Für die Prüfung des Eingangs brauchst du den ursprünglichen Tab mit den Zugangsdaten.';
+  }
+ }catch{$('progress').textContent=' Status konnte nicht abgerufen werden.'}
+}
+$('refresh').onclick=refresh;
+$('reset').onclick=()=>{if(confirm('Einrichtung auf diesem Gerät zurücksetzen?')){localStorage.removeItem(storageKey);location.reload()}};
+function show(){
+ $('create').hidden=true;$('steps').hidden=false;
+ $('secret').hidden=!account.password;
+}
+$('create').onclick=()=>{
+ if(account)return;
+ account={id:random(16),local:'radar'+random(9),password:random(24)};
+ show();
+ try{
+  localStorage.setItem(storageKey,JSON.stringify({id:account.id,local:account.local}));
+  statusText('Zugang vorbereitet. Jetzt bei GitHub speichern.');
+ }catch{statusText('Lokaler Speicher gesperrt. Diesen Tab geöffnet lassen.')}
 };
+try{
+ const saved=JSON.parse(localStorage.getItem(storageKey));
+ if(saved&&/^[a-f0-9]{32}$/.test(saved.id)&&/^radar[a-f0-9]{18}$/.test(saved.local)){
+  account={id:saved.id,local:saved.local};show();refresh()
+ }
+}catch{}
 async function copy(value,ok){
  try{await navigator.clipboard.writeText(value);statusText(ok)}
  catch{statusText('Kopieren fehlgeschlagen. Bitte den Zugriff auf die Zwischenablage erlauben.')}
@@ -73,7 +109,7 @@ $('copyAddress').onclick=()=>copy(account.address,'Nur die Adresse wurde kopiert
 $('check').onclick=async()=>{
  const out=$('messages');out.replaceChildren();$('check').disabled=true;
  try{
-  const {token}=await api('token',account);
+  const {token}=await api('token',{address:account.address,password:account.password});
   const messages=await api('messages',null,token);
   const list=messages['hydra:member'].filter(m=>/^[^@\s]+@(?:[\w-]+\.)*newhome\.ch$/i.test(m.from?.address)&&/^[a-z0-9-]+$/i.test(m.id));
   statusText(list.length?'Newhome-Nachrichten gefunden.':'Noch keine Newhome-Nachricht eingetroffen.');
