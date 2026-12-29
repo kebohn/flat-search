@@ -19,7 +19,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Verfügbarkeit von Mail.tm testen
+      - name: Verfügbarkeit von DuckMail testen
         if: github.event_name == 'push'
         run: python3 mail_setup.py
       - name: Postfach mit hinterlegtem Zugang einrichten

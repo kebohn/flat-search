@@ -137,7 +137,7 @@ def receive(secret):
             time.sleep(0.2)
             response = client.request(
                 "POST" if body else "GET",
-                "https://api.mail.tm/" + path,
+                mail_setup.BASE + path,
                 json=body,
                 timeout=12,
                 allow_redirects=False,
@@ -205,5 +205,5 @@ if __name__ == "__main__":
             print("Suchabo geprüft.")
         except Exception:
             print(
-                "::warning::Mail.tm nicht abrufbar. Suchlauf ohne Postfach fortgesetzt."
+                "::warning::DuckMail nicht abrufbar. Suchlauf ohne Postfach fortgesetzt."
             )

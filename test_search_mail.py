@@ -83,7 +83,8 @@ class TestMail(TestCase):
 
     @patch("search_mail.time.sleep")
     @patch("search_mail.requests.Session")
-    def test_read_only(self, session, sleep):
+    @patch("mail_setup.state", return_value={"id": "a" * 32, "domain": "example.org"})
+    def test_read_only(self, state, session, sleep):
         client = session.return_value.__enter__.return_value
         client.headers = {}
         now = datetime.now(timezone.utc)
@@ -117,14 +118,16 @@ class TestMail(TestCase):
         self.assertIn(
             URL,
             mail.receive(
-                json.dumps({"address": "test@example.org", "password": "test"})
+                json.dumps(
+                    {"local": "radar" + "b" * 18, "password": "c" * 48, "id": "a" * 32}
+                )
             ),
         )
         self.assertEqual(
             [c.args for c in client.request.call_args_list],
             [
-                ("POST", "https://api.mail.tm/token"),
-                ("GET", "https://api.mail.tm/messages?page=1"),
-                ("GET", "https://api.mail.tm/messages/1"),
+                ("POST", "https://api.duckmail.sbs/token"),
+                ("GET", "https://api.duckmail.sbs/messages?page=1"),
+                ("GET", "https://api.duckmail.sbs/messages/1"),
             ],
         )

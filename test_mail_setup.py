@@ -15,7 +15,7 @@ class SetupTest(TestCase):
         p.start()
         self.addCleanup(p.stop)
         self.cfg = {"id": "a" * 32, "local": "radar" + "b" * 18, "password": "c" * 48}
-        self.domains = {"hydra:member": [{"isActive": True, "domain": "example.org"}]}
+        self.domains = {"hydra:member": [{"isVerified": True, "domain": "example.org"}]}
         self.address = self.cfg["local"] + "@example.org"
 
     @patch("mail_setup.api")
@@ -24,7 +24,9 @@ class SetupTest(TestCase):
             self.domains,
             {"address": self.address},
             {"token": "secret"},
+            {"hydra:member": []},
             {"token": "secret"},
+            {"hydra:member": []},
         ]
         self.assertTrue(setup.ensure(self.cfg))
         self.assertTrue(setup.ensure(self.cfg))
@@ -34,14 +36,21 @@ class SetupTest(TestCase):
         )
         self.assertEqual(
             [c.args[0] for c in api.call_args_list],
-            ["domains?page=1", "accounts", "token", "token"],
+            [
+                "domains?page=1",
+                "accounts",
+                "token",
+                "messages?page=1",
+                "token",
+                "messages?page=1",
+            ],
         )
 
     @patch("mail_setup.api")
     def test_no_domain(self, api):
         api.return_value = {
             "hydra:member": [
-                {"isActive": True, "isPrivate": True, "domain": "example.org"}
+                {"isVerified": True, "ownerId": "owner", "domain": "example.org"}
             ]
         }
         self.assertFalse(setup.ensure(self.cfg))
