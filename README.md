@@ -88,3 +88,11 @@ Die Daten stehen in `projects` getrennt von `items`. Projekthinweise brauchen ke
 ### JavaScript-Seiten
 
 Newhome lädt die Suchseite in Chrome und prüft die geladenen Inseratekarten nach drei Scrollvorgängen. Bei einer Sicherheitsprüfung oder einem HTTP-Fehler bricht der Browser ab. Die Quellenansicht zeigt den Grund an. Die BG Zurlinden erhält bis zu 75 Sekunden für die nachgeladenen Angebote. Die Auswertung beschränkt sich auf die Angebotskarten und unterscheidet reine Gewerbe- oder Parkplatzangebote von einem fehlgeschlagenen Abruf.
+
+## Optionales Suchabo-Postfach
+
+Über [Postfach einrichten](https://kebohn.github.io/flat-search/postfach.html) ein dediziertes Postfach bei [Mail.tm](https://mail.tm/) erstellen. Den kopierten JSON-Zugang ausschliesslich als GitHub Actions Secret `RADAR_MAIL_TM` in diesem Repository speichern. Danach die Adresse bei Newhome für das Suchabo verwenden und gegebenenfalls über die Einrichtungsseite bestätigen. Den Tab bis zum Abschluss offen lassen. Nur der Tab hält die erzeugten Daten vor, zusätzlich speichert GitHub das hinterlegte Secret. Nach dem Einfügen die Adresse kopieren, damit der Zugang nicht in der Zwischenablage bleibt. Keine anderen Konten mit dieser Adresse registrieren.
+
+Im ersten Versuch der drei geplanten Läufe liest ein separater Schritt die ersten zwei Nachrichtenseiten und berücksichtigt Newhome-Mails der letzten 24 Stunden. Keine Weiterleitung, keine automatisch geöffneten Bestätigungslinks. Der Anbieter speichert E-Mails sieben Tage. Nachrichten werden als nicht vertrauenswürdig behandelt. Die Absenderprüfung ist kein Echtheitsnachweis. Nur eindeutig lesbare Wohnungsdaten mit direktem Newhome-Link ohne Parameter werden übernommen. Reine Trackinglinks, abweichende Mailvorlagen oder unvollständige Daten können zu fehlenden Treffern führen. Für die Webansicht gelten die bestehenden Dubletten- und Zeitfilter. Ohne Secret oder bei Ausfall des Postfachs arbeitet die normale Portalsuche weiter.
+
+Zum Abschalten das Secret entfernen. Das löscht weder das Mail.tm-Konto noch das Suchabo beim Anbieter.

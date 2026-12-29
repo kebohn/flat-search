@@ -31,9 +31,20 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y tesseract-ocr tesseract-ocr-deu tesseract-ocr-eng || echo "::warning::OCR nicht verfügbar"
       - run: python -m unittest
+      - name: Separates Suchabo-Postfach lesen
+        if: github.event_name == 'schedule' && github.run_attempt == '1' && github.ref == 'refs/heads/main'
+        timeout-minutes: 3
+        continue-on-error: true
+        env:
+          RADAR_MAIL_TM: ${{ secrets.RADAR_MAIL_TM }}
+          RADAR_ALERTS: ${{ runner.temp }}/radar-alerts.json
+        run: |
+          umask 077
+          python search_mail.py
       - if: inputs.test_push != true
         name: Inserate sammeln und gefilterte Daten veröffentlichen
         env:
+          RADAR_ALERTS: ${{ runner.temp }}/radar-alerts.json
           SCRAPPA_API_KEY: ${{ github.event_name == 'schedule' && github.run_attempt == '1' && secrets.SCRAPPA_API_KEY || '' }}
           APISH_KEY: ${{ github.event_name == 'schedule' && github.run_attempt == '1' && secrets.APISH_KEY || '' }}
           BACKFILL: ${{ github.event_name != 'push' && '1' || '' }}

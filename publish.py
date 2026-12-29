@@ -318,4 +318,7 @@ if __name__ == "__main__":
             )
         )
         task.result()
+        from search_mail import merge
+
+        merge(results, os.getenv("RADAR_ALERTS"))
         save(results, previous, project_data, directory.result())

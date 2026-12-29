@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de-CH">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.mail.tm; base-uri 'none'; form-action 'none'">
+<title>Suchabo-Postfach · Wohnungsradar</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{background:#f5f6f1;color:#163d38;font:16px/1.5 system-ui;margin:0}
+main{max-width:660px;margin:auto;padding:24px 16px 48px}h1{font-size:clamp(26px,5vw,34px);letter-spacing:-1px;line-height:1.15;margin-bottom:8px}
+h2{font-size:18px;margin:0}section{background:white;border:1px solid #d9e2db;padding:20px;border-radius:18px;margin:14px 0}
+button,.button{display:inline-block;font:600 15px system-ui;padding:13px 16px;border:0;border-radius:11px;background:#116357;color:white;text-decoration:none;cursor:pointer;margin:5px 4px 5px 0}
+button:disabled{opacity:.55}a{color:#116357;font-weight:600}p{margin:10px 0;color:#415f59}code,output{overflow-wrap:anywhere}output{display:block;font-weight:bold}
+small{color:#536b67}#status{font-weight:600;position:sticky;bottom:8px;background:#e2f2e8;border-radius:10px;padding:12px}#status:empty{display:none}
+</style>
+<main>
+<a href="./">← Wohnungsradar</a>
+<h1>Ein Postfach nur für Suchabos</h1>
+<p>Die Einwegadresse bleibt bestehen. <a href="https://mail.tm/" target="_blank" rel="noopener">Mail.tm</a> löscht Nachrichten nach sieben Tagen. Deine persönliche E-Mail-Adresse bleibt ungenutzt.</p>
+<section><h2>1 · Adresse erzeugen</h2>
+<p>Der Browser erstellt ein zufälliges Postfach bei Mail.tm. Lass diesen Tab bis zur Bestätigung offen. Beim Neuladen gehen die Zugangsdaten in diesem Tab verloren.</p>
+<button id="create">Postfach erstellen</button><output id="address"></output></section>
+<div id="steps" hidden>
+<section><h2>2 · Radar verbinden</h2>
+<p>Speichere einmalig den kopierten Zugang im Repository <b>kebohn/flat-search</b> als Actions-Secret mit dem Namen <code>RADAR_MAIL_TM</code>. Nur im Feld «Secret» einfügen. Teile ihn weder im Chat noch im Repository.</p>
+<button id="copy">Zugang kopieren</button>
+<a href="https://github.com/kebohn/flat-search/settings/secrets/actions/new" target="_blank" rel="noopener">GitHub öffnen ↗</a>
+<p><small>Der geplante Suchlauf liest passende Newhome-Mails. Einzelne Inseratedaten und bereinigte Inseratelinks erscheinen öffentlich im Radar. Nur für Suchabos verwenden.</small></p></section>
+<section><h2>3 · Bei Newhome eintragen</h2>
+<p>Stadt Zürich · ab 5 Zimmern · ab 120 m² · bis CHF 4’000 im Monat. Kopiere jetzt nur die Adresse und füge sie bei Newhome ein.</p>
+<button id="copyAddress">Adresse kopieren</button>
+<a href="https://www.newhome.ch/de/suchabo/erstellen?livingAreaMin=120&amp;location=1;2560&amp;offerType=2&amp;priceMax=4000&amp;propertyType=2&amp;roomsMin=5&amp;roomsMax=8.5" target="_blank" rel="noopener">Suchabo öffnen ↗</a></section>
+<section><h2>4 · Bestätigung prüfen</h2>
+<p>Falls Newhome eine Bestätigung verlangt, prüfe hier den Posteingang. Kontrolliere den Link vor dem Öffnen. Es werden keine Links automatisch aufgerufen.</p>
+<button id="check">Eingang prüfen</button><div id="messages"></div>
+<small>Nach der Einrichtung kannst du den Tab schliessen. Der Radar prüft das Postfach bei seinen drei täglichen Suchläufen.</small></section>
+</div><p id="status" role="status"></p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), statusText=t=>$('status').textContent=t;
+const random=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,'0')).join('');
+let account;
+async function api(path,body,token){
+ const headers={Accept:'application/ld+json'};
+ if(body)headers['Content-Type']='application/json';
+ if(token)headers.Authorization='Bearer '+token;
+ const r=await fetch('https://api.mail.tm/'+path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,redirect:'error',credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(15000)});
+ if(!r.ok)throw new Error();
+ return r.json()
+}
+$('create').onclick=async()=>{
+ if(account)return;
+ $('create').disabled=true;statusText('Postfach wird erstellt …');
+ try{
+  const domains=await api('domains');
+  const domain=domains['hydra:member'].find(d=>d.isActive&&!d.isPrivate&&/^[a-z0-9.-]+$/i.test(d.domain)).domain;
+  const credentials={address:'radar'+random(9)+'@'+domain,password:random(24)};
+  const result=await api('accounts',credentials);
+  if(result.address!==credentials.address)throw new Error();
+  account=credentials;
+  $('address').textContent=account.address;$('create').hidden=true;$('steps').hidden=false;
+  statusText('Adresse erstellt. Speichere jetzt den Zugang in GitHub.')
+ }catch{$('create').disabled=false;statusText('Postfach konnte nicht bestätigt werden. Bitte die Verbindung zu Mail.tm prüfen.')}
+};
+async function copy(value,ok){
+ try{await navigator.clipboard.writeText(value);statusText(ok)}
+ catch{statusText('Kopieren fehlgeschlagen. Bitte den Zugriff auf die Zwischenablage erlauben.')}
+}
+$('copy').onclick=()=>copy(JSON.stringify(account),'Zugang kopiert. Nur bei GitHub als Secret einfügen.');
+$('copyAddress').onclick=()=>copy(account.address,'Nur die Adresse wurde kopiert.');
+$('check').onclick=async()=>{
+ const out=$('messages');out.replaceChildren();$('check').disabled=true;
+ try{
+  const {token}=await api('token',account);
+  const messages=await api('messages',null,token);
+  const list=messages['hydra:member'].filter(m=>/^[^@\s]+@(?:[\w-]+\.)*newhome\.ch$/i.test(m.from?.address)&&/^[a-z0-9-]+$/i.test(m.id));
+  statusText(list.length?'Newhome-Nachrichten gefunden.':'Noch keine Newhome-Nachricht eingetroffen.');
+  for(const m of list.slice(0,3)){
+   const item=await api('messages/'+m.id,null,token);
+   const title=document.createElement('p');title.textContent=item.subject;out.append(title);
+   const links=new Set();
+   for(const match of [item.text||'',...(item.html||[])].join(' ').matchAll(/https:\/\/(?:www\.)?newhome\.ch\/[^\s"'<>]+/gi)){
+    const href=match[0].replaceAll('&amp;','&');
+    if(!/aktivier|bestaetig|confirm|activat|verif/i.test(href)||/unsubscribe|delete|deactiv|abmeld|reset|passwor/i.test(href))continue;
+    if(links.has(href))continue;links.add(href);
+    const a=document.createElement('a');a.textContent='Bestätigungslink bei Newhome öffnen ↗';a.target='_blank';a.rel='noopener noreferrer';a.href=href;out.append(a)
+   }
+   if(!links.size){const p=document.createElement('p');p.textContent='Kein direkter Bestätigungslink erkannt.';out.append(p)}
+  }
+ }catch{statusText('Eingang konnte nicht geprüft werden. Bitte später erneut versuchen.')}
+ finally{$('check').disabled=false}
+};
+</script></html>
