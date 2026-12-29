@@ -170,7 +170,7 @@ article.flat{display:flex;flex-direction:column;align-items:stretch;gap:10px;pad
 <p class="sub">Ausgelesene Inserate vor dem Filter. Gleiche Inseratelinks zählen als Überschneidung.</p>
 <div id="sources"></div></details>
 <details><summary>Weitere Bewerbungswege</summary>
-<p class="sub">Diese Links werden nicht separat vom Suchlauf geprüft.</p>
+<p class="sub">Direktlinks zu Wartelisten, Bewerbungsformularen und Vermietungsseiten. Den Abrufstatus findest du unter «Alle Quellen».</p>
 <div class="other">
 <a href="https://www.sued-ost.ch/siedlungen/freie-wohnungen">Süd-Ost</a>
 <a href="https://www.baugenossenschaft-alpenblick.ch/freiewohnungen">BG Alpenblick</a>
@@ -428,7 +428,7 @@ function compose(r){
   paragraphs.push('Wir interessieren uns für das Projekt «'+r.name+'». '+(family?'Für unsere Familie suchen wir':'Wir suchen')+' eine Wohnung mit mindestens 5 Zimmern und 120 m² Wohnfläche. Unser Budget liegt bei maximal CHF 4’000 pro Monat inklusive Nebenkosten.')
  }else{
   const street=r.address.split(',')[0].replace(/str\.(?=\s*\d)/i,'strasse');
-  const locality=/^\d{4} Zürich$/i.test(street)?' in '+street:/strasse \d/i.test(street)?' an der '+street:/weg \d/i.test(street)?' am '+street:' ('+street+')';
+  const locality=/^Zürich, Kreis \d+$/.test(r.address)?' in '+r.address:/^\d{4} Zürich$/i.test(street)?' in '+street:/strasse \d/i.test(street)?' an der '+street:/weg \d/i.test(street)?' am '+street:' ('+street+')';
   const flat=r.rooms+'-Zimmer-Wohnung'+locality;
   const opening=r.swap?'Ihr Tauschangebot für die '+flat+' hat uns angesprochen.':'Wir interessieren uns für Ihre '+flat+'.';
   paragraphs.push(opening+(family?' Wir suchen als Familie ein langfristiges Zuhause in Zürich. Die '+r.area+' m² würden uns den Platz bieten, den wir uns für unseren Alltag wünschen.':''))
@@ -595,6 +595,7 @@ function render(){
  if(r.netRent&&r.price>r.netRent){
   group.price=r.price;group.url=r.url;group.note=r.note
  }
+ if(group.source==='Tauschwohnung'&&r.source!=='Tauschwohnung')group.address=r.address;
  if(r.point&&(!group.point||group.point.kind==='zipcode')){
   group.point=r.point;group.kreis=r.kreis;group.quartier=r.quartier
  }
