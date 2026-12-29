@@ -1090,7 +1090,7 @@
       "rooms": 5.5,
       "area": 145.0,
       "price": 3800,
-      "note": "Brutto prüfen",
+      "note": "",
       "leaseUnchecked": false,
       "first": "2026-12-29T12:44:34+00:00",
       "seen": "2026-12-29T12:44:34+00:00",
@@ -1102,7 +1102,30 @@
       "kreis": 10,
       "quartier": "Höngg",
       "portalSeen": "2026-09-13",
-      "flatId": "09f06964527ff2b44bb94980"
+      "flatId": "09f06964527ff2b44bb94980",
+      "pictureCheck": {
+        "b50a282e3e02eedc98bc": [
+          "swap",
+          "swapConfirmed"
+        ],
+        "69170c496e8b37dbeb34": [
+          "swap",
+          "swapConfirmed"
+        ],
+        "a410dd7384965f4c4c3b": [
+          "swap",
+          "swapConfirmed"
+        ]
+      },
+      "swap": true,
+      "swapWanted": [
+        "ab 4 Zi.",
+        "ab 80 m²",
+        "bis CHF 2’400",
+        "Höngg"
+      ],
+      "moveIn": "sofort",
+      "netRent": 3500
     },
     {
       "url": "https://rentumo.ch/inserate/5-zimmer-130-m-untergeschoss-689484",

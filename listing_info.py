@@ -70,7 +70,7 @@ def swap_wanted(text):
     """Only publish controlled labels from the request side of a swap."""
     starts = list(
         re.finditer(
-            r"\b(?:ich suche|wir suchen|suche|gesucht|wunschwohnung|im tausch gegen|"
+            r"\b(?:ich suche|wir suchen|suchen wir|suche|gesucht|wunschwohnung|im tausch gegen|"
             r"im gegenzug suche ich|looking for|in exchange for|wanted|tauschen? gegen)\b"
             r"(?!\s+(?:eine?n? )?(?:nachmieter|tauschpartner|mitbewohner))",
             text,
@@ -81,7 +81,7 @@ def swap_wanted(text):
     # The offer may be described between a short intro and a detailed request.
     s = text[starts[-1].end() :][:600]
     s = re.split(
-        r"\b(?:wir bieten|ich biete|meine wohnung|unsere wohnung|das angebot|"
+        r"\b(?:die wohnung bietet|wir bieten|ich biete|meine wohnung|unsere wohnung|das angebot|"
         r"bei interesse|interested|we offer|our apartment|my apartment|the offer|kontakt)\b",
         s,
     )[0]
@@ -278,17 +278,82 @@ def enrich(record, x):
                 x,
             )
         )
-        images = x.get("images") or x.get("image_urls") or []
-        if isinstance(images, list):
-            record["_images"] = [
-                i.get("url") if isinstance(i, dict) else i for i in images[:4]
-            ]
+        description = x.get("description") or x.get("description_text")
+        if description and re.search(
+            r"\b(?:such\w*|gesucht|looking for|wanted|gegen)\b", str(description), re.I
+        ):
+            record["_wanted"] = swap_wanted(" ".join(str(description).lower().split()))
+        provider = " ".join(
+            str(x.get(k) or "")
+            for k in (
+                "provider",
+                "providers",
+                "agency",
+                "advertiser",
+                "publisher",
+                "source",
+                "sources",
+                "contact",
+                "contact_name",
+                "agency_name",
+                "original_url",
+                "platform",
+            )
+        )
+        if re.search(r"\btausch[- ]?wohnung\b", provider, re.I) or any(
+            str(x.get(k)).lower() in ("true", "1")
+            for k in ("isSwap", "isSwapProperty", "is_swap_property", "isExchange")
+        ):
+            record["swap"] = True
+        images = []
+        for name in (
+            "images",
+            "image_urls",
+            "imageUrls",
+            "pictures",
+            "photos",
+            "image",
+            "image_url",
+            "imageUrl",
+            "thumbnail",
+            "thumbnail_url",
+            "thumbnailUrl",
+            "main_image",
+            "mainImage",
+        ):
+            field = x.get(name) or []
+            for image in (field if isinstance(field, list) else [field]):
+                if isinstance(image, dict):
+                    image = next(
+                        (
+                            image.get(k)
+                            for k in (
+                                "url",
+                                "src",
+                                "imageUrl",
+                                "image_url",
+                                "original",
+                                "large",
+                            )
+                            if safe_image(image.get(k))
+                        ),
+                        None,
+                    )
+                if safe_image(image) and image not in images:
+                    images.append(image)
+        if images:
+            record["_images"] = images[:12]
     return record
 
 
 def safe_image(url):
     if not isinstance(url, str):
         return False
+    if re.fullmatch(
+        r"https://mapl-assets\.b-cdn\.net/immobilien/images/datacollect/[a-zA-Z0-9_-]+\.(?:jpe?g|png|webp)(?:\?(?:width|height|quality)=\d{1,4}(?:&(?:width|height|quality)=\d{1,4}){0,2})?",
+        url,
+    ):
+        return True
     return bool(
         re.fullmatch(
             r"https://(?:media[0-9]*\.(?:homegate|immoscout24)\.ch|images\.flatfox\.ch)/[a-zA-Z0-9_./%-]+",
@@ -297,8 +362,44 @@ def safe_image(url):
     )
 
 
+# 102 x 16 binary edge reference for the translucent Tauschwohnung wordmark.
+# Derived from the shared lettering in three different Comparis photos.
+_WORDMARK = bin(
+    int(
+        "060101f810000000000000000000040700180000000000000007f010000060000010"
+        "000000001fc040000180000040000000001c01010086000001000000000031ff3bc7"
+        "9f1113c4c58cef8741cffcefbf7e4ccd9d9b33bb3f0733b330c18932626246cecd8c"
+        "1c86c47b0622a909091b3b3610733b30ec188ce624246cecd8c1cfefcfbf62330f90"
+        "919f333f020d1d1e3188041c400034c46c0000000000000064000000003000000000"
+        "000001100000040dc000000007e00004000000001e0100001ef1e000000000000000",
+        16,
+    )
+)[2:].zfill(102 * 16)
+_EDGES = [
+    (i, i + j)
+    for i, v in enumerate(_WORDMARK)
+    if v == "1"
+    for j in (-2, 2, 204, -204)
+    if 0 <= i + j < len(_WORDMARK)
+    and _WORDMARK[i + j] == "0"
+    and (abs(j) > 2 or i // 102 == (i + j) // 102)
+]
+
+
+def swap_watermark(im):
+    # Compare local contrast across letter edges instead of absolute brightness.
+    w, h = im.size
+    if w < 240 or h < 140:
+        return False
+    band = im.crop(
+        (round(w * 0.279), round(h * 0.446), round(w * 0.809), round(h * 0.554))
+    )
+    pixels = band.convert("L").resize((102, 16)).tobytes()
+    return sum(pixels[a] - pixels[b] > 28 for a, b in _EDGES) > 0.60 * len(_EDGES)
+
+
 def read_picture(url):
-    if not safe_image(url) or not shutil.which("tesseract"):
+    if not safe_image(url):
         return
     try:
         with requests.get(
@@ -316,6 +417,9 @@ def read_picture(url):
         with Image.open(data, formats=["JPEG", "PNG", "WEBP"]) as im:
             if im.width * im.height > 12000000:
                 return
+            mark = "Tauschwohnung " if swap_watermark(im) else ""
+            if not shutil.which("tesseract"):
+                return mark or None
             im.thumbnail((1500, 1500))
             buf = io.BytesIO()
             ImageOps.autocontrast(im.convert("L")).save(buf, format="PNG")
@@ -327,7 +431,8 @@ def read_picture(url):
             env={"OMP_THREAD_LIMIT": "1", "PATH": "/usr/local/bin:/usr/bin:/bin"},
         )
         if proc.returncode == 0:
-            return " ".join(proc.stdout.decode(errors="ignore").split())
+            return mark + " ".join(proc.stdout.decode(errors="ignore").split())
+        return mark or None
     except (
         OSError,
         ValueError,
@@ -358,6 +463,7 @@ def annotate(feed, previous, results, fixed):
         for url, r in rows.items():
             records.setdefault(url, []).append(r)
     todo = {}
+    rank = {}
     for item in feed["items"]:
         item.update(district(item.get("point")))
         url = item["url"]
@@ -377,11 +483,12 @@ def annotate(feed, previous, results, fixed):
                     images.append(u)
         if not images:
             continue
-        ids = [hashlib.sha256(u.encode()).hexdigest()[:20] for u in images[:2]]
+        ids = [hashlib.sha256(u.encode()).hexdigest()[:20] for u in images[:12]]
         cached = item.get("pictureCheck", {})
         item["pictureCheck"] = {i: cached[i] for i in ids if i in cached}
-        for i, u in zip(ids, images):
-            if i not in cached and (i in todo or len(todo) < 24):
+        for pos, (i, u) in enumerate(zip(ids, images)):
+            if i not in cached:
+                rank[i] = min(pos, rank.get(i, pos))
                 todo.setdefault(i, (u, []))[1].append(item)
 
     def inspect(pair):
@@ -392,10 +499,29 @@ def annotate(feed, previous, results, fixed):
         flags = []
         if swap(text):
             flags.append("swap")
+            if re.search(
+                r"\b(?:tausch[- ]?wohnung|wohnungstausch|nur im tausch)\b", text, re.I
+            ):
+                flags.append("swapConfirmed")
         if fixed(text):
             flags.append("temporary")
         for item in items:
             item["pictureCheck"][i] = flags
 
     with ThreadPoolExecutor(2) as pool:
-        list(pool.map(inspect, todo.items()))
+        # First check one image per listing, then continue through galleries.
+        priority = sorted(
+            todo.items(),
+            key=lambda pair: rank[pair[0]],
+        )
+        list(pool.map(inspect, priority[:48]))
+    for item in feed["items"]:
+        if any(
+            "swapConfirmed" in flags for flags in item.get("pictureCheck", {}).values()
+        ):
+            item["swap"] = True
+        if item.get("swap") and not item.get("swapWanted"):
+            for record in records.get(item["url"], []):
+                if record.get("_wanted"):
+                    item["swapWanted"] = record["_wanted"]
+                    break

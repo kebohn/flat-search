@@ -74,7 +74,8 @@ class InfoTest(TestCase):
         ]
         info.annotate(f, {}, rows, scan.fixed_term)
         self.assertEqual(
-            list(f["items"][0]["pictureCheck"].values()), [["swap", "temporary"]]
+            list(f["items"][0]["pictureCheck"].values()),
+            [["swap", "swapConfirmed", "temporary"]],
         )
         g = {"items": [{"url": "a"}]}
         info.annotate(g, f, rows, scan.fixed_term)
@@ -143,3 +144,43 @@ class SwapTest(TestCase):
         self.assertEqual(
             info.details("Tauschwohnung. 4½ Zimmer gesucht.")["swapWanted"], ["4.5 Zi."]
         )
+
+
+class ComparisSwapTest(TestCase):
+    cdn = "https://mapl-assets.b-cdn.net/immobilien/images/datacollect/"
+
+    def test_metadata(self):
+        for data in [
+            {"agency": {"name": "Tauschwohnung GmbH"}},
+            {"isSwapProperty": True},
+            {"sources": ["Tauschwohnung"]},
+        ]:
+            self.assertTrue(info.enrich({"Quelle": "Comparis"}, data)["swap"])
+        self.assertNotIn(
+            "swap",
+            info.enrich(
+                {"Quelle": "Comparis"}, {"description": "Wir suchen etwas Kleineres."}
+            ),
+        )
+        self.assertFalse(info.safe_image(self.cdn + "foo.jpg?redirect=evil"))
+        self.assertFalse(
+            info.safe_image(self.cdn.replace(".net/", ".net.example/") + "a.jpg")
+        )
+        self.assertFalse(info.swap_watermark(Image.new("RGB", (768, 576), "white")))
+
+    @patch("listing_info.read_picture")
+    def test_gallery(self, ocr):
+        ocr.side_effect = lambda url: "Tauschwohnung" if "3.jpg" in url else ""
+        data = dict(
+            description="Daher suchen wir etwas Kleineres in ZH Höngg. Die Wohnung bietet 4 Zimmer.",
+            imageUrls=[
+                {"src": self.cdn + str(i) + ".jpg?width=768&quality=80"}
+                for i in range(5)
+            ],
+        )
+        row = info.enrich({"Quelle": "Comparis"}, data)
+        feed = {"items": [{"url": "a"}]}
+        info.annotate(feed, {}, [("Comparis", {"a": row}, "", 1)], scan.fixed_term)
+        self.assertTrue(feed["items"][0]["swap"])
+        self.assertEqual(feed["items"][0]["swapWanted"], ["Höngg"])
+        self.assertEqual(ocr.call_count, 5)
