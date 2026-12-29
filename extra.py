@@ -21,11 +21,15 @@ URLS = {
 }
 
 
+URLS["Anibis"] = URLS["Tutti"].replace("www.tutti.ch", "www.anibis.ch")
+
+
 def page_urls(n, full):
     u = URLS[n]
     count = {
         "Tauschwohnung": 60,
         "Tutti": 12,
+        "Anibis": 12,
         "ImmoStreet": 3,
         "Lookmove": 7,
         "UrbanHome": 6,
@@ -426,7 +430,7 @@ def parse(n, s, row):
                 )
 
 
-def tutti_candidates(soup, limit):
+def tutti_candidates(soup, limit, name="Tutti"):
     # Detail pages expose structured room counts and floor area missing in teasers.
     result = {}
     for link in soup.select('a[href^="/de/vi/"]'):
@@ -442,17 +446,17 @@ def tutti_candidates(soup, limit):
         if rooms and float(rooms.replace(",", ".")) < 5:
             continue
         if code and rent and int(re.sub(r"\D", "", rent)) <= limit:
-            result[urljoin(URLS["Tutti"], link["href"])] = bool(rooms)
+            result[urljoin(URLS[name], link["href"])] = bool(rooms)
     return result
 
 
-def tutti_detail(url, soup, row):
+def tutti_detail(url, soup, row, name="Tutti"):
     data = txt(soup)
     match = re.search(
         r"Preis CHF ([\d'’]+)\.- pro Monat PLZ (80\d\d) Zimmer (\d+(?:[.,]\d+)?) Fläche (\d+(?:[.,]\d+)?)\b",
         data,
     )
-    if not match or not re.search(r"\b" + match[2] + r", Zürich\b", data):
+    if not match or not re.search(r"\b" + match[2] + r",? Zürich\b", data):
         return
     node = soup.select_one('script[type="application/ld+json"]')
     product = json.loads(node.string) if node else {}
@@ -464,7 +468,7 @@ def tutti_detail(url, soup, row):
     ):
         return
     return row(
-        "Tutti",
+        name,
         url,
         match[2] + " Zürich",
         match[3],

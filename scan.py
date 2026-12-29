@@ -6,6 +6,7 @@ from urllib.parse import urljoin, urlsplit
 from concurrent.futures import ThreadPoolExecutor
 import requests
 import coops
+import expansion
 import listing_info
 import extra
 from portals import PATHS, cards, imports
@@ -369,7 +370,7 @@ def city_pages(fetch, delay, client, at):
     return name, rows, note, checked
 
 
-def ron_market(url):
+def ron_market(url, selector='a[href*="/market/posts/"]'):
     import shutil
     from playwright.sync_api import sync_playwright
 
@@ -403,9 +404,7 @@ def ron_market(url):
             resp = page.goto(url, wait_until="domcontentloaded", timeout=30000)
             if not resp or resp.status != 200:
                 raise ValueError("Markt nicht verfügbar")
-            page.wait_for_selector(
-                'a[href*="/market/posts/"]', state="attached", timeout=35000
-            )
+            page.wait_for_selector(selector, state="attached", timeout=35000)
             for _ in range(3):
                 page.evaluate("window.scrollTo(0,document.body.scrollHeight)")
                 page.wait_for_timeout(1500)
@@ -437,9 +436,9 @@ def markets(n, fetch, delay):
             soup = read(u)
             if n == "Ron Orp" and not soup.select_one('a[href*="/market/posts/"]'):
                 soup = BeautifulSoup(ron_market(u), "html.parser")
-            if n == "Tutti":
+            if n in ("Tutti", "Anibis"):
                 keys = {a["href"] for a in soup.select('a[href^="/de/vi/"]')}
-                candidates.update(extra.tutti_candidates(soup, limit))
+                candidates.update(extra.tutti_candidates(soup, limit, n))
             else:
                 keys = {
                     a["href"]
@@ -474,8 +473,8 @@ def markets(n, fetch, delay):
     ]:
         try:
             soup = read(link)
-            if n == "Tutti":
-                item = extra.tutti_detail(link, soup, row)
+            if n in ("Tutti", "Anibis"):
+                item = extra.tutti_detail(link, soup, row, n)
                 if item:
                     rows[link] = item
             elif not extra.swap_detail(rows[link], soup, fixed_term, possible_term):
@@ -546,16 +545,70 @@ def scan(n):
             return city_pages(
                 fetch, delay, client, datetime.now(ZoneInfo("Europe/Zurich"))
             )
-        if n in ("Tutti", "Tauschwohnung", "Ron Orp"):
+        if n in ("Tutti", "Anibis", "Tauschwohnung", "Ron Orp"):
             return markets(n, fetch, delay)
         if n in coops.URLS:
-            raw = fetch(url)
+            if n in expansion.DYNAMIC:
+                if not rules.can_fetch(url, agent):
+                    raise ValueError("robots.txt")
+                raw = ron_market(url, expansion.DYNAMIC[n])
+            else:
+                raw = fetch(url)
+
+            def detail(link):
+                if delay > 30:
+                    raise ValueError("Zeitlimit")
+                time.sleep(delay)
+                return fetch(link)
+
+            if n in ("BVK", "Helvetia", "Mobimo", "ImmoSky", "H&B Real Estate"):
+                data, summary, total = expansion.agency(n, raw, row, detail)
+                return n, data, summary, total
             rows, status = coops.extract(n, raw, row)
+            if not rows and n in (*coops.DIRECT, *coops.MANAGERS):
+                signal = expansion.openings(raw)
+                status = {
+                    "launch": "Vermietungsstart prüfen",
+                    "open": "Bewerbung prüfen",
+                    "empty": "Keine freien Wohnungen gemeldet",
+                }.get(signal, status)
+                if status.startswith("Keine auswertbare") and re.search(
+                    "Warteliste|Mietgesuch|Mietinteresse|Bewerbungsformular", raw, re.I
+                ):
+                    status = "Warteliste oder Bewerbung direkt prüfen"
+                if n == "Stiftung Einfach Wohnen":
+                    status = "Wohnungen über Flatfox"
+            pdf, info, checked = expansion.documents(
+                n, url, raw, client, rules, delay, row
+            )
+            if n in coops.DIRECT and delay <= 30:
+                target = expansion.follow_link(url, raw)
+                if target:
+                    try:
+                        more = detail(target)
+                        checked += 1
+                        additional, summary = coops.extract(n, more, row, page=target)
+                        if additional or (
+                            not rows and summary.startswith("Keine freien")
+                        ):
+                            status = summary
+                        rows.update(additional)
+                        other, note, visits = expansion.documents(
+                            n, target, more, client, rules, delay, row
+                        )
+                        pdf.update(other)
+                        checked += visits
+                        info += " · Unterseite geprüft" + note
+                    except (requests.RequestException, ValueError):
+                        info += " · Unterseite nicht erreichbar"
+            rows.update(pdf)
+            if pdf:
+                status = "Öffentliche Inserate"
             if not rows and "smg-layout-solution-loader" in raw:
                 status = "Eingebettet über " + (
                     "ImmoScout24" if n == "Graphis" else "Homegate"
                 )
-            return n, rows, status, 1
+            return n, rows, status + info, 1 + checked
         if n == "Flatfox":
             first = fetch(url)
             data = json.loads(first)

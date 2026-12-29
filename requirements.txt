@@ -3,3 +3,4 @@ Protego==0.7.0
 requests==2.34.2
 Pillow>=11.3,<14
 playwright>=1.50,<2
+pypdf>=6.21.4,<7

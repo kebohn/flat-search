@@ -314,6 +314,25 @@ def enrich(record, x):
             "VERIT",
             "Regimo",
             "Zollinger Immobilien",
+            "Helvetia",
+            "BVK",
+            "Migros-Pensionskasse",
+            "Mobimo",
+            "Schaeppi",
+            "HEV Zürich",
+            "Ledermann",
+            "H&B Real Estate",
+            "Tend",
+            "Swiss Life",
+            "AXA",
+            "Pensionskasse SBB",
+            "Allreal",
+            "Intercity",
+            "Pensimo",
+            "Swisscanto",
+            "Post Immobilien",
+            "ImmoSky",
+            "Stiftung Einfach Wohnen",
         ):
             if re.search(r"\b" + re.escape(agency) + r"\b", provider, re.I):
                 record["management"] = agency
@@ -330,6 +349,14 @@ def enrich(record, x):
             "Wogeno Zürich",
             "Graphis",
             "Bahoge",
+            "GEWOBAG",
+            "BEP Zürich",
+            "Baugenossenschaft Zurlinden",
+            "Kalkbreite",
+            "GBL",
+            "Baufreunde",
+            "Röntgenhof",
+            "BG GISA",
         ):
             if re.search(r"\b" + re.escape(coop) + r"\b", provider, re.I):
                 record.setdefault("Genossenschaft", coop)

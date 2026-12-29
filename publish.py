@@ -7,6 +7,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 import scan
+import expansion
 import coops
 import rental_api
 import locations
@@ -28,6 +29,10 @@ def lease_key(link):
 
 
 def public(results, previous, at):
+    allowed = {
+        **scan.sources,
+        **{projects.NAMES[k] + " · PDF": url for k, url in projects.URLS.items()},
+    }
     cutoff = (at - timedelta(hours=48)).isoformat(timespec="seconds")
     stamp = at.isoformat(timespec="seconds")
     old = {x["url"]: x for x in previous.get("items", []) if x["seen"] > cutoff}
@@ -73,7 +78,7 @@ def public(results, previous, at):
         states.append(dict(name=name, count=len(rows), pages=count, note=note))
         if name not in coops.URLS:
             states[-1].update(
-                url=scan.sources[name], overlap=sum(len(origins[k]) > 1 for k in rows)
+                url=allowed[name], overlap=sum(len(origins[k]) > 1 for k in rows)
             )
         if name in coops.URLS:
             states[-1].update(
@@ -95,8 +100,7 @@ def public(results, previous, at):
             if not any(
                 host == d or host.endswith("." + d)
                 for d in [
-                    urlsplit(u).hostname.removeprefix("www.")
-                    for u in scan.sources.values()
+                    urlsplit(u).hostname.removeprefix("www.") for u in allowed.values()
                 ]
             ):
                 continue
@@ -274,21 +278,22 @@ def identify_flats(feed, previous):
     print(len({r["flatId"] for r in keep}), "eindeutige Wohnungen")
 
 
-def save(results):
+def save(results, previous, project_data, directory):
     path = Path("docs/flats.json")
-    previous = json.loads(path.read_text()) if path.exists() else {}
+    results.extend(project_data.get("pdfResults", []))
     feed = public(results, previous, datetime.now(timezone.utc))
-    # Catalogue requests can run alongside geocoding and OCR. The project
-    # worker owns a separate output to avoid concurrent edits to the feed.
-    project_data = {"sources": []}
-    with ThreadPoolExecutor(1) as pool:
-        task = pool.submit(projects.refresh, project_data, previous)
-        locations.locate(feed, previous)
-        listing_info.annotate(feed, previous, results, scan.fixed_term)
-        identify_flats(feed, previous)
-        task.result()
+    locations.locate(feed, previous)
+    listing_info.annotate(feed, previous, results, scan.fixed_term)
+    identify_flats(feed, previous)
+    feed["directory"] = directory
     feed["projects"] = project_data["projects"]
     feed["sources"].extend(project_data["sources"])
+    feed["_origins"] = {}
+    for name, rows, _, _ in results:
+        for link in rows:
+            feed["_origins"].setdefault(link, []).append(name)
+    expansion.statistics(feed, previous)
+    del feed["_origins"]
     path.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n")
     print(len(feed["items"]), "Angebote einschliesslich früherer Sichtungen")
     for s in feed["sources"]:
@@ -297,12 +302,20 @@ def save(results):
 
 if __name__ == "__main__":
     os.environ["PUBLIC_RUN"] = "1"
-    with ThreadPoolExecutor(8) as pool:
-        save(
-            list(
-                pool.map(
-                    lambda n: rental_api.collect(n, scan.row, scan.limit, scan.scan),
-                    scan.sources,
-                )
+    path = Path("docs/flats.json")
+    previous = json.loads(path.read_text()) if path.exists() else {}
+    project_data = {"sources": []}
+    today = datetime.now(timezone.utc).date().isoformat()
+    with ThreadPoolExecutor(2) as background, ThreadPoolExecutor(8) as pool:
+        directory = background.submit(
+            expansion.directory, previous, scan.sources.values(), today
+        )
+        task = background.submit(projects.refresh, project_data, previous)
+        results = list(
+            pool.map(
+                lambda n: rental_api.collect(n, scan.row, scan.limit, scan.scan),
+                scan.sources,
             )
         )
+        task.result()
+        save(results, previous, project_data, directory.result())

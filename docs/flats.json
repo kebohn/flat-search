@@ -7,7 +7,9 @@
       "pages": 32,
       "note": "Bis zu 3200 von 37211 CH-Einträgen",
       "url": "https://flatfox.ch/api/v1/public-listing/?limit=100",
-      "overlap": 0
+      "overlap": 0,
+      "hits": 1,
+      "exclusive": 0
     },
     {
       "name": "Homegate",
@@ -15,7 +17,9 @@
       "pages": 1,
       "note": "Scrappa · Seite 1",
       "url": "https://www.homegate.ch/mieten/wohnung/ort-zuerich/trefferliste?ac=5",
-      "overlap": 9
+      "overlap": 9,
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "ImmoScout24",
@@ -23,7 +27,9 @@
       "pages": 1,
       "note": "Scrappa · Seite 1",
       "url": "https://www.immoscout24.ch/de/wohnung/mieten/ort-zuerich?nrf=5",
-      "overlap": 0
+      "overlap": 0,
+      "hits": 4,
+      "exclusive": 0
     },
     {
       "name": "Comparis",
@@ -31,7 +37,9 @@
       "pages": 1,
       "note": "API.SH · Seite 1 · weitere Seiten vorhanden",
       "url": "https://www.comparis.ch/immobilien/marktplatz/zuerich/wohnung/5-zimmer/mieten",
-      "overlap": 0
+      "overlap": 0,
+      "hits": 8,
+      "exclusive": 4
     },
     {
       "name": "Home",
@@ -39,7 +47,9 @@
       "pages": 3,
       "note": "Seiten 1–3",
       "url": "https://www.home.ch/de/mieten/wohnung/in-zuerich/zimmer-5.0-20.0",
-      "overlap": 9
+      "overlap": 9,
+      "hits": 7,
+      "exclusive": 2
     },
     {
       "name": "Immobilier",
@@ -47,7 +57,9 @@
       "pages": 0,
       "note": "HTTP 202",
       "url": "https://www.immobilier.ch/de/mieten/wohnung/zurich/zurich/seite-1",
-      "overlap": 0
+      "overlap": 0,
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "ImmoYou",
@@ -55,7 +67,9 @@
       "pages": 1,
       "note": "Erste Seite · Link zur Suchseite",
       "url": "https://www.immoyou.ch/wohnung-mieten-stadt-zurich",
-      "overlap": 0
+      "overlap": 0,
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "RealAdvisor",
@@ -63,7 +77,9 @@
       "pages": 0,
       "note": "HTTP 403",
       "url": "https://realadvisor.ch/de/wohnung-mieten/stadt-zurich",
-      "overlap": 0
+      "overlap": 0,
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Alle",
@@ -71,7 +87,9 @@
       "pages": 0,
       "note": "HTTP 403",
       "url": "https://www.alle-immobilien.ch/de/mieten/wohnung/in-zuerich/zimmer-5.0-",
-      "overlap": 0
+      "overlap": 0,
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Newhome",
@@ -79,7 +97,9 @@
       "pages": 1,
       "note": "JavaScript erforderlich · keine auswertbaren Inserate",
       "url": "https://www.newhome.ch/de/mieten/suchen/wohnung/ort-zuerich/liste",
-      "overlap": 0
+      "overlap": 0,
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "ImmoStreet",
@@ -87,7 +107,9 @@
       "pages": 0,
       "note": "HTTP 403",
       "url": "https://www.immostreet.ch/de/mieten/wohnung/in-zuerich/zimmer-5.0-",
-      "overlap": 0
+      "overlap": 0,
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Lookmove",
@@ -95,7 +117,9 @@
       "pages": 0,
       "note": "HTTP 403",
       "url": "https://www.lookmove.ch/de/immobilien/mieten/wohnung%2C1/zurich%2C203968",
-      "overlap": 0
+      "overlap": 0,
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "UrbanHome",
@@ -103,7 +127,9 @@
       "pages": 6,
       "note": "Seiten 1–6",
       "url": "https://www.urbanhome.ch/suchen/mieten/wohnen/zh/zuerich",
-      "overlap": 0
+      "overlap": 0,
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "iCasa",
@@ -111,7 +137,9 @@
       "pages": 5,
       "note": "Seiten 1–5",
       "url": "https://icasa.ch/mietangebote?geoid=ch-zurich-zurich-zurich",
-      "overlap": 0
+      "overlap": 0,
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Rentumo",
@@ -119,7 +147,9 @@
       "pages": 3,
       "note": "Seiten 1–3 · 3 Detailtexte geprüft",
       "url": "https://rentumo.ch/miete-wohnung/zuerich-kanton-zuerich/5-zimmer",
-      "overlap": 0
+      "overlap": 0,
+      "hits": 2,
+      "exclusive": 1
     },
     {
       "name": "Rentola",
@@ -127,7 +157,9 @@
       "pages": 3,
       "note": "Seiten 1–3",
       "url": "https://rentola.ch/mieten/wohnung/5-schlafzimmer/zurich",
-      "overlap": 0
+      "overlap": 0,
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "ImmoMailing",
@@ -135,7 +167,9 @@
       "pages": 1,
       "note": "Erste Seite",
       "url": "https://immomailing.ch/public/",
-      "overlap": 0
+      "overlap": 0,
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Walde",
@@ -143,7 +177,9 @@
       "pages": 1,
       "note": "Erste Seite",
       "url": "https://www.walde.ch/listing?objecttype=apartments&page=1&type=rent",
-      "overlap": 0
+      "overlap": 0,
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Regimo Zürich",
@@ -151,7 +187,9 @@
       "pages": 1,
       "note": "Erste Seite · keine auswertbaren Inserate",
       "url": "https://regimo-zuerich.ch/mieten/kaufen",
-      "overlap": 0
+      "overlap": 0,
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "BG Denzlerstrasse",
@@ -159,7 +197,9 @@
       "pages": 1,
       "note": "Keine freien Wohnungen gemeldet",
       "url": "https://bdz.ch/vermietung/",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "BG Hagenbrünneli",
@@ -167,7 +207,9 @@
       "pages": 1,
       "note": "Keine freien Wohnungen gemeldet",
       "url": "https://hagenbruenneli.ch/freie-objekte/",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "BG Letten",
@@ -175,7 +217,9 @@
       "pages": 1,
       "note": "Keine auswertbare Zürcher Wohnung erkannt",
       "url": "https://www.bgl-zuerich.ch/vermietungen",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "BG Kleeweid",
@@ -183,7 +227,9 @@
       "pages": 1,
       "note": "Keine freien Wohnungen gemeldet",
       "url": "https://www.kleeweid.ch/vermietung",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "BG Waidberg",
@@ -191,7 +237,9 @@
       "pages": 1,
       "note": "Keine freien Wohnungen gemeldet",
       "url": "https://bg-waidberg.ch/wohnen-und-leben/freie-wohnungen/",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "BG Milchbuck",
@@ -199,7 +247,9 @@
       "pages": 1,
       "note": "Keine freien Wohnungen gemeldet",
       "url": "https://www.milchbuck.ch/freie-wohnungen/",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "BG Sonnengarten",
@@ -207,7 +257,9 @@
       "pages": 1,
       "note": "Keine freien Wohnungen gemeldet",
       "url": "https://bg-sonnengarten.ch/freie-wohnungen",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "BG Freiblick",
@@ -215,7 +267,9 @@
       "pages": 1,
       "note": "Keine auswertbare Zürcher Wohnung erkannt",
       "url": "https://www.freiblick.ch/de/portrait/vermietung",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "BSZ Schönau",
@@ -223,7 +277,9 @@
       "pages": 1,
       "note": "Keine freien Wohnungen gemeldet",
       "url": "https://www.bsz-schoenau.ch/vermietung/",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "BG Frohes Wohnen",
@@ -231,7 +287,9 @@
       "pages": 1,
       "note": "Keine freien Wohnungen gemeldet",
       "url": "https://www.bgwohnen.ch/freie-wohnungen/",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Bonlieu",
@@ -239,7 +297,9 @@
       "pages": 1,
       "note": "Keine freien Wohnungen gemeldet",
       "url": "https://www.bonlieu.ch/der-bonlieuwohnbereich.html",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "BG Brunnenhof",
@@ -247,7 +307,9 @@
       "pages": 1,
       "note": "Keine auswertbare Zürcher Wohnung erkannt",
       "url": "https://www.bgbrunnenhof.ch/dienstleistungen/vermietung/",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Zum Korn",
@@ -255,7 +317,9 @@
       "pages": 1,
       "note": "Keine auswertbare Zürcher Wohnung erkannt",
       "url": "https://www.zumkorn.ch/freie-objekte",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "BG Vrenelisgärtli",
@@ -263,7 +327,9 @@
       "pages": 1,
       "note": "Keine freien Wohnungen gemeldet",
       "url": "https://vrenelisgaertli.ch/freie-wohnungen",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "ABZ",
@@ -271,7 +337,9 @@
       "pages": 1,
       "note": "Leere Angebotsliste",
       "url": "https://www.abz.ch/wohnen/mieten/",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "FGZ",
@@ -279,7 +347,9 @@
       "pages": 1,
       "note": "Keine auswertbare Zürcher Wohnung erkannt",
       "url": "https://fgzzh.ch/freie-objekte/",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Wogeno Zürich",
@@ -287,7 +357,9 @@
       "pages": 1,
       "note": "Keine auswertbare Zürcher Wohnung erkannt",
       "url": "https://www.wogeno-zuerich.ch/genossenschaft/freie-wohnungen-und-objekte/",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Sunnige Hof",
@@ -295,7 +367,9 @@
       "pages": 1,
       "note": "Keine auswertbare Zürcher Wohnung erkannt",
       "url": "https://sunnigehof.ch/siedlungen/freie-objekte/",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "BAGESTRA",
@@ -303,7 +377,9 @@
       "pages": 1,
       "note": "Keine auswertbare Zürcher Wohnung erkannt",
       "url": "https://www.bagestra.ch/objekte/index.php",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "BG Oberstrass",
@@ -311,7 +387,9 @@
       "pages": 1,
       "note": "Keine freien Wohnungen gemeldet",
       "url": "https://www.bgoberstrass.ch/vermietung",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "BG Linth-Escher",
@@ -319,7 +397,9 @@
       "pages": 1,
       "note": "Keine freien Wohnungen gemeldet",
       "url": "https://www.linthescher.ch/vermietung/wohnungen",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Vitasana",
@@ -327,7 +407,9 @@
       "pages": 1,
       "note": "Keine freien Wohnungen gemeldet",
       "url": "https://www.vitasana.ch/wohnungen/",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "GB Selbsthilfe",
@@ -335,7 +417,9 @@
       "pages": 1,
       "note": "Keine freien Wohnungen gemeldet",
       "url": "https://gb-selbsthilfe.ch/siedlungen/mietobjekte/",
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Wohnschaft",
@@ -343,7 +427,9 @@
       "pages": 1,
       "note": "Öffentliche Karten der Stadt Zürich",
       "url": "https://wohnschaft.ch/stadt/zuerich",
-      "group": "Weitere Wohnungsangebote"
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Genossenschaffen",
@@ -351,7 +437,9 @@
       "pages": 1,
       "note": "Öffentliche Eckdaten · Direktlinks im Abo",
       "url": "https://www.genossenschaffen.ch/wohnungen",
-      "group": "Weitere Wohnungsangebote"
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Stiftung PWG",
@@ -359,7 +447,9 @@
       "pages": 1,
       "note": "Wohnungen ohne Nebenobjekte",
       "url": "https://www.pwg.ch/liegenschaften/zu-vermieten",
-      "group": "Weitere Wohnungsangebote"
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Stadt Zürich",
@@ -367,7 +457,9 @@
       "note": "Nächste Ausschreibung am 8. Januar 2027 · E-Vermietung leitet zur Anmeldung weiter",
       "pages": 2,
       "count": 0,
-      "group": "Weitere Wohnungsangebote"
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Letzigarten",
@@ -439,7 +531,9 @@
       "note": "Keine auswertbare Zürcher Wohnung erkannt",
       "pages": 1,
       "count": 0,
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "BG Alpenblick",
@@ -447,7 +541,9 @@
       "note": "Keine freien Wohnungen gemeldet",
       "pages": 1,
       "count": 0,
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Eigengrund",
@@ -455,7 +551,9 @@
       "note": "Keine freien Wohnungen gemeldet",
       "pages": 1,
       "count": 0,
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "MBGZ",
@@ -463,7 +561,9 @@
       "note": "Vermietung über Flatfox",
       "pages": 1,
       "count": 0,
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Hofgarten",
@@ -471,7 +571,9 @@
       "note": "Digitale Warteliste · keine Inserate erkannt",
       "pages": 1,
       "count": 0,
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Bahoge",
@@ -479,7 +581,9 @@
       "note": "Unvollständig · HTTP 503",
       "pages": 0,
       "count": 0,
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Graphis",
@@ -487,7 +591,9 @@
       "note": "Eingebettet über ImmoScout24",
       "pages": 1,
       "count": 0,
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Mehr als wohnen",
@@ -495,7 +601,9 @@
       "note": "Verweis auf Homegate · keine direkten Treffer",
       "pages": 1,
       "count": 0,
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "BG Glattal",
@@ -503,7 +611,9 @@
       "note": "Vermietung über Flatfox",
       "pages": 1,
       "count": 0,
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Schönheim",
@@ -511,7 +621,9 @@
       "note": "Verweis auf Homegate · keine direkten Treffer",
       "pages": 1,
       "count": 0,
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Kraftwerk1",
@@ -519,7 +631,9 @@
       "note": "Wohnungen via Mitgliedernewsletter",
       "pages": 1,
       "count": 0,
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Rotach",
@@ -527,7 +641,9 @@
       "note": "Keine freien Wohnungen gemeldet",
       "pages": 1,
       "count": 0,
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "GBMZ",
@@ -535,7 +651,9 @@
       "note": "Anmeldung geschlossen",
       "pages": 1,
       "count": 0,
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "ASIG",
@@ -543,7 +661,9 @@
       "note": "Verweis auf Homegate · keine direkten Treffer",
       "pages": 1,
       "count": 0,
-      "group": "Genossenschaften"
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Wincasa",
@@ -551,7 +671,9 @@
       "note": "Eingebettet über Homegate",
       "pages": 1,
       "count": 0,
-      "group": "Verwaltungen"
+      "group": "Verwaltungen",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Privera",
@@ -559,7 +681,9 @@
       "note": "Eingebettet über Homegate",
       "pages": 1,
       "count": 0,
-      "group": "Verwaltungen"
+      "group": "Verwaltungen",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Apleona",
@@ -567,7 +691,9 @@
       "note": "Eingebettet über Homegate",
       "pages": 1,
       "count": 0,
-      "group": "Verwaltungen"
+      "group": "Verwaltungen",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Livit",
@@ -575,28 +701,36 @@
       "note": "Unvollständig · robots.txt",
       "pages": 0,
       "count": 0,
-      "group": "Verwaltungen"
+      "group": "Verwaltungen",
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Tauschwohnung",
       "url": "https://www.tauschwohnung.com/zuerich",
       "note": "Stichprobe · 25 Inseratelinks",
       "pages": 1,
-      "count": 0
+      "count": 0,
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Ron Orp",
       "url": "https://ronorp.net/zurich/market/housing",
       "note": "18 Inseratelinks · keine vollständigen passenden Angebote",
       "pages": 1,
-      "count": 0
+      "count": 0,
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Tutti",
       "url": "https://www.tutti.ch/de/q/immobilien-zuerich-wohnungen-mieten/Ak8CqcmVhbEVzdGF0ZZSSkqtsaXN0aW5nVHlwZalhcGFydG1lbnSSqXByaWNlVHlwZaRSRU5UwMCRk6hsb2NhdGlvbq9nZW8tY2l0eS16dXJpY2jA",
       "note": "Stichprobe · 30 Inseratelinks · 3/5 Detailprüfungen",
       "pages": 4,
-      "count": 2
+      "count": 2,
+      "hits": 0,
+      "exclusive": 0
     },
     {
       "name": "Neubauprojekte.ch · Projektsuche",
@@ -613,6 +747,426 @@
       "pages": 11,
       "group": "Neubau",
       "note": "11 Seiten · 3/3 Projektdetails geprüft"
+    },
+    {
+      "name": "Anibis",
+      "count": 3,
+      "pages": 4,
+      "note": "30 Inseratelinks · 3/4 Detailprüfungen",
+      "url": "https://www.anibis.ch/de/q/immobilien-zuerich-wohnungen-mieten/Ak8CqcmVhbEVzdGF0ZZSSkqtsaXN0aW5nVHlwZalhcGFydG1lbnSSqXByaWNlVHlwZaRSRU5UwMCRk6hsb2NhdGlvbq9nZW8tY2l0eS16dXJpY2jA",
+      "overlap": 0,
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Stiftung à Porta",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.aporta-stiftung.ch/liegenschaften/wohnungsbewerbung",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Stiftung Hadlaub",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.stiftunghadlaub.ch/mietangebote",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Stiftung Einfach Wohnen",
+      "count": 0,
+      "pages": 1,
+      "note": "Wohnungen über Flatfox",
+      "url": "https://einfach-wohnen.ch/vermietung/",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Helvetia",
+      "count": 0,
+      "pages": 1,
+      "note": "48 Karten · 0 Detailabrufe",
+      "url": "https://wohnung.helvetia.ch/de/",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BVK",
+      "count": 0,
+      "pages": 1,
+      "note": "48 Karten · 0 Detailabrufe",
+      "url": "https://verfuegbare-immobilien.bvk.ch/de/",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Migros-Pensionskasse",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.mpk.ch/immobilien/erstvermietung",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Mobimo",
+      "count": 0,
+      "pages": 1,
+      "note": "118 Karten · 0 Detailabrufe",
+      "url": "https://www.mobimo.ch/de/immobilien/aktuelle-angebote",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Schaeppi",
+      "count": 0,
+      "pages": 1,
+      "note": "Inserat unvollständig · direkt prüfen",
+      "url": "https://www.schaeppi.ch/de/mieten-kaufen/erstvermietung.html",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "H&B Real Estate",
+      "count": 0,
+      "pages": 1,
+      "note": "269 Karten · 0 Detailabrufe",
+      "url": "https://www.hbre.ch/de/immobilienangebote",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "HEV Zürich",
+      "count": 0,
+      "pages": 1,
+      "note": "Eingebettet über Homegate",
+      "url": "https://www.hev-zuerich.ch/objekte/mietobjekte",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Post Immobilien",
+      "count": 0,
+      "pages": 1,
+      "note": "Verweis auf Homegate · keine direkten Treffer",
+      "url": "https://immobilien.post.ch/de/mieten-und-kaufen/mieten",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Tend",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.tend.ch/de/vermarktungsobjekte/mieten",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Ledermann",
+      "count": 0,
+      "pages": 1,
+      "note": "Verweis auf Homegate · keine direkten Treffer",
+      "url": "https://ledermann.com/angebot/?filter=mieten",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "ImmoSky",
+      "count": 0,
+      "pages": 1,
+      "note": "27 Karten · 0 Detailabrufe",
+      "url": "https://www.immosky.ch/de/kaufen-mieten/immobilie-mieten/",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BSH Höngg",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://bsh-zuerich.ch/interessentinnen/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Halde",
+      "count": 0,
+      "pages": 1,
+      "note": "Warteliste oder Bewerbung direkt prüfen",
+      "url": "https://www.bg-halde.ch/externe-mietinteressenten/anmeldung-fuer-eine-wohnung-/-wartelisten",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Heimet",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.bgh.ch/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Im Gut",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.baugig.ch/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "EBA Zürich-Altstetten",
+      "count": 0,
+      "pages": 1,
+      "note": "Warteliste oder Bewerbung direkt prüfen",
+      "url": "https://www.eba-zuerich.ch/vermietung.php",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Luegisland",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://bg-luegisland.ch/downloads/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Herzetappe 10",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://herzetappe10.ch/index.php/de/mieten.html",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Kyburg",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://bgkyburg.ch/vermietung/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Werdmühle",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://bg-werdmuehle.ch/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Riesbach",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://gbriesbach.ch/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG St. Jakob",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://bgsj.ch/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Genossenschaft Dreieck",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://genossenschaftdreieck.ch/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BEP Zürich",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://bep-zuerich.ch/de/freie-wohnungen",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Zurlinden",
+      "count": 0,
+      "pages": 1,
+      "note": "JavaScript erforderlich",
+      "url": "https://www.bgzurlinden.ch/freie-mietobjekte",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "GEWOBAG",
+      "count": 0,
+      "pages": 1,
+      "note": "Verweis auf Homegate · keine direkten Treffer",
+      "url": "https://www.gewobag.ch/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Kalkbreite",
+      "count": 0,
+      "pages": 1,
+      "note": "Warteliste oder Bewerbung direkt prüfen",
+      "url": "https://www.kalkbreite.net/genossenschaft",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "GBL",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.gbl.ch/freie-objekte.php",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "EBG Dreispitz",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.ebg-dreispitz.ch/freie-wohnungen/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Baufreunde",
+      "count": 0,
+      "pages": 1,
+      "note": "Warteliste oder Bewerbung direkt prüfen",
+      "url": "https://baufreunde.ch/vermietung/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Frohheim",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://bgf.zuerich/freiemietobjekte/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "WSGZ",
+      "count": 0,
+      "pages": 1,
+      "note": "Warteliste oder Bewerbung direkt prüfen",
+      "url": "https://wsgz.ch/de/Rund-ums-Mieten",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Habitat 8000",
+      "count": 0,
+      "pages": 0,
+      "note": "HTTP 404",
+      "url": "https://www.habitat8000.ch/freie-objekte/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Neubühl",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://neubuehl.ch/kontakt/wohnungssuche/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "GBZ 2",
+      "count": 0,
+      "pages": 0,
+      "note": "HTTP 302",
+      "url": "https://gbz2.ch/liegenschaften/vermietung/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Röntgenhof",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.roentgenhof.ch/wohnen/freie-wohnungen/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG GISA",
+      "count": 0,
+      "pages": 1,
+      "note": "Verweis auf Homegate · keine direkten Treffer",
+      "url": "https://www.bg-gisa.ch/wohnungen",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BGNZWO",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://bgnzwo.ch/de/vermietung/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
     }
   ],
   "items": [
@@ -2083,5 +2637,120 @@
       },
       "checked": "2026-12-29"
     }
+  ],
+  "directory": {
+    "total": 321,
+    "local": 143,
+    "candidates": [
+      {
+        "name": "Bau- & Wohngenossenschaft NeNa1",
+        "url": "https://www.nena1.ch/"
+      },
+      {
+        "name": "Baugenossenschaft Graphika Zürich",
+        "url": "https://www.graphika.ch/"
+      },
+      {
+        "name": "Baugenossenschaft Waidmatt",
+        "url": "https://www.waidmatt.ch/"
+      },
+      {
+        "name": "Baugenossenschaft Zentralstrasse",
+        "url": "https://www.bg-zentral.ch/"
+      },
+      {
+        "name": "Baugenossenschaft Zürich 2",
+        "url": "https://www.bgz2.ch/"
+      },
+      {
+        "name": "Baugenossenschaft des Kaufm. Verbandes ZH",
+        "url": "https://www.bgkvz.ch/"
+      },
+      {
+        "name": "Baugenossenschaft homelab",
+        "url": "https://www.homelab.ch/"
+      },
+      {
+        "name": "Evangelischer Frauenbund Zürich efz",
+        "url": "https://www.vefz.ch/"
+      },
+      {
+        "name": "Gemeinnützige Baugenossenschaft InVia",
+        "url": "https://www.gbinvia.ch/"
+      },
+      {
+        "name": "Gemeinnützige Baugenossenschaft Zürich 7",
+        "url": "https://www.gbz7.ch/"
+      },
+      {
+        "name": "Gemeinnützige Wohnbau Meilen AG GEWOMAG",
+        "url": "https://www.gewomag.ch/"
+      },
+      {
+        "name": "Genossenschaft SEWOP",
+        "url": "https://www.sewop.ch/"
+      },
+      {
+        "name": "Liberale Baugenossenschaft Höngg",
+        "url": "https://www.lbg-hoengg.ch/"
+      },
+      {
+        "name": "Logis Suisse AG",
+        "url": "https://www.logis.ch/"
+      },
+      {
+        "name": "Stiftung Evang.-reformierte Kirchgemeinde Zürich",
+        "url": "https://www.kirche-zh.ch/"
+      },
+      {
+        "name": "Stiftung PONTE Projektfonds",
+        "url": "https://www.ponteprojektfonds.ch/"
+      },
+      {
+        "name": "Stiftung Renggergut",
+        "url": "https://www.renggergut.ch/"
+      },
+      {
+        "name": "Verein Arche Zürich",
+        "url": "https://www.archezuerich.ch/"
+      },
+      {
+        "name": "Wohnbaugenossenschaft Gesundes Wohnen MCS",
+        "url": "https://www.gesundes-wohnen-mcs.ch/"
+      },
+      {
+        "name": "Wohnbaugenossenschaft Rüegg",
+        "url": "https://www.genossenschaft-rueegg.ch/"
+      },
+      {
+        "name": "Wohngenossenschaft Puravida",
+        "url": "https://puravida-wohnen.ch/"
+      },
+      {
+        "name": "Zürcher Bau- und Wohngenossenschaft (ZBWG)",
+        "url": "https://www.zbwg.ch/"
+      },
+      {
+        "name": "trift Bewirtschaftung von Grundstücken AG",
+        "url": "https://www.trift-horgen.ch/"
+      }
+    ],
+    "date": "2026-12-29"
+  },
+  "knownProjects": [
+    "new:1700e0f4d6e3831e",
+    "new:545106dd98f00367",
+    "new:5d77c48ffb1e5bb2",
+    "new:alt:1",
+    "new:alt:4",
+    "new:alt:5",
+    "new:alt:7",
+    "new:erst1",
+    "new:erst3",
+    "new:fgz",
+    "new:letzi",
+    "new:wohn:projekt-3bd160eb-922b-4951-9e22-733354c10ce5",
+    "new:wohn:projekt-43e92c20-41f0-47cf-9592-31e0a447cf3c",
+    "new:wohn:projekt-cc226c21-25d1-436b-abf7-092b086994fa"
   ]
 }

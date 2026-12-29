@@ -13,3 +13,11 @@ assert.equal(run(flat,{...flat,address:'Testweg 4',first:'earlier'}),null);
 assert.equal(run(flat,{...flat,address:'Testweg 4'},{...flat,url:'other'}).title,'Neue Wohnung in Zürich');
 assert.equal(run({...r,swapShare:true},{...r,area:119},{...r,rooms:4.5},{...r,area:undefined}),null);
 assert.match(run({...flat,price:3300},{...flat,price:3600,netRent:3300}).body,/3600/);
+
+const project={name:'Seebach',when:'Sommer 2028',alertAt:'now'};
+const build=(p,items=[])=>msg({updated:'now',projects:[p],items});
+assert.match(build(project).title,/Projekthinweis/);
+assert.equal(build({...project,closed:true}),null);
+assert.equal(build({...project,stale:true}),null);
+assert.equal(build({...project,alertAt:'earlier'}),null);
+assert.match(build(project,[r]).body,/Projekthinweise/);

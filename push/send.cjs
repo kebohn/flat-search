@@ -11,11 +11,17 @@ function message(feed, test) {
     if (!prior || r.first < prior.first || (r.first===prior.first && r.netRent)) unique.set(key,r);
   }
   const fresh = [...unique.values()].filter(r=>r.first===feed.updated);
-  if (!fresh.length) return null;
+  const projects=(feed.projects||[]).filter(p=>p.alertAt===feed.updated&&!p.closed&&!p.stale);
+  if (!fresh.length) {
+    if (!projects.length) return null;
+    return {title:projects.length===1?'Neuer Projekthinweis in Zürich':projects.length+' Projekthinweise in Zürich',
+      body:projects[0].name+' · '+projects[0].when+' · Mietbedingungen prüfen',
+      tag:'radar-'+feed.updated};
+  }
   const f=fresh[0];
   return {
     title: fresh.length===1?'Neue Wohnung in Zürich':fresh.length+' neue Wohnungen in Zürich',
-    body:f.address+' · '+f.rooms+' Zimmer · '+f.area+' m² · CHF '+f.price,
+    body:f.address+' · '+f.rooms+' Zimmer · '+f.area+' m² · CHF '+f.price+(projects.length?' · Projekthinweise: '+projects.length:''),
     tag:'radar-'+feed.updated
   };
 }

@@ -1,6 +1,7 @@
 """Zürich development leads. Never promote a project to a verified rental."""
 
 import calendar
+import expansion
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -427,6 +428,19 @@ def fetch_group(group):
                     pages[key] = catalogue(key, r.content, session, rules, delay)
                     continue
                 pages[key] = r.content
+                if b".pdf" in r.content.lower():
+                    from scan import row
+
+                    pages[key + "_pdf"] = expansion.documents(
+                        NAMES[key] + " · PDF",
+                        url,
+                        r.content.decode("utf8", "replace"),
+                        session,
+                        rules,
+                        delay,
+                        row,
+                    )
+
                 if key == "birch":
                     status_url = urljoin(url, "/wohnen/angebot/preise-grundrisse")
                     if rules.can_fetch(status_url, AGENT):
@@ -495,6 +509,15 @@ def refresh(feed, previous, today=None):
                 if (x["name"].casefold(), x["kreis"], x["start"]) not in existing
             ]
         projects.extend(entries)
+        if k + "_pdf" in pages:
+            records, info, count = pages[k + "_pdf"]
+            checked += count
+            note += info
+            if records:
+                feed.setdefault("pdfResults", []).append(
+                    (NAMES[k] + " · PDF", records, "Mietpreisliste", count)
+                )
+
         feed["sources"].append(
             dict(
                 name=NAMES[k],
