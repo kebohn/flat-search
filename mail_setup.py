@@ -1,4 +1,5 @@
 """Mail.tm provisioning. Never log response bodies or mailbox credentials."""
+
 import json
 import os
 import re
@@ -23,9 +24,30 @@ def api(path, data=None):
 
 
 def domains():
-    return [x["domain"] for x in api("domains")["hydra:member"]
-            if x.get("isActive") and not x.get("isPrivate")
-            and re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}", x.get("domain",""))]
+    result = api("domains")
+    entries = (
+        result
+        if isinstance(result, list)
+        else result.get("hydra:member", result.get("member", []))
+    )
+    if "--setup" not in sys.argv:
+        print("Domainliste:", len(entries), "Einträge")
+        for x in entries[:2]:
+            print(
+                "Domainfelder:",
+                sorted(x.keys()),
+                "aktiv:",
+                x.get("isActive"),
+                "privat:",
+                x.get("isPrivate"),
+            )
+    return [
+        x["domain"]
+        for x in entries
+        if x.get("isActive")
+        and not x.get("isPrivate")
+        and re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}", x.get("domain", ""))
+    ]
 
 
 def ensure(config):
@@ -36,14 +58,16 @@ def ensure(config):
         if exc.code != 401 or config.get("create") is not True:
             raise
         user, domain = login["address"].split("@")
-        if not re.fullmatch("radar[a-f0-9]{18}", user) or not re.fullmatch("[a-f0-9]{48}",login["password"]):
+        if not re.fullmatch("radar[a-f0-9]{18}", user) or not re.fullmatch(
+            "[a-f0-9]{48}", login["password"]
+        ):
             raise ValueError()
         if domain not in domains():
             raise ValueError()
-        created = api("accounts",login)
+        created = api("accounts", login)
         if created["address"] != login["address"]:
             raise ValueError()
-        token = api("token",login)
+        token = api("token", login)
     if not token.get("token"):
         raise ValueError()
 
