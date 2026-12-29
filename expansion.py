@@ -19,7 +19,8 @@ DYNAMIC = {
     "Helvetia": ".listing-thumb",
     "Mobimo": 'a[href*="/aktuelle-angebote/"]',
     "ImmoSky": 'a[href*="/kaufen-mieten/1"]',
-    "BG Zurlinden": "main, h1",
+    "BG Zurlinden": ".sec-freie-mietobjekte figure, .mietobjekte_wrapper .col-item",
+    "Newhome": 'a[href*="/de/mieten/"][href*="/detail/"]',
 }
 
 

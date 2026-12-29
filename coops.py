@@ -162,6 +162,36 @@ def extract(n, html, row, page=None):
         if r:
             results[r["Link"]] = r
 
+    if n == "BG Zurlinden":
+        cards = soup.select(
+            ".sec-freie-mietobjekte figure, .mietobjekte_wrapper figure"
+        )
+        if not cards:
+            cards = soup.select(".mietobjekte_wrapper .col-item")
+        if not cards:
+            if EMPTY.search(text(soup)):
+                return {}, "Keine freien Wohnungen gemeldet"
+            return {}, "Angebotsbereich nicht erkannt"
+        housing = []
+        for card in cards:
+            title = text(card.select_one("h3") or card)
+            if not re.search(
+                "wohnung|maisonette|loft|duplex", title, re.I
+            ) and re.search(
+                r"parkplatz|einstellplatz|garage|verkaufsfläche|büro|gewerbe|lagerraum",
+                title,
+                re.I,
+            ):
+                continue
+            if re.search(r"wohnung|maisonette|loft|duplex|zimmer", text(card), re.I):
+                card["class"] = ["wohnung"]
+                housing.append(str(card))
+        if not housing:
+            return {}, f"Browser · {len(cards)} Angebote · keine Wohnung erkannt"
+        # Restrict extraction to the cards. The footer also contains a Zurich address.
+        offer_count = len(cards)
+        soup = BeautifulSoup("".join(housing), "html.parser")
+
     if n == "Wohnschaft":
         cards = soup.select("article.card")
         for card in cards:
@@ -293,6 +323,10 @@ def extract(n, html, row, page=None):
                 href = target._replace(fragment="").geturl()
                 break
         add(record(n, row, href, addr, body, body))
+    if n == "BG Zurlinden":
+        return results, f"Browser · {offer_count} Angebote · " + (
+            "Öffentliche Inserate" if results else "Wohnungsdetails direkt prüfen"
+        )
     if results:
         return results, "Öffentliche Inserate"
     if candidates:

@@ -370,6 +370,47 @@ def city_pages(fetch, delay, client, at):
     return name, rows, note, checked
 
 
+class RenderError(ValueError):
+    """Only use fixed, public status messages here."""
+
+
+def wait_for_offers(page, name):
+    from playwright.sync_api import TimeoutError as BrowserTimeout
+
+    try:
+        page.wait_for_function(
+            r"""({name, selector}) => {
+              const text = document.body?.innerText || '';
+              if (/Performing security verification|Verify you are human|Sicherheitsüberprüfung läuft/i.test(text))
+                return true;
+              if(name === 'Newhome'){
+                return [...document.querySelectorAll(selector)].some(a => {
+                  let node=a;
+                  for(let i=0;node && i<5;i++,node=node.parentElement){
+                    if(/CHF/i.test(node.innerText) && /Zimmer|Zi\./i.test(node.innerText)) return true;
+                  }
+                  return false;
+                }) || /keine (?:passenden )?(?:Treffer|Suchergebnisse|Inserate) gefunden/i.test(text);
+              }
+              return [...document.querySelectorAll(selector)].some(el =>
+                !el.querySelector('.react-loading-skeleton,[aria-busy="true"]') &&
+                el.innerText.trim().length > 5) ||
+                /keine (?:freien? )?(?:Wohnungen|Mietobjekte|Objekte) (?:frei|verfügbar|vorhanden)/i.test(text);
+            }""",
+            arg={"name": name, "selector": expansion.DYNAMIC[name]},
+            timeout=75000 if name == "BG Zurlinden" else 35000,
+        )
+    except BrowserTimeout:
+        raise RenderError("Browser · Angebotsbereich nicht geladen") from None
+    check = page.locator("body").inner_text()
+    if re.search(
+        "Performing security verification|Verify you are human|Sicherheitsüberprüfung läuft",
+        check,
+        re.I,
+    ):
+        raise RenderError("Browser · Sicherheitsprüfung")
+
+
 def ron_market(url, selector='a[href*="/market/posts/"]'):
     import shutil
     from playwright.sync_api import sync_playwright
@@ -402,9 +443,22 @@ def ron_market(url, selector='a[href*="/market/posts/"]'):
                 ),
             )
             resp = page.goto(url, wait_until="domcontentloaded", timeout=30000)
+            name = next(
+                (x for x in ("Newhome", "BG Zurlinden") if sources[x] == url), None
+            )
+            if name and resp and resp.status != 200:
+                note = f"Browser · HTTP {resp.status}"
+                if resp.status == 403 and "cloudflare" in page.content().lower():
+                    note += " · Cloudflare"
+                raise RenderError(note)
             if not resp or resp.status != 200:
                 raise ValueError("Markt nicht verfügbar")
-            page.wait_for_selector(selector, state="attached", timeout=35000)
+            if name:
+                wait_for_offers(page, name)
+                if name == "BG Zurlinden":
+                    return page.content()
+            else:
+                page.wait_for_selector(selector, state="attached", timeout=35000)
             for _ in range(3):
                 page.evaluate("window.scrollTo(0,document.body.scrollHeight)")
                 page.wait_for_timeout(1500)
@@ -565,7 +619,11 @@ def scan(n):
                 data, summary, total = expansion.agency(n, raw, row, detail)
                 return n, data, summary, total
             rows, status = coops.extract(n, raw, row)
-            if not rows and n in (*coops.DIRECT, *coops.MANAGERS):
+            if (
+                not rows
+                and n != "BG Zurlinden"
+                and n in (*coops.DIRECT, *coops.MANAGERS)
+            ):
                 signal = expansion.openings(raw)
                 status = {
                     "launch": "Vermietungsstart prüfen",
@@ -666,12 +724,19 @@ def scan(n):
                     else delay
                 )
             previous_start = time.monotonic()
-            raw = fetch(u)
+            if n == "Newhome":
+                if not rules.can_fetch(u, agent):
+                    raise ValueError("robots.txt")
+                raw = ron_market(u, expansion.DYNAMIC[n])
+                status = "Browser · geladene Inseratekarten"
+            else:
+                raw = fetch(u)
             count += 1
             if n == "Flatfox":
                 status = f"{count} von {(total+size-1)//size} CH-Seiten"
             if (
                 n in PATHS
+                and n != "Newhome"
                 and "please enable javascript" in raw.lower()
                 and len(BeautifulSoup(raw, "html.parser").get_text(strip=True)) < 250
             ):
@@ -685,6 +750,8 @@ def scan(n):
                     rows[r["Link"]] = r
         if not rows:
             status += " · keine auswertbaren Inserate"
+    except RenderError as e:
+        status = str(e)
     except Exception as e:
         status = f"Unvollständig · {str(e)[:105]}"
     if n == "Rentumo" and rows:

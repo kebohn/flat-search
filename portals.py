@@ -54,9 +54,25 @@ def cards(n, url, soup, row):
             t = " ".join(node.get_text(" ", strip=True).split())
             t = re.sub(r"(\d+)\s*(?:½|1/2)", r"\1.5", t)
             t = t.replace("m²80", "m² 80")
+            if n == "Newhome":
+                t = re.sub(r"CHF\s*/\s*Monat\s*:?", "CHF ", t, flags=re.I)
             room = ROOM.search(t)
             city = CITY.search(t)
             if room and city:
+                # Newhome sometimes puts price and area outside the title link.
+                if (
+                    n == "Newhome"
+                    and depth == 0
+                    and (not MONEY.search(t) or not AREA.search(t))
+                ):
+                    parent = node.parent
+                    if (
+                        parent
+                        and parent.name not in ("body", "html", "[document]")
+                        and len(parent.select('a[href*="/detail/"]')) == 1
+                    ):
+                        node = parent
+                        continue
                 before = re.search("(" + STREET + r"),?\s*$", t[: city.start()], re.I)
                 after = re.match(r"\s*,?\s*(" + STREET + r")\b", t[city.end() :], re.I)
                 street = before or after
