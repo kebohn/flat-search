@@ -58,9 +58,12 @@ def public(results, previous, at):
     }
     states = []
     origins = {}
+    managers = {}
     for name, rows, _, _ in results:
         for link in rows:
             origins.setdefault(link, []).append(name)
+            if rows[link].get("management"):
+                managers.setdefault(link, set()).add(rows[link]["management"])
             items.pop(link, None)
     for name, rows, status, count in results:
         note = status
@@ -106,7 +109,9 @@ def public(results, previous, at):
             items[link] = dict(
                 url=link,
                 source=name,
-                providers=list(dict.fromkeys(origins[link])),
+                providers=list(
+                    dict.fromkeys(origins[link] + sorted(managers.get(link, [])))
+                ),
                 address=r["Adresse"][:95],
                 rooms=r["Zimmer"],
                 area=float(str(r["m2"]).replace(",", ".")),
@@ -116,6 +121,8 @@ def public(results, previous, at):
                 first=old.get(link, {}).get("first", stamp),
                 seen=stamp,
             )
+            if name == "Tauschwohnung":
+                items[link]["kreis"] = r["kreis"]
             if name in coops.DIRECT or r.get("Genossenschaft"):
                 items[link]["coop"] = r.get("Genossenschaft", name)
     for link, item in items.items():
@@ -204,6 +211,25 @@ def identify_flats(feed, previous):
                 if values == {keys[1]}
             )
 
+    # A swap site often gives only the city district. Require an unambiguous
+    # match with an explicit swap and identical gross rent, rooms and area.
+    swaps = {}
+    for r in rows:
+        if r.get("kreis") and r.get("swap"):
+            swaps.setdefault(
+                (r["kreis"], r["rooms"], r["area"], r["price"]), []
+            ).append(r)
+    for matches in swaps.values():
+        direct = [r for r in matches if r.get("source") == "Tauschwohnung"]
+        other = [r for r in matches if r.get("source") != "Tauschwohnung"]
+        if (
+            len(direct) == 1
+            and other
+            and len({r["address"] for r in other}) == 1
+            and len({r["source"] for r in other}) == len(other)
+        ):
+            aliases[direct[0]["url"]].extend(aliases[r["url"]][0] for r in other)
+
     # Connected components allow A and C to match through a third portal B.
     parents = {}
 
@@ -252,10 +278,17 @@ def save(results):
     path = Path("docs/flats.json")
     previous = json.loads(path.read_text()) if path.exists() else {}
     feed = public(results, previous, datetime.now(timezone.utc))
-    locations.locate(feed, previous)
-    listing_info.annotate(feed, previous, results, scan.fixed_term)
-    identify_flats(feed, previous)
-    projects.refresh(feed, previous)
+    # Catalogue requests can run alongside geocoding and OCR. The project
+    # worker owns a separate output to avoid concurrent edits to the feed.
+    project_data = {"sources": []}
+    with ThreadPoolExecutor(1) as pool:
+        task = pool.submit(projects.refresh, project_data, previous)
+        locations.locate(feed, previous)
+        listing_info.annotate(feed, previous, results, scan.fixed_term)
+        identify_flats(feed, previous)
+        task.result()
+    feed["projects"] = project_data["projects"]
+    feed["sources"].extend(project_data["sources"])
     path.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n")
     print(len(feed["items"]), "Angebote einschliesslich früherer Sichtungen")
     for s in feed["sources"]:

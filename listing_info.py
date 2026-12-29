@@ -305,6 +305,35 @@ def enrich(record, x):
             for k in ("isSwap", "isSwapProperty", "is_swap_property", "isExchange")
         ):
             record["swap"] = True
+        # Keep only known public agency labels, never publish contact fields.
+        for agency in (
+            "Wincasa",
+            "Livit",
+            "Privera",
+            "Apleona",
+            "VERIT",
+            "Regimo",
+            "Zollinger Immobilien",
+        ):
+            if re.search(r"\b" + re.escape(agency) + r"\b", provider, re.I):
+                record["management"] = agency
+                break
+        for coop in (
+            "ASIG",
+            "MBGZ",
+            "Eigengrund",
+            "Mehr als wohnen",
+            "Kraftwerk1",
+            "BG Glattal",
+            "ABZ",
+            "FGZ",
+            "Wogeno Zürich",
+            "Graphis",
+            "Bahoge",
+        ):
+            if re.search(r"\b" + re.escape(coop) + r"\b", provider, re.I):
+                record.setdefault("Genossenschaft", coop)
+                break
         images = []
         for name in (
             "images",
@@ -462,6 +491,9 @@ def annotate(feed, previous, results, fixed):
     for _, rows, _, _ in results:
         for url, r in rows.items():
             records.setdefault(url, []).append(r)
+    import time
+
+    deadline = time.monotonic() + 240
     todo = {}
     rank = {}
     for item in feed["items"]:
@@ -493,6 +525,8 @@ def annotate(feed, previous, results, fixed):
 
     def inspect(pair):
         i, (url, items) = pair
+        if time.monotonic() > deadline:
+            return
         text = read_picture(url)
         if text is None:
             return

@@ -363,10 +363,10 @@
     },
     {
       "name": "Stadt Zürich",
-      "count": 0,
-      "pages": 0,
-      "note": "robots.txt",
       "url": "https://www.stadt-zuerich.ch/de/lebenslagen/wohnen/freie-wohnungen.html",
+      "note": "Nächste Ausschreibung am 8. Januar 2027 · E-Vermietung leitet zur Anmeldung weiter",
+      "pages": 2,
+      "count": 0,
       "group": "Weitere Wohnungsangebote"
     },
     {
@@ -432,6 +432,187 @@
       "group": "Neubau",
       "pages": 1,
       "note": "Projektseite geprüft"
+    },
+    {
+      "name": "Süd-Ost",
+      "url": "https://www.sued-ost.ch/siedlungen/freie-wohnungen",
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "pages": 1,
+      "count": 0,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "BG Alpenblick",
+      "url": "https://www.baugenossenschaft-alpenblick.ch/freiewohnungen",
+      "note": "Keine freien Wohnungen gemeldet",
+      "pages": 1,
+      "count": 0,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "Eigengrund",
+      "url": "https://www.eigengrund.ch/objekte-mieten",
+      "note": "Keine freien Wohnungen gemeldet",
+      "pages": 1,
+      "count": 0,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "MBGZ",
+      "url": "https://www.mbgz.ch/vermietung/",
+      "note": "Vermietung über Flatfox",
+      "pages": 1,
+      "count": 0,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "Hofgarten",
+      "url": "https://www.geho.ch/vermietung/",
+      "note": "Digitale Warteliste · keine Inserate erkannt",
+      "pages": 1,
+      "count": 0,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "Bahoge",
+      "url": "https://bahoge.ch/vermietung/",
+      "note": "Unvollständig · HTTP 503",
+      "pages": 0,
+      "count": 0,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "Graphis",
+      "url": "https://www.graphis.ch/wohnungssuche/",
+      "note": "Eingebettet über ImmoScout24",
+      "pages": 1,
+      "count": 0,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "Mehr als wohnen",
+      "url": "https://www.mehralswohnen.ch/freie-objekte",
+      "note": "Verweis auf Homegate · keine direkten Treffer",
+      "pages": 1,
+      "count": 0,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "BG Glattal",
+      "url": "https://www.bg-glattal.ch/vermietung",
+      "note": "Vermietung über Flatfox",
+      "pages": 1,
+      "count": 0,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "Schönheim",
+      "url": "https://schoenheim.ch/freie-wohnungen/",
+      "note": "Verweis auf Homegate · keine direkten Treffer",
+      "pages": 1,
+      "count": 0,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "Kraftwerk1",
+      "url": "https://kraftwerk1.ch/freie-objekte",
+      "note": "Wohnungen via Mitgliedernewsletter",
+      "pages": 1,
+      "count": 0,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "Rotach",
+      "url": "https://www.rotach.ch/portfolio/vermietung",
+      "note": "Keine freien Wohnungen gemeldet",
+      "pages": 1,
+      "count": 0,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "GBMZ",
+      "url": "https://gbmz.ch/vermietungspraxis",
+      "note": "Anmeldung geschlossen",
+      "pages": 1,
+      "count": 0,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "ASIG",
+      "url": "https://www.asig-wohnen.ch/",
+      "note": "Verweis auf Homegate · keine direkten Treffer",
+      "pages": 1,
+      "count": 0,
+      "group": "Genossenschaften"
+    },
+    {
+      "name": "Wincasa",
+      "url": "https://wincasa.ch/de-ch/mietinteressenten-innen/wohnen",
+      "note": "Eingebettet über Homegate",
+      "pages": 1,
+      "count": 0,
+      "group": "Verwaltungen"
+    },
+    {
+      "name": "Privera",
+      "url": "https://www.privera.ch/immobilienangebote/inserate",
+      "note": "Eingebettet über Homegate",
+      "pages": 1,
+      "count": 0,
+      "group": "Verwaltungen"
+    },
+    {
+      "name": "Apleona",
+      "url": "https://realestate-ch.apleona.com/angebot/mietangebote/",
+      "note": "Eingebettet über Homegate",
+      "pages": 1,
+      "count": 0,
+      "group": "Verwaltungen"
+    },
+    {
+      "name": "Livit",
+      "url": "https://www.livit.ch/de/search/residential",
+      "note": "Unvollständig · robots.txt",
+      "pages": 0,
+      "count": 0,
+      "group": "Verwaltungen"
+    },
+    {
+      "name": "Tauschwohnung",
+      "url": "https://www.tauschwohnung.com/zuerich",
+      "note": "Stichprobe · 25 Inseratelinks",
+      "pages": 1,
+      "count": 0
+    },
+    {
+      "name": "Ron Orp",
+      "url": "https://ronorp.net/zurich/market/housing",
+      "note": "18 Inseratelinks · keine vollständigen passenden Angebote",
+      "pages": 1,
+      "count": 0
+    },
+    {
+      "name": "Tutti",
+      "url": "https://www.tutti.ch/de/q/immobilien-zuerich-wohnungen-mieten/Ak8CqcmVhbEVzdGF0ZZSSkqtsaXN0aW5nVHlwZalhcGFydG1lbnSSqXByaWNlVHlwZaRSRU5UwMCRk6hsb2NhdGlvbq9nZW8tY2l0eS16dXJpY2jA",
+      "note": "Stichprobe · 30 Inseratelinks · 3/5 Detailprüfungen",
+      "pages": 4,
+      "count": 2
+    },
+    {
+      "name": "Neubauprojekte.ch · Projektsuche",
+      "url": "https://www.neubauprojekte.ch/mieten/?alternate=true&exclusive=false&ignoreToplisting=false&mainCategory=apartment_and_house&numberOfRoomsFrom=5&numberOfRoomsTo=10&offerType=rent&orderBy=created&order=desc&page=1&priceFrom=0&priceTo=8000&radius=5&cities=Z%C3%BCrich&surfaceLivingFrom=0&surfaceLivingTo=300&type=all",
+      "count": 3,
+      "pages": 13,
+      "group": "Neubau",
+      "note": "13 Seiten · 5/5 Projektdetails geprüft"
+    },
+    {
+      "name": "Erstbezug · Projektsuche",
+      "url": "https://www.erstbezug.ch/suchen/?alternate=true&cities=Z%C3%BCrich&exclusive=false&ignoreToplisting=false&mainCategory=apartment_and_house&numberOfRoomsFrom=5&numberOfRoomsTo=10&offerType=rent&orderBy=created&order=desc&page=1&priceFrom=0&priceTo=8000&radius=5&surfaceLivingFrom=0&surfaceLivingTo=300&type=all",
+      "count": 0,
+      "pages": 11,
+      "group": "Neubau",
+      "note": "11 Seiten · 3/3 Projektdetails geprüft"
     }
   ],
   "items": [
@@ -1511,6 +1692,28 @@
   },
   "projects": [
     {
+      "key": "new:5d77c48ffb1e5bb2",
+      "project": true,
+      "name": "Erstvermietung in Zürich-Schwamendingen",
+      "address": "Schwamendingen",
+      "kreis": 12,
+      "source": "Neubauprojekte.ch · Projektsuche",
+      "url": "https://www.neubauprojekte.ch/listing/mieten/zuerich/zuerich/projektankuendigung-erstvermietung-in-zuerich-1/",
+      "when": "Februar 2027",
+      "start": "2027-02-01",
+      "end": "2027-02-28",
+      "roomLabel": "bis 5.5 Zimmer",
+      "note": "Projektankündigung · Angebot und Miete prüfen",
+      "coop": "",
+      "closed": false,
+      "point": {
+        "kind": "district",
+        "lat": 47.4007995,
+        "lon": 8.563590869972973
+      },
+      "checked": "2026-12-29"
+    },
+    {
       "key": "new:erst3",
       "project": true,
       "name": "Neubau Affoltern · 29 Wohnungen",
@@ -1551,6 +1754,28 @@
         "kind": "district",
         "lat": 47.4007995,
         "lon": 8.563590869972973
+      },
+      "checked": "2026-12-29"
+    },
+    {
+      "key": "new:545106dd98f00367",
+      "project": true,
+      "name": "Ankündigung Erstvermietung in Zürich-Seebach",
+      "address": "Seebach",
+      "kreis": 11,
+      "source": "Neubauprojekte.ch · Projektsuche",
+      "url": "https://www.neubauprojekte.ch/listing/mieten/zuerich/zuerich/neubau-einer-arealueberbauung-mit-tiefgarage-1/",
+      "when": "Herbst 2027",
+      "start": "2027-09-01",
+      "end": "2027-11-30",
+      "roomLabel": "bis 5.5 Zimmer",
+      "note": "Projektankündigung · Angebot und Miete prüfen",
+      "coop": "",
+      "closed": false,
+      "point": {
+        "kind": "district",
+        "lat": 47.422842,
+        "lon": 8.538142916560776
       },
       "checked": "2026-12-29"
     },
@@ -1662,6 +1887,24 @@
         "lat": 47.397964,
         "lon": 8.58562374996467
       },
+      "checked": "2026-12-29"
+    },
+    {
+      "key": "new:1700e0f4d6e3831e",
+      "project": true,
+      "name": "Mietwohnungen im Kreis 3 ab Anfang 2028",
+      "address": "Zürich",
+      "kreis": 3,
+      "source": "Neubauprojekte.ch · Projektsuche",
+      "url": "https://www.neubauprojekte.ch/listing/mieten/zuerich/zuerich/mietwohnungen-im-kreis-3-ab-anfang-2028/",
+      "when": "Januar 2028",
+      "start": "2028-01-01",
+      "end": "2028-01-31",
+      "roomLabel": "bis 5.5 Zimmer",
+      "note": "Projektankündigung · Angebot und Miete prüfen",
+      "coop": "",
+      "closed": false,
+      "point": null,
       "checked": "2026-12-29"
     },
     {

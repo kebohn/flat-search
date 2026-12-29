@@ -1,4 +1,4 @@
-"""Optional server-side rental searches. One request per configured portal."""
+"""Optional server-side rental searches. Follow provider pagination with a per-portal quota."""
 
 import os
 import re
@@ -202,6 +202,33 @@ def decode(name, payload, row):
     return rows, note
 
 
+def next_page(payload, current):
+    data = payload.get("data", payload)
+    for part in (pick(data, "pagination"), payload.get("pagination"), data, payload):
+        if not isinstance(part, dict):
+            continue
+        for field in ("next_page", "nextPage"):
+            if field in part:
+                value = part[field]
+                if value in (None, False, "", "0"):
+                    return None
+                # Never request a provider-supplied URL with an API key.
+                if isinstance(value, str) and value.startswith("https://"):
+                    from urllib.parse import parse_qs, urlsplit
+
+                    value = parse_qs(urlsplit(value).query).get("page", [""])[0]
+                if not str(value).isdigit():
+                    raise ValueError
+                return int(value)
+        more = pick(part, "has_more", "hasMore", "hasNextPage", "has_next_page")
+        if more is not None:
+            return current + 1 if str(more).lower() in {"1", "true"} else None
+        total = pick(part, "total_pages", "totalPages", "last_page")
+        if total is not None:
+            return current + 1 if current < int(total) else None
+    return None
+
+
 def collect(name, row, limit, fallback):
     if name not in ENDPOINTS:
         return fallback(name)
@@ -218,25 +245,60 @@ def collect(name, row, limit, fallback):
         else "kein Schlüssel"
     )
     if key:
-        try:
-            resp = requests.get(
-                url,
-                params=params(name, limit),
-                headers={"x-api-key": key},
-                timeout=(6, 120),
-                allow_redirects=False,
+        rows = {}
+        seen = set()
+        page = 1
+        budget = max(1, int(os.getenv("API_MAX_PAGES", "10")))
+        for _ in range(budget):
+            if page in seen:
+                issue = "wiederholte Seite"
+                break
+            try:
+                resp = requests.get(
+                    url,
+                    params=dict(params(name, limit), page=page),
+                    headers={"x-api-key": key},
+                    timeout=(6, 60),
+                    allow_redirects=False,
+                )
+                if resp.status_code != 200:
+                    issue = f"HTTP {resp.status_code}"
+                    break
+                payload = resp.json()
+                batch, note = decode(name, payload, row)
+                if batch and not batch.keys() - rows.keys():
+                    issue = "wiederholte Ergebnisse"
+                    break
+                seen.add(page)
+                for link, item in batch.items():
+                    if link not in rows or "Befristet" in item["Hinweise"]:
+                        rows[link] = item
+                page = next_page(payload, page)
+                if page is None:
+                    if not rows and "keine auswertbaren" in note:
+                        issue = "keine auswertbaren Inserate"
+                        break
+                    return (
+                        name,
+                        rows,
+                        f"{provider} · {len(seen)} Seiten geprüft",
+                        len(seen),
+                    )
+            except requests.RequestException:
+                issue = "Abruf fehlgeschlagen"
+                break
+            except (ValueError, TypeError, AttributeError, KeyError):
+                issue = "Antwortformat prüfen"
+                break
+        else:
+            issue = "Seitenlimit erreicht"
+        if rows or len(seen) > 1:
+            return (
+                name,
+                rows,
+                f"{provider} · {len(seen)} Seiten · weitere Seiten offen ({issue})",
+                len(seen),
             )
-            if resp.status_code == 200:
-                rows, note = decode(name, resp.json(), row)
-                if rows or "keine auswertbaren" not in note:
-                    return name, rows, provider + " · " + note, 1
-                issue = "keine auswertbaren Inserate"
-            else:
-                issue = f"HTTP {resp.status_code}"
-        except requests.RequestException:
-            issue = "Abruf fehlgeschlagen"
-        except (ValueError, TypeError, AttributeError, KeyError):
-            issue = "Antwortformat prüfen"
     _, rows, status, count = fallback(name)
     if status.startswith("Unvollständig"):
         code = re.search(r"HTTP \d{3}|robots.txt", status)

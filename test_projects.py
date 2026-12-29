@@ -43,3 +43,20 @@ class ProjectTests(TestCase):
     def test_tags(self):
         self.assertTrue(details("Neubauwohnung mit Terrasse")["newBuild"])
         self.assertNotIn("newBuild", details("Erstbezug nach Sanierung"))
+
+
+class CatalogueTests(TestCase):
+    def test_zh_discovery(self):
+        import projects
+
+        html = '<a href="/listing/mieten/zuerich/zuerich/beispiel/">Projekt<h3 class="card-title">Neubau in Zürich-Höngg</h3>2.5 / 5.5 Zi 8049 Zürich</a>'
+        url, title, rooms = next(projects.project_links("nb", html))
+
+        def entries(body):
+            return projects.discover("nb", {url: (title, rooms, body)}, NOW)
+
+        self.assertEqual(entries("Verfügbar ab: 1. Februar 2028")[0]["kreis"], 10)
+        self.assertFalse(entries("Verfügbar ab: 1. April 2031"))
+        self.assertFalse(entries("Sanierung Bezug ab Sommer 2027"))
+        for old, new in [("5.5", "4.5"), ("8049 Zürich", "8400 Winterthur")]:
+            self.assertFalse(list(projects.project_links("nb", html.replace(old, new))))

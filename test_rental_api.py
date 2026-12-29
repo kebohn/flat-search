@@ -66,7 +66,7 @@ class RentalApi(unittest.TestCase):
             (item,) = feed["items"]
             self.assertTrue(item["url"].endswith("/mieten/4001234567"))
             self.assertNotIn("fake-a", json.dumps(feed))
-        self.assertEqual(self.get.call_count, 2)
+        self.assertEqual(self.get.call_count, 4)
         self.fallback.assert_not_called()
 
     def test_comparis(self):
@@ -120,4 +120,33 @@ class RentalApi(unittest.TestCase):
     def test_empty(self):
         self.get.return_value.json.return_value = {"data": {"results": []}}
         self.assertEqual(self.run_portal()[1], {})
+        self.fallback.assert_not_called()
+
+    def test_pages_and_management(self):
+        pages = [
+            {
+                "listings": [dict(COMP, id=i, advertiser={"name": "Wincasa AG"})],
+                "next_page": i + 1 if i < 3 else None,
+            }
+            for i in (1, 2, 3)
+        ]
+        self.get.return_value.json.side_effect = pages
+        result = self.run_portal("Comparis")
+        self.assertEqual(result[3], 3)
+        self.assertEqual(
+            [c.kwargs["params"]["page"] for c in self.get.call_args_list], [1, 2, 3]
+        )
+        feed = publish.public([result], {}, datetime.now(timezone.utc))
+        self.assertEqual(len(feed["items"]), 3)
+        self.assertIn("Wincasa", feed["items"][0]["providers"])
+
+    def test_later_page_error_retains_rows(self):
+        first = Mock(status_code=200)
+        first.json.return_value = {
+            "data": {"results": [SAMPLE], "pagination": {"has_more": True}}
+        }
+        self.get.side_effect = [first, Mock(status_code=429)]
+        r = self.run_portal()
+        self.assertEqual(len(r[1]), 1)
+        self.assertIn("429", r[2])
         self.fallback.assert_not_called()

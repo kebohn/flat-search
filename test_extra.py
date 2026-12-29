@@ -65,3 +65,51 @@ class NewSources(unittest.TestCase):
             urls = extra.page_urls(name, True)
             self.assertEqual(len(set(urls)), len(urls))
             self.assertEqual(urls[0], scan.sources[name])
+
+
+class MarketTests(unittest.TestCase):
+    def test_swap_costs_and_wanted(self):
+        html = """<article class="tw-ui-offer-list-item-card"><div class="tw-ui-offer-list-item-card-body"><a href="/expose/123">Grosszügig</a><span class="location">Zürich, Kreis 10</span>
+        <li class="tw-ui-housing-core-value-item">CHF 3'500</li><li class="tw-ui-housing-core-value-item">145 m²</li><li class="tw-ui-housing-core-value-item">5,5 Zi.</li></div>
+        <div class="tw-ui-offer-list-item-card-footer-search"><span class="location">in Zürich</span> ab 80 m² ab 4 Zimmer</div></article>"""
+        detail = """<article><h2>Beschreibung</h2>Wohnung in Höngg</article><article><h2>Kosten</h2>Kaltmiete CHF 3'500 Nebenkosten CHF 300</article>"""
+
+        def collect(body):
+            return scan.markets(
+                "Tauschwohnung", lambda u: html if u.endswith("zuerich") else body, 0
+            )[1]
+
+        (r,) = collect(detail).values()
+        self.assertEqual((r["CHF"], r["Zimmer"], r["m2"]), (3800, 5.5, "145"))
+        self.assertIn("ab 4 Zi.", r["swapWanted"])
+        self.assertTrue(r["swap"])
+        self.assertFalse(collect(detail.replace("300", "700")))
+        self.assertFalse(collect(detail.replace(" in Höngg", " befristet")))
+        self.assertFalse(collect(""))
+
+    def test_tutti(self):
+        from bs4 import BeautifulSoup
+
+        s = BeautifulSoup(
+            "<h1>5 Zimmer</h1>8004, Zürich Preis CHF 3'710.- pro Monat PLZ 8004 Zimmer 5.5 Fläche 143 Typ Mieten",
+            "html.parser",
+        )
+        self.assertTrue(
+            scan.matches(
+                extra.tutti_detail("https://www.tutti.ch/de/vi/123", s, scan.row)
+            )
+        )
+
+    def test_ron(self):
+        html = """<div class="infinite-scroll-component"><div><a href="/market/posts/wohnung">5.5-Zimmer-Wohnung 138 m²</a> Biete CHF 3'500.00 8004 Zürich</div></div>"""
+
+        def test(h):
+            return [
+                r
+                for r in scan.parse("Ron Orp", scan.sources["Ron Orp"], h)
+                if r and scan.matches(r)
+            ]
+
+        self.assertTrue(test(html))
+        self.assertFalse(test(html.replace("Biete", "Suche")))
+        self.assertFalse(test(html.replace("8004 Zürich", "8304 Wallisellen")))

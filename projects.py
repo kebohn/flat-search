@@ -13,6 +13,8 @@ from protego import Protego
 from listing_info import POLYGONS, MONTHS
 
 URLS = {
+    "nb": "https://www.neubauprojekte.ch/mieten/?alternate=true&exclusive=false&ignoreToplisting=false&mainCategory=apartment_and_house&numberOfRoomsFrom=5&numberOfRoomsTo=10&offerType=rent&orderBy=created&order=desc&page=1&priceFrom=0&priceTo=8000&radius=5&cities=Z%C3%BCrich&surfaceLivingFrom=0&surfaceLivingTo=300&type=all",
+    "catalog": "https://www.erstbezug.ch/suchen/?alternate=true&cities=Z%C3%BCrich&exclusive=false&ignoreToplisting=false&mainCategory=apartment_and_house&numberOfRoomsFrom=5&numberOfRoomsTo=10&offerType=rent&orderBy=created&order=desc&page=1&priceFrom=0&priceTo=8000&radius=5&surfaceLivingFrom=0&surfaceLivingTo=300&type=all",
     "letzi": "https://letzigarten.ch/",
     "alt": "https://www.altwiesen-schwamendingen.ch/projekt/gebaeude",
     "fgz": "https://fgzzh.ch/vermietung-grossalbis/",
@@ -23,6 +25,8 @@ URLS = {
     "wohn": "https://www.wohnmaulwurf.ch/neubauprojekte",
 }
 NAMES = dict(
+    nb="Neubauprojekte.ch · Projektsuche",
+    catalog="Erstbezug · Projektsuche",
     letzi="Letzigarten",
     alt="Altwiesen",
     fgz="FGZ Grossalbis",
@@ -267,6 +271,134 @@ def parse(key, html, today):
     return out
 
 
+def project_links(key, html):
+    prefix = (
+        "/listing/mieten/zuerich/zuerich/"
+        if key == "nb"
+        else "/immobilie/haus/mieten/zuerich/"
+    )
+    soup = BeautifulSoup(html, "html.parser")
+    for a in soup.select("a[href]"):
+        if not re.fullmatch(prefix + r"[\w-]+/", a["href"]):
+            continue
+        title = clean(a.select_one("h3.card-title"))
+        t = clean(a)
+        if not title or "Projekt" not in t or not re.search(r"\b80\d{2},? Zürich\b", t):
+            continue
+        rooms = re.search(r"(?<![\d.,])([5-9](?:[.,]5)?)\s*Zi\b", t)
+        if not rooms:
+            continue
+        if re.search(
+            "letzigarten|grossalbis|altwiesen|birch-seebach|neubau-mietwohnungen-in-zuerich-(?:affoltern|schwamendingen)/",
+            a["href"],
+        ):
+            continue
+        url = urljoin(URLS[key], a["href"])
+        if url not in URLS.values():
+            yield url, title, rooms[1].replace(",", ".")
+
+
+def discover(key, pages, today):
+    import hashlib
+
+    out = []
+    for url, (title, rooms, html) in pages.items():
+        body = clean(BeautifulSoup(html, "html.parser"))
+        if re.search(
+            r"\b(?:sanierung|gesamtsanierung|vollvermietet|ausvermietet|alterswohnungen|nur subventioniert)\b",
+            body,
+            re.I,
+        ):
+            continue
+        m = re.search(
+            r"(?:Verfügbar ab:|Bezug(?: ab| für)?|bezugsbereit ab)\s*(?:\d+\.\s*)?("
+            + WHEN
+            + r")\b",
+            body,
+            re.I,
+        )
+        if not m:
+            m = re.search(r"\bab (" + WHEN + r")\b", title, re.I)
+        if not m or not window(m[1], today):
+            continue
+        start, end = window(m[1], today)
+        place = next(
+            (
+                p
+                for p in sorted(REGIONS, key=len, reverse=True)
+                if re.search(r"\b" + re.escape(p) + r"\b", title, re.I)
+            ),
+            None,
+        )
+        district = re.search(r"\bKreis (1[0-2]|[1-9])\b", title)
+        if not place and not district:
+            continue
+        out.append(
+            dict(
+                key="new:" + hashlib.sha256(url.encode()).hexdigest()[:16],
+                project=True,
+                name=title[:125],
+                address=place or "Zürich",
+                kreis=REGIONS[place] if place else int(district[1]),
+                source=NAMES[key],
+                url=url,
+                when=m[1],
+                start=start,
+                end=end,
+                roomLabel="bis " + rooms + " Zimmer",
+                note="Projektankündigung · Angebot und Miete prüfen",
+                coop="",
+                closed=False,
+                point=midpoint(place) if place else None,
+                checked=today.isoformat(),
+            )
+        )
+    return out
+
+
+def catalogue(key, first, session, rules, delay):
+    found = {}
+    deadline = time.monotonic() + 210
+    checked = 1
+    for page in range(1, 9):
+        if time.monotonic() + delay > deadline:
+            break
+        if page == 1:
+            content = first
+        else:
+            url = URLS[key].replace("page=1&", f"page={page}&")
+            if not rules.can_fetch(url, AGENT):
+                break
+            time.sleep(delay)
+            response = session.get(url, timeout=15, allow_redirects=False)
+            if response.status_code != 200:
+                break
+            content = response.content
+            checked += 1
+        cards = BeautifulSoup(content, "html.parser").select("h3.card-title")
+        if not cards and page == 1:
+            raise ValueError
+        for url, title, rooms in project_links(key, content):
+            found[url] = (title, rooms)
+        if len(cards) < 12:
+            break
+    details = {}
+    for url, (title, rooms) in list(found.items())[:18]:
+        if time.monotonic() + delay > deadline:
+            break
+        if not rules.can_fetch(url, AGENT):
+            continue
+        time.sleep(delay)
+        try:
+            page = session.get(url, timeout=15, allow_redirects=False)
+        except requests.RequestException:
+            continue
+        if page.status_code == 200:
+            details[url] = (title, rooms, page.content)
+            checked += 1
+    return details, checked, len(found)
+
+
 def fetch_group(group):
     session = requests.Session()
     session.headers["User-Agent"] = AGENT
@@ -291,6 +423,9 @@ def fetch_group(group):
         try:
             r = session.get(url, timeout=18, allow_redirects=False)
             if r.status_code == 200:
+                if key in ("nb", "catalog"):
+                    pages[key] = catalogue(key, r.content, session, rules, delay)
+                    continue
                 pages[key] = r.content
                 if key == "birch":
                     status_url = urljoin(url, "/wohnen/angebot/preise-grundrisse")
@@ -303,7 +438,7 @@ def fetch_group(group):
                             pages["birch_status"] = status.content
             elif r.status_code in (404, 410):
                 pages[key] = b""
-        except requests.RequestException:
+        except (requests.RequestException, ValueError):
             pass
     return pages
 
@@ -321,8 +456,15 @@ def refresh(feed, previous, today=None):
     birch = clean(BeautifulSoup(pages.get("birch_status", ""), "html.parser"))
     for k, url in URLS.items():
         ok = True
+        checked = 1
+        note = "Projektseite geprüft"
         try:
-            entries = parse(k, pages[k], today) if pages[k] else []
+            if k in ("nb", "catalog"):
+                details, checked, candidates = pages[k]
+                entries = discover(k, details, today)
+                note = f"{checked} Seiten · {len(details)}/{candidates} Projektdetails geprüft"
+            else:
+                entries = parse(k, pages[k], today) if pages[k] else []
         except (KeyError, ValueError, TypeError, IndexError):
             ok = False
             entries = [
@@ -343,6 +485,15 @@ def refresh(feed, previous, today=None):
             entries[0]["note"] = (
                 "Restangebot prüfen" if birch else "Bewerbungsstatus unbekannt"
             )
+        if k in ("nb", "catalog"):
+            existing = {
+                (x["name"].casefold(), x["kreis"], x["start"]) for x in projects
+            }
+            entries = [
+                x
+                for x in entries
+                if (x["name"].casefold(), x["kreis"], x["start"]) not in existing
+            ]
         projects.extend(entries)
         feed["sources"].append(
             dict(
@@ -350,12 +501,8 @@ def refresh(feed, previous, today=None):
                 url=url,
                 count=len(entries),
                 group="Neubau",
-                pages=int(ok),
-                note=(
-                    "Projektseite geprüft"
-                    if ok
-                    else "Abruf oder Auswertung fehlgeschlagen"
-                ),
+                pages=checked if ok else 0,
+                note=(note if ok else "Abruf oder Auswertung fehlgeschlagen"),
             )
         )
     feed["projects"] = sorted(

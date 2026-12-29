@@ -369,3 +369,42 @@ class FlatIdentity(unittest.TestCase):
         )
         self.assertEqual(len({x["flatId"] for x in f["items"]}), 2)
         self.assertFalse(self.group(("a", dict(swapShare=True)), ("b", {}))["items"])
+
+
+class FullFlatfox(unittest.TestCase):
+    @patch("scan.time.sleep")
+    @patch("scan.requests.Session")
+    def test_offsets(self, session, sleep):
+        from unittest.mock import Mock
+
+        def get(url, **kw):
+            if url.endswith("robots.txt"):
+                return Mock(status_code=200, content=b"User-agent: *\nAllow: /")
+            x = dict(
+                offer_type="RENT",
+                object_category="APARTMENT",
+                city="Zürich",
+                public_address="8004 Zürich",
+                url="/1",
+                number_of_rooms=5.5,
+                rent_gross=3550,
+                surface_living=127,
+            )
+            return Mock(
+                status_code=200,
+                content=json.dumps(dict(results=[x] * 100, count=301)).encode(),
+            )
+
+        session.return_value.get.side_effect = get
+        with patch.dict("os.environ", BACKFILL="1"):
+            result = scan.scan("Flatfox")
+        self.assertEqual(result[3], 4)
+        self.assertEqual(len(result[1]), 1)
+        self.assertEqual(
+            [
+                c.args[0].split("offset=")[1]
+                for c in session.return_value.get.call_args_list
+                if "offset=" in c.args[0]
+            ],
+            ["300", "200", "100"],
+        )

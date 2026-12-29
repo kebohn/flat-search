@@ -6,6 +6,20 @@ from urllib.parse import urljoin, urlsplit
 from bs4 import BeautifulSoup
 
 DIRECT = {
+    "Süd-Ost": "https://www.sued-ost.ch/siedlungen/freie-wohnungen",
+    "BG Alpenblick": "https://www.baugenossenschaft-alpenblick.ch/freiewohnungen",
+    "Eigengrund": "https://www.eigengrund.ch/objekte-mieten",
+    "MBGZ": "https://www.mbgz.ch/vermietung/",
+    "Hofgarten": "https://www.geho.ch/vermietung/",
+    "Bahoge": "https://bahoge.ch/vermietung/",
+    "Graphis": "https://www.graphis.ch/wohnungssuche/",
+    "Mehr als wohnen": "https://www.mehralswohnen.ch/freie-objekte",
+    "BG Glattal": "https://www.bg-glattal.ch/vermietung",
+    "Schönheim": "https://schoenheim.ch/freie-wohnungen/",
+    "Kraftwerk1": "https://kraftwerk1.ch/freie-objekte",
+    "Rotach": "https://www.rotach.ch/portfolio/vermietung",
+    "GBMZ": "https://gbmz.ch/vermietungspraxis",
+    "ASIG": "https://www.asig-wohnen.ch/",
     "BG Denzlerstrasse": "https://bdz.ch/vermietung/",
     "BG Hagenbrünneli": "https://hagenbruenneli.ch/freie-objekte/",
     "BG Letten": "https://www.bgl-zuerich.ch/vermietungen",
@@ -30,7 +44,14 @@ DIRECT = {
     "Vitasana": "https://www.vitasana.ch/wohnungen/",
     "GB Selbsthilfe": "https://gb-selbsthilfe.ch/siedlungen/mietobjekte/",
 }
+MANAGERS = {
+    "Wincasa": "https://wincasa.ch/de-ch/mietinteressenten-innen/wohnen",
+    "Privera": "https://www.privera.ch/immobilienangebote/inserate",
+    "Apleona": "https://realestate-ch.apleona.com/angebot/mietangebote/",
+    "Livit": "https://www.livit.ch/de/search/residential",
+}
 URLS = {
+    **MANAGERS,
     **DIRECT,
     "Wohnschaft": "https://wohnschaft.ch/stadt/zuerich",
     "Genossenschaffen": "https://www.genossenschaffen.ch/wohnungen",
@@ -176,8 +197,7 @@ def extract(n, html, row, page=None):
         block = soup.select_one(".block-freiemietobjekte__list")
         if block is not None and not text(block):
             return {}, "Leere Angebotsliste"
-    if EMPTY.search(text(root)):
-        return {}, "Keine freien Wohnungen gemeldet"
+
     selector = {
         "Stadt Zürich": "stzh-card-navigation, stzh-card, stzh-accordion-item, stzh-teaser, stzh-card-teaser",
         "ABZ": ".block-freiemietobjekte__list > li",
@@ -236,6 +256,19 @@ def extract(n, html, row, page=None):
         return results, "Öffentliche Inserate"
     if candidates:
         return {}, "Inserat unvollständig · direkt prüfen"
+    body = text(root)
+    if EMPTY.search(body) or "keine Wohnungen frei" in body:
+        return {}, "Keine freien Wohnungen gemeldet"
+    if n == "Kraftwerk1" and "Mitgliedern" in body:
+        return {}, "Wohnungen via Mitgliedernewsletter"
+    if n == "GBMZ" and "keine Anmeldung möglich" in body:
+        return {}, "Anmeldung geschlossen"
+    if n == "Hofgarten" and "Warteliste" in body:
+        return {}, "Digitale Warteliste · keine Inserate erkannt"
+    if n in ("MBGZ", "BG Glattal") and "flatfox" in html.lower():
+        return {}, "Vermietung über Flatfox"
+    if "homegate.ch" in html.lower():
+        return {}, "Verweis auf Homegate · keine direkten Treffer"
     if "javascript" in text(root).lower():
         return {}, "JavaScript erforderlich"
     return {}, "Keine auswertbare Zürcher Wohnung erkannt"

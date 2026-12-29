@@ -6,6 +6,9 @@ from portals import CITY, STREET
 from coops import normalize
 
 URLS = {
+    "Tauschwohnung": "https://www.tauschwohnung.com/zuerich",
+    "Ron Orp": "https://ronorp.net/zurich/market/housing",
+    "Tutti": "https://www.tutti.ch/de/q/immobilien-zuerich-wohnungen-mieten/Ak8CqcmVhbEVzdGF0ZZSSkqtsaXN0aW5nVHlwZalhcGFydG1lbnSSqXByaWNlVHlwZaRSRU5UwMCRk6hsb2NhdGlvbq9nZW8tY2l0eS16dXJpY2jA",
     "ImmoStreet": "https://www.immostreet.ch/de/mieten/wohnung/in-zuerich/zimmer-5.0-",
     "Lookmove": "https://www.lookmove.ch/de/immobilien/mieten/wohnung%2C1/zurich%2C203968",
     "UrbanHome": "https://www.urbanhome.ch/suchen/mieten/wohnen/zh/zuerich",
@@ -21,6 +24,8 @@ URLS = {
 def page_urls(n, full):
     u = URLS[n]
     count = {
+        "Tauschwohnung": 60,
+        "Tutti": 12,
         "ImmoStreet": 3,
         "Lookmove": 7,
         "UrbanHome": 6,
@@ -67,7 +72,139 @@ ROOM = r"(?<![\d.,])(\d{1,2}(?:[.,]\d)?)\s*[- ]?\s*(?:Zimmer|Räume|Raum|Zi\.)"
 AREA = r"(\d+(?:[.,]\d+)?)\s*m\s*[²2]"
 
 
+def market_cards(name, soup, row):
+    """Use offer facts only. A swap card's footer describes the wanted flat."""
+    base = URLS[name]
+    if name == "Tauschwohnung":
+        for card in soup.select("article.tw-ui-offer-list-item-card"):
+            link = card.select_one('a[href^="/expose/"]')
+            district = field(
+                (
+                    txt(card.select_one(".tw-ui-offer-list-item-card-body .location"))
+                    if card.select_one(".tw-ui-offer-list-item-card-body .location")
+                    else ""
+                ),
+                r"^Zürich, Kreis (1[0-2]|[1-9])\b",
+            )
+            if (
+                not link
+                or not district
+                or not re.fullmatch(r"/expose/\d+", link["href"])
+            ):
+                continue
+            facts = " ".join(
+                txt(x) for x in card.select(".tw-ui-housing-core-value-item")
+            )
+            rooms = field(facts, r"(\d+(?:[.,]5)?)\s*Zi")
+            size = field(facts, r"(\d+(?:[.,]\d+)?)\s*m²")
+            price = amount(facts)
+            if not rooms or not size or not price:
+                continue
+            result = row(
+                name,
+                urljoin(base, link["href"]),
+                "Zürich, Kreis " + district,
+                rooms,
+                price,
+                False,
+                "Tauschwohnung " + txt(link),
+                size,
+            )
+            if not result:
+                continue
+            result["kreis"] = int(district)
+            result["netRent"] = int(price)
+            result["Hinweise"] = "Nettomiete · Nebenkosten prüfen"
+            footer = card.select_one(".tw-ui-offer-list-item-card-footer-search")
+            if footer:
+                wanted = []
+                place = footer.select_one(".location")
+                if place and re.fullmatch(
+                    r"in [A-Za-zÀ-ÿ .-]{2,36}(?: \+\d+)?", txt(place)
+                ):
+                    wanted.append(txt(place)[3:])
+                for pat, fmt in [
+                    (r"ab (\d+(?:[.,]5)?) Zimmer", "ab {} Zi."),
+                    (r"ab (\d+) m²", "ab {} m²"),
+                    (r"bis CHF ([\d'’]+)", "bis CHF {}"),
+                ]:
+                    value = field(txt(footer), pat)
+                    if value:
+                        wanted.append(fmt.format(value))
+                if wanted:
+                    result["swapWanted"] = wanted
+            yield result
+    elif name == "Tutti":
+        for link in soup.select('a[href^="/de/vi/"]'):
+            if not re.fullmatch(r"/de/vi/\d+", link["href"]):
+                continue
+            card = link.parent.parent
+            if len({a["href"] for a in card.select('a[href^="/de/vi/"]')}) != 1:
+                continue
+            t = txt(card)
+            zip_code = field(t, r"\bZürich,\s*(80\d\d)\b")
+            rent = field(t, r"(\d{1,2}['’ ]?\d{3})\.\-\s*pro Monat")
+            if zip_code and rent:
+                yield classified(
+                    row, name, urljoin(base, link["href"]), zip_code, t, rent
+                )
+    elif name == "Ron Orp":
+        for card in soup.select(".infinite-scroll-component > div"):
+            t = txt(card)
+            link = card.select_one('a[href*="/market/posts/"]')
+            offer = re.search(
+                r"\b(Biete|Tauschen|Tausche) CHF (\d{1,2}['’ ]?\d{3})\b", t
+            )
+            city = CITY.search(t)
+            if not link or not offer or not city:
+                continue
+            url = urlsplit(urljoin(base, link["href"]))
+            if url.netloc != "ronorp.net" or not re.fullmatch(
+                r"/market/posts/[\w-]+", url.path
+            ):
+                continue
+            result = classified(
+                row,
+                name,
+                urljoin(base, url.path),
+                city[1],
+                t[: offer.start()],
+                offer[2],
+            )
+            if result and offer[1] != "Biete":
+                result["swap"] = True
+            yield result
+
+
+def classified(row, name, url, zipcode, body, rent):
+    if re.search(
+        r"\b(?:suche[n]? (?:eine |ab |wohnung)|wohnungsgesuch|wohnungssuche|nachmieter gesucht für ein zimmer|wg[- ]zimmer|mitbewohner|subventioniert\w*|zu verkaufen)\b",
+        body,
+        re.I,
+    ):
+        return
+    rooms = re.findall(
+        r"(?<![\d.,])(\d+(?:[.,]5)?)\s*[- ]?(?:zimmer|zi\b|rooms)", body, re.I
+    )
+    areas = re.findall(r"(?<![\d.,])(\d+(?:[.,]\d+)?)\s*m[²2]", body, re.I)
+    if not rooms or not areas:
+        return
+    return row(
+        name,
+        url,
+        zipcode + " Zürich",
+        rooms[0],
+        re.sub(r"\D", "", rent),
+        False,
+        body,
+        areas[0],
+    )
+
+
 def parse(n, s, row):
+    if n in ("Tutti", "Ron Orp", "Tauschwohnung"):
+        yield from market_cards(n, s, row)
+        return
     base = URLS[n]
 
     def emit(href, addr, rooms, area, price, body="", gross=False):
@@ -287,3 +424,76 @@ def parse(n, s, row):
                     x.get("price"),
                     str(x.get("title")) + " " + str(x.get("text")),
                 )
+
+
+def tutti_candidates(soup, limit):
+    # Detail pages expose structured room counts and floor area missing in teasers.
+    result = {}
+    for link in soup.select('a[href^="/de/vi/"]'):
+        if not re.fullmatch(r"/de/vi/\d+", link["href"]):
+            continue
+        card = link.parent.parent
+        if len({a["href"] for a in card.select('a[href^="/de/vi/"]')}) != 1:
+            continue
+        t = txt(card)
+        code = field(t, r"\bZürich,\s*(80\d\d)\b")
+        rent = field(t, r"(\d{1,2}['’ ]?\d{3})\.\-\s*pro Monat")
+        rooms = field(t, ROOM)
+        if rooms and float(rooms.replace(",", ".")) < 5:
+            continue
+        if code and rent and int(re.sub(r"\D", "", rent)) <= limit:
+            result[urljoin(URLS["Tutti"], link["href"])] = bool(rooms)
+    return result
+
+
+def tutti_detail(url, soup, row):
+    data = txt(soup)
+    match = re.search(
+        r"Preis CHF ([\d'’]+)\.- pro Monat PLZ (80\d\d) Zimmer (\d+(?:[.,]\d+)?) Fläche (\d+(?:[.,]\d+)?)\b",
+        data,
+    )
+    if not match or not re.search(r"\b" + match[2] + r", Zürich\b", data):
+        return
+    node = soup.select_one('script[type="application/ld+json"]')
+    product = json.loads(node.string) if node else {}
+    body = txt(soup.select_one("h1")) + " " + str(product.get("description", ""))
+    if re.search(
+        r"\b(?:wohnungsgesuch|wohnungssuche|wg[- ]zimmer|mitbewohner|subventioniert\w*|einfamilienhaus)\b",
+        body,
+        re.I,
+    ):
+        return
+    return row(
+        "Tutti",
+        url,
+        match[2] + " Zürich",
+        match[3],
+        re.sub(r"\D", "", match[1]),
+        False,
+        body,
+        match[4],
+    )
+
+
+def swap_detail(record, soup, fixed_term, possible_term):
+    import listing_info
+
+    body = next(
+        (txt(h.parent) for h in soup.select("article h2") if txt(h) == "Beschreibung"),
+        "",
+    )
+    costs = next(
+        (txt(h.parent) for h in soup.select("article h2") if txt(h) == "Kosten"), ""
+    )
+    rent = field(costs, r"Kaltmiete CHF ([\d'’]+)")
+    fee = field(costs, r"Nebenkosten CHF ([\d'’]+)")
+    if not body or not rent or not fee:
+        return False
+    net = int(re.sub(r"\D", "", rent))
+    if net != record["netRent"]:
+        return False
+    record["CHF"] = net + int(re.sub(r"\D", "", fee))
+    record["Hinweise"] = "Befristet" if fixed_term(body) else ""
+    record["leaseHint"] = possible_term(body)
+    record.update(listing_info.details(body))
+    return True

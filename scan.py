@@ -177,7 +177,8 @@ def parse(n, url, raw):
             if (
                 x["offer_type"] == "RENT"
                 and x["object_category"] == "APARTMENT"
-                and x["city"].strip().lower() in ["zürich", "zurich", "zuerich"]
+                and (x.get("city") or "").strip().lower()
+                in ["zürich", "zurich", "zuerich"]
             ):
                 entry = row(
                     n,
@@ -304,7 +305,9 @@ def city_pages(fetch, delay, client, at):
             time.sleep(delay)
         try:
             raw = fetch(page)
-        except (requests.RequestException, ValueError):
+        except (requests.RequestException, ValueError) as err:
+            if str(err) == "robots.txt":
+                notices.append("robots.txt")
             failed = True
             continue
         checked += 1
@@ -324,6 +327,8 @@ def city_pages(fetch, delay, client, at):
                 notices.append("Nächste Ausschreibung am " + m[1])
         for a in site.select("[href]"):
             target = urljoin(page, a["href"])
+            if target.startswith(root.replace("/de/", "/web/de/")[:-5] + "/"):
+                target = target.replace("/web/de/", "/de/", 1)
             if target == CITY_LIST:
                 link = True
             if (
@@ -336,7 +341,7 @@ def city_pages(fetch, delay, client, at):
         data, _ = coops.extract(name, str(site), row, page)
         rows.update(data)
     if not checked:
-        return name, {}, "Stadtseite nicht erreichbar", 0
+        return name, {}, " · ".join(notices or ["Stadtseite nicht erreichbar"]), 0
     if link:
         try:
             r = client.get(CITY_LIST, timeout=15, allow_redirects=False)
@@ -362,6 +367,137 @@ def city_pages(fetch, delay, client, at):
         "Öffentliche Inserate" if rows else "Keine öffentlichen Inserate erkannt"
     )
     return name, rows, note, checked
+
+
+def ron_market(url):
+    import shutil
+    from playwright.sync_api import sync_playwright
+
+    chrome = (
+        os.getenv("CHROME_BIN")
+        or shutil.which("google-chrome")
+        or shutil.which("chromium")
+    )
+    if not chrome:
+        raise ValueError("Browser fehlt")
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(
+            executable_path=chrome,
+            env={k: os.environ[k] for k in ("PATH", "HOME", "LANG") if k in os.environ},
+            proxy=(
+                {"server": os.environ["HTTPS_PROXY"]}
+                if os.getenv("HTTPS_PROXY")
+                else None
+            ),
+        )
+        try:
+            page = browser.new_page()
+            page.route(
+                "**/*",
+                lambda r: (
+                    r.abort()
+                    if r.request.resource_type in ("image", "media", "font")
+                    else r.continue_()
+                ),
+            )
+            resp = page.goto(url, wait_until="domcontentloaded", timeout=30000)
+            if not resp or resp.status != 200:
+                raise ValueError("Markt nicht verfügbar")
+            page.wait_for_selector(
+                'a[href*="/market/posts/"]', state="attached", timeout=35000
+            )
+            for _ in range(3):
+                page.evaluate("window.scrollTo(0,document.body.scrollHeight)")
+                page.wait_for_timeout(1500)
+            return page.content()
+        finally:
+            browser.close()
+
+
+def markets(n, fetch, delay):
+    rows = {}
+    requests_done = 0
+    deadline = time.monotonic() + 850
+    note = []
+    candidates = {}
+    seen = set()
+    full = bool(os.getenv("BACKFILL"))
+
+    def read(u):
+        nonlocal requests_done
+        if time.monotonic() > deadline:
+            raise ValueError("Zeitlimit")
+        if requests_done:
+            time.sleep(delay)
+        requests_done += 1
+        return BeautifulSoup(fetch(u), "html.parser")
+
+    try:
+        for u in extra.page_urls(n, full):
+            soup = read(u)
+            if n == "Ron Orp" and not soup.select_one('a[href*="/market/posts/"]'):
+                soup = BeautifulSoup(ron_market(u), "html.parser")
+            if n == "Tutti":
+                keys = {a["href"] for a in soup.select('a[href^="/de/vi/"]')}
+                candidates.update(extra.tutti_candidates(soup, limit))
+            else:
+                keys = {
+                    a["href"]
+                    for a in soup.select(
+                        'a[href^="/expose/"], a[href*="/market/posts/"]'
+                    )
+                }
+                for r in extra.market_cards(n, soup, row):
+                    if r and matches(r):
+                        rows[r["Link"]] = r
+            if not keys or not keys - seen:
+                note.append("Keine weiteren Karten erkannt")
+                break
+            seen.update(keys)
+            if n == "Tauschwohnung" and not soup.select_one(
+                'a[href$="page=' + str(requests_done + 1) + '"]'
+            ):
+                break
+    except Exception as e:
+        note.append(
+            str(e)
+            if isinstance(e, ValueError)
+            and re.fullmatch(r"HTTP \d{3}|robots.txt", str(e))
+            else "Listenabruf unvollständig"
+        )
+    if n == "Tauschwohnung":
+        candidates = {k: True for k in rows}
+    checked = 0
+    verified = set()
+    for link in sorted(candidates, key=candidates.get, reverse=True)[
+        : 60 if full else 3
+    ]:
+        try:
+            soup = read(link)
+            if n == "Tutti":
+                item = extra.tutti_detail(link, soup, row)
+                if item:
+                    rows[link] = item
+            elif not extra.swap_detail(rows[link], soup, fixed_term, possible_term):
+                continue
+            verified.add(link)
+            checked += 1
+        except (
+            ValueError,
+            requests.RequestException,
+            TypeError,
+            AttributeError,
+        ) as exc:
+            if str(exc) in ("HTTP 429", "HTTP 403", "robots.txt", "Zeitlimit"):
+                note.append(str(exc))
+                break
+            continue
+    if n == "Tauschwohnung":
+        rows = {k: r for k, r in rows.items() if k in verified and matches(r)}
+    note.insert(0, f"{len(seen)} Inseratelinks")
+    if candidates:
+        note.append(f"{checked}/{len(candidates)} Detailprüfungen")
+    return n, rows, " · ".join(note), requests_done
 
 
 def scan(n):
@@ -410,24 +546,34 @@ def scan(n):
             return city_pages(
                 fetch, delay, client, datetime.now(ZoneInfo("Europe/Zurich"))
             )
+        if n in ("Tutti", "Tauschwohnung", "Ron Orp"):
+            return markets(n, fetch, delay)
         if n in coops.URLS:
             raw = fetch(url)
             rows, status = coops.extract(n, raw, row)
+            if not rows and "smg-layout-solution-loader" in raw:
+                status = "Eingebettet über " + (
+                    "ImmoScout24" if n == "Graphis" else "Homegate"
+                )
             return n, rows, status, 1
         if n == "Flatfox":
-            total = json.loads(fetch(url))["count"]
-            offsets = list(range(max(0, total - 100), -1, -100))[:pages]
-            if os.getenv("BACKFILL") and total > 100 * pages:
-                # Also visit a different block of older results on each scheduled run.
-                day = datetime.now(ZoneInfo("Europe/Zurich"))
-                cycle = day.toordinal() * 3 + sum(day.hour >= h for h in (13, 19))
-                older = list(range(0, total - 100 * pages, 100))
-                offsets += [
-                    older[(cycle * 20 + i) % len(older)]
-                    for i in range(min(20, len(older)))
-                ]
+            first = fetch(url)
+            data = json.loads(first)
+            total = data["count"]
+            size = len(data["results"])
+            if not size:
+                return n, {}, "Leere API-Antwort", 1
+            for entry in parse(n, url, first):
+                if entry:
+                    rows[entry["Link"]] = entry
+            count = 1
+            # Newest records first, including the last partial page.
+            offsets = list(reversed(range(size, total, size)))
+            if not os.getenv("BACKFILL"):
+                offsets = offsets[: max(0, pages - 1)]
             urls = [url + "&offset=" + str(o) for o in offsets]
-            status = f"Bis zu {100*len(urls)} von {total} CH-Einträgen"
+            deadline = time.monotonic() + 1200
+            status = f"{count} von {(total+size-1)//size} CH-Seiten"
         else:
             urls = [url]
             status = "Erste Seite"
@@ -455,11 +601,22 @@ def scan(n):
                 status += " · Link zur Suchseite"
             if n in PATHS:
                 status += " · Inseratekarten"
+        previous_start = time.monotonic()
         for u in urls:
-            if n == "Flatfox" or count:
-                time.sleep(delay)
+            if n == "Flatfox" and time.monotonic() > deadline:
+                status += " · Zeitlimit"
+                break
+            if count:
+                time.sleep(
+                    max(0, delay - (time.monotonic() - previous_start))
+                    if n == "Flatfox"
+                    else delay
+                )
+            previous_start = time.monotonic()
             raw = fetch(u)
             count += 1
+            if n == "Flatfox":
+                status = f"{count} von {(total+size-1)//size} CH-Seiten"
             if (
                 n in PATHS
                 and "please enable javascript" in raw.lower()
@@ -509,6 +666,10 @@ def matches(r):
     ):
         return False
     # Home.ch supplies street-only addresses on the city-specific results page.
+    if r["Quelle"] == "Tauschwohnung" and re.fullmatch(
+        r"Zürich, Kreis (?:[1-9]|1[0-2])", address
+    ):
+        return True
     if r["Quelle"] == "Rentumo" and address.endswith(", Zürich"):
         return True
     if r["Quelle"] == "Home" and not re.search(r"\b\d{4}\b", address):
