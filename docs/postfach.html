@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com https://api.mail.tm; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com https://api.duckmail.sbs; base-uri 'none'; form-action 'none'">
 <title>Suchabo-Postfach · Wohnungsradar</title>
 <style>
 [hidden]{display:none!important}*{box-sizing:border-box}body{background:#f5f6f1;color:#163d38;font:16px/1.5 system-ui;margin:0}
@@ -17,7 +17,7 @@ small{color:#536b67}#status{font-weight:600;position:sticky;bottom:8px;backgroun
 <main>
 <a href="./">← Wohnungsradar</a>
 <h1>Ein Postfach nur für Suchabos</h1>
-<p>Die Einwegadresse bleibt bestehen. <a href="https://mail.tm/" target="_blank" rel="noopener">Mail.tm</a> löscht Nachrichten nach sieben Tagen. Deine persönliche E-Mail-Adresse bleibt ungenutzt.</p>
+<p>Die Einwegadresse bleibt bestehen. <a href="https://www.duckmail.sbs/en" target="_blank" rel="noopener">DuckMail</a> verwaltet das separate Postfach ohne automatisches Ablaufdatum. Deine persönliche E-Mail-Adresse bleibt ungenutzt.</p>
 <section><h2>1 · Zugang vorbereiten</h2>
 <p>Der Browser erzeugt die Zugangsdaten lokal. Nur der zufällige Adressname und die Einrichtungs-ID bleiben auf diesem Gerät. Das Passwort verschwindet beim Neuladen. Speichere es deshalb gleich im nächsten Schritt.</p>
 <button id="create">Zugang erzeugen</button><output id="address"></output></section>
@@ -37,8 +37,8 @@ small{color:#536b67}#status{font-weight:600;position:sticky;bottom:8px;backgroun
 <p>Nur wenn noch kein Postfach angelegt wurde, kannst du erneut einen Zugang erzeugen. Die bisherige Zuordnung auf diesem Gerät geht verloren.</p>
 <button id="reset">Lokale Einrichtung zurücksetzen</button></details>
 <div id="ready" hidden>
-<section><h2>4 · Bei Newhome eintragen</h2>
-<p>Stadt Zürich · ab 5 Zimmern · ab 120 m² · bis CHF 4’000 im Monat. Kopiere jetzt nur die Adresse und füge sie bei Newhome ein.</p>
+<section><h2>4 · Newhome-Suchabo</h2>
+<p>Stadt Zürich · ab 5 Zimmern · ab 120 m² · bis CHF 4’000 im Monat. Für eine manuelle Anmeldung nur die Adresse kopieren. Bereits aktive Abos nicht nochmals anlegen.</p>
 <button id="copyAddress">Adresse kopieren</button>
 <a href="https://www.newhome.ch/de/suchabo/erstellen?livingAreaMin=120&amp;location=1;2560&amp;offerType=2&amp;priceMax=4000&amp;propertyType=2&amp;roomsMin=5&amp;roomsMax=8.5" target="_blank" rel="noopener">Suchabo öffnen ↗</a></section>
 <section><h2>5 · Bestätigung prüfen</h2>
@@ -56,7 +56,7 @@ async function api(path,body,token){
  const headers={Accept:'application/ld+json'};
  if(body)headers['Content-Type']='application/json';
  if(token)headers.Authorization='Bearer '+token;
- const r=await fetch('https://api.mail.tm/'+path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,redirect:'error',credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(15000)});
+ const r=await fetch('https://api.duckmail.sbs/'+path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,redirect:'error',credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(15000)});
  if(!r.ok)throw new Error();
  return r.json()
 }
@@ -71,7 +71,7 @@ async function refresh(){
   }
   account.address=account.local+'@'+data.domain;
   $('address').textContent=account.address;
-  $('ready').hidden=false;$('progress').textContent=' Postfach ist bereit.';
+  $('ready').hidden=false;$('progress').textContent=' DuckMail-Postfach ist bereit.';
   $('secret').hidden=true;$('status').textContent='';
   if(!account.password){
    $('check').hidden=true;
@@ -109,7 +109,10 @@ $('copyAddress').onclick=()=>copy(account.address,'Nur die Adresse wurde kopiert
 $('check').onclick=async()=>{
  const out=$('messages');out.replaceChildren();$('check').disabled=true;
  try{
-  const {token}=await api('token',{address:account.address,password:account.password});
+  const key=await crypto.subtle.importKey('raw',Uint8Array.from(account.password.match(/../g),x=>parseInt(x,16)),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const signed=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode('flat-search/duckmail/v1'));
+  const password=Array.from(new Uint8Array(signed).slice(0,20),x=>x.toString(16).padStart(2,'0')).join('');
+  const {token}=await api('token',{address:account.address,password});
   const messages=await api('messages',null,token);
   const list=messages['hydra:member'].filter(m=>/^[^@\s]+@(?:[\w-]+\.)*newhome\.ch$/i.test(m.from?.address)&&/^[a-z0-9-]+$/i.test(m.id));
   statusText(list.length?'Newhome-Nachrichten gefunden.':'Noch keine Newhome-Nachricht eingetroffen.');

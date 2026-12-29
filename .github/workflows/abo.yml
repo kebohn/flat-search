@@ -1,15 +1,12 @@
 name: Newhome Suchabo
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/abo.yml']
 permissions:
   contents: read
 concurrency: newhome-anmeldung
 jobs:
   subscribe:
-    if: github.ref == 'refs/heads/main' && github.run_attempt == '1' && (github.event_name == 'workflow_dispatch' || github.event.before == 'd309fbb493b2541ace42dd0be134053636fa4e5d')
+    if: github.ref == 'refs/heads/main' && github.run_attempt == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
