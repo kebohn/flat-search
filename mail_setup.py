@@ -101,9 +101,13 @@ def main():
         if not secret:
             names = domains()
             print("Aktive öffentliche Domains:", len(names))
-            print("Noch kein RADAR_MAIL_TM hinterlegt. Kein Konto erstellt.")
+            print("Lauf ohne Zugangsdaten. Kein Konto erstellt.")
             return 0
         config = json.loads(secret)
+        if "address" not in config:
+            credentials(config, {"id": config["id"], "domain": "example.org"})
+            print("Einrichtungsdaten geprüft.")
+
         if "--scheduled" in sys.argv and (
             "address" in config or state().get("id") == config.get("id")
         ):
