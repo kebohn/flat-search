@@ -13,18 +13,20 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def api(path, data=None):
+def api(path, data=None, provider="mail.tm"):
     req = urllib.request.Request(
-        "https://api.mail.tm/" + path,
+        "https://api." + provider + "/" + path,
         data=json.dumps(data).encode() if data else None,
-        headers={"Accept": "application/ld+json", "Content-Type": "application/json"},
+        headers={"Content-Type": "application/json"} if data else {},
     )
     with urllib.request.build_opener(NoRedirect).open(req, timeout=18) as response:
         return json.loads(response.read(250000))
 
 
-def domains():
-    result = api("domains")
+def domains(provider="mail.tm"):
+    result = api("domains?page=1", provider=provider)
+    if isinstance(result, dict):
+        print("Format:", sorted(result.keys())[:12])
     entries = (
         result
         if isinstance(result, list)
@@ -75,12 +77,19 @@ def ensure(config):
 def main():
     try:
         if "--setup" not in sys.argv:
-            names = domains()
-            if not names:
-                print("Keine aktive öffentliche Domain verfügbar.")
-                return 1
-            print("Mail.tm erreichbar. Öffentliche Domain:", names[0])
-            return 0
+            available = False
+            for provider in ("mail.tm", "mail.gw"):
+                try:
+                    names = domains(provider)
+                    print(
+                        provider, "Öffentliche Domain:", names[0] if names else "keine"
+                    )
+                    available = available or bool(names)
+                except urllib.error.HTTPError as e:
+                    print(provider, "HTTP", e.code)
+                except Exception as e:
+                    print(provider, type(e).__name__)
+            return 0 if available else 1
         if not os.getenv("RADAR_MAIL_TM"):
             print("Bitte zuerst RADAR_MAIL_TM als Actions-Secret hinterlegen.")
             return 1
