@@ -1,31 +1,31 @@
 {
-  "updated": "2026-12-29T12:44:34+00:00",
+  "updated": "2026-12-29T18:44:47+00:00",
   "sources": [
     {
       "name": "Flatfox",
-      "count": 159,
-      "pages": 32,
-      "note": "Bis zu 3200 von 37211 CH-Einträgen",
+      "count": 1950,
+      "pages": 373,
+      "note": "373 von 373 CH-Seiten",
       "url": "https://flatfox.ch/api/v1/public-listing/?limit=100",
       "overlap": 0,
-      "hits": 1,
-      "exclusive": 0
+      "hits": 15,
+      "exclusive": 3
     },
     {
       "name": "Homegate",
       "count": 9,
       "pages": 1,
-      "note": "Scrappa · Seite 1",
+      "note": "Scrappa · 1 Seiten geprüft",
       "url": "https://www.homegate.ch/mieten/wohnung/ort-zuerich/trefferliste?ac=5",
       "overlap": 9,
-      "hits": 0,
+      "hits": 7,
       "exclusive": 0
     },
     {
       "name": "ImmoScout24",
       "count": 5,
       "pages": 1,
-      "note": "Scrappa · Seite 1",
+      "note": "Scrappa · 1 Seiten geprüft",
       "url": "https://www.immoscout24.ch/de/wohnung/mieten/ort-zuerich?nrf=5",
       "overlap": 0,
       "hits": 4,
@@ -33,13 +33,13 @@
     },
     {
       "name": "Comparis",
-      "count": 10,
-      "pages": 1,
-      "note": "API.SH · Seite 1 · weitere Seiten vorhanden",
+      "count": 12,
+      "pages": 2,
+      "note": "API.SH · 2 Seiten geprüft",
       "url": "https://www.comparis.ch/immobilien/marktplatz/zuerich/wohnung/5-zimmer/mieten",
       "overlap": 0,
-      "hits": 8,
-      "exclusive": 4
+      "hits": 10,
+      "exclusive": 0
     },
     {
       "name": "Home",
@@ -49,7 +49,7 @@
       "url": "https://www.home.ch/de/mieten/wohnung/in-zuerich/zimmer-5.0-20.0",
       "overlap": 9,
       "hits": 7,
-      "exclusive": 2
+      "exclusive": 0
     },
     {
       "name": "Immobilier",
@@ -102,6 +102,36 @@
       "exclusive": 0
     },
     {
+      "name": "Tauschwohnung",
+      "count": 9,
+      "pages": 78,
+      "note": "1446 Inseratelinks · 10/20 Detailprüfungen",
+      "url": "https://www.tauschwohnung.com/zuerich",
+      "overlap": 0,
+      "hits": 8,
+      "exclusive": 2
+    },
+    {
+      "name": "Ron Orp",
+      "count": 0,
+      "pages": 1,
+      "note": "67 Inseratelinks",
+      "url": "https://ronorp.net/zurich/market/housing",
+      "overlap": 0,
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Tutti",
+      "count": 0,
+      "pages": 0,
+      "note": "HTTP 403",
+      "url": "https://www.tutti.ch/de/q/immobilien-zuerich-wohnungen-mieten/Ak8CqcmVhbEVzdGF0ZZSSkqtsaXN0aW5nVHlwZalhcGFydG1lbnSSqXByaWNlVHlwZaRSRU5UwMCRk6hsb2NhdGlvbq9nZW8tY2l0eS16dXJpY2jA",
+      "overlap": 0,
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
       "name": "ImmoStreet",
       "count": 0,
       "pages": 0,
@@ -123,7 +153,7 @@
     },
     {
       "name": "UrbanHome",
-      "count": 107,
+      "count": 108,
       "pages": 6,
       "note": "Seiten 1–6",
       "url": "https://www.urbanhome.ch/suchen/mieten/wohnen/zh/zuerich",
@@ -192,567 +222,10 @@
       "exclusive": 0
     },
     {
-      "name": "BG Denzlerstrasse",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
-      "url": "https://bdz.ch/vermietung/",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "BG Hagenbrünneli",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
-      "url": "https://hagenbruenneli.ch/freie-objekte/",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "BG Letten",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine auswertbare Zürcher Wohnung erkannt",
-      "url": "https://www.bgl-zuerich.ch/vermietungen",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "BG Kleeweid",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
-      "url": "https://www.kleeweid.ch/vermietung",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "BG Waidberg",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
-      "url": "https://bg-waidberg.ch/wohnen-und-leben/freie-wohnungen/",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "BG Milchbuck",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
-      "url": "https://www.milchbuck.ch/freie-wohnungen/",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "BG Sonnengarten",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
-      "url": "https://bg-sonnengarten.ch/freie-wohnungen",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "BG Freiblick",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine auswertbare Zürcher Wohnung erkannt",
-      "url": "https://www.freiblick.ch/de/portrait/vermietung",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "BSZ Schönau",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
-      "url": "https://www.bsz-schoenau.ch/vermietung/",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "BG Frohes Wohnen",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
-      "url": "https://www.bgwohnen.ch/freie-wohnungen/",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Bonlieu",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
-      "url": "https://www.bonlieu.ch/der-bonlieuwohnbereich.html",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "BG Brunnenhof",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine auswertbare Zürcher Wohnung erkannt",
-      "url": "https://www.bgbrunnenhof.ch/dienstleistungen/vermietung/",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Zum Korn",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine auswertbare Zürcher Wohnung erkannt",
-      "url": "https://www.zumkorn.ch/freie-objekte",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "BG Vrenelisgärtli",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
-      "url": "https://vrenelisgaertli.ch/freie-wohnungen",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "ABZ",
-      "count": 0,
-      "pages": 1,
-      "note": "Leere Angebotsliste",
-      "url": "https://www.abz.ch/wohnen/mieten/",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "FGZ",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine auswertbare Zürcher Wohnung erkannt",
-      "url": "https://fgzzh.ch/freie-objekte/",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Wogeno Zürich",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine auswertbare Zürcher Wohnung erkannt",
-      "url": "https://www.wogeno-zuerich.ch/genossenschaft/freie-wohnungen-und-objekte/",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Sunnige Hof",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine auswertbare Zürcher Wohnung erkannt",
-      "url": "https://sunnigehof.ch/siedlungen/freie-objekte/",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "BAGESTRA",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine auswertbare Zürcher Wohnung erkannt",
-      "url": "https://www.bagestra.ch/objekte/index.php",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "BG Oberstrass",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
-      "url": "https://www.bgoberstrass.ch/vermietung",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "BG Linth-Escher",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
-      "url": "https://www.linthescher.ch/vermietung/wohnungen",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Vitasana",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
-      "url": "https://www.vitasana.ch/wohnungen/",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "GB Selbsthilfe",
-      "count": 0,
-      "pages": 1,
-      "note": "Keine freien Wohnungen gemeldet",
-      "url": "https://gb-selbsthilfe.ch/siedlungen/mietobjekte/",
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Wohnschaft",
-      "count": 0,
-      "pages": 1,
-      "note": "Öffentliche Karten der Stadt Zürich",
-      "url": "https://wohnschaft.ch/stadt/zuerich",
-      "group": "Weitere Wohnungsangebote",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Genossenschaffen",
-      "count": 0,
-      "pages": 1,
-      "note": "Öffentliche Eckdaten · Direktlinks im Abo",
-      "url": "https://www.genossenschaffen.ch/wohnungen",
-      "group": "Weitere Wohnungsangebote",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Stiftung PWG",
-      "count": 0,
-      "pages": 1,
-      "note": "Wohnungen ohne Nebenobjekte",
-      "url": "https://www.pwg.ch/liegenschaften/zu-vermieten",
-      "group": "Weitere Wohnungsangebote",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Stadt Zürich",
-      "url": "https://www.stadt-zuerich.ch/de/lebenslagen/wohnen/freie-wohnungen.html",
-      "note": "Nächste Ausschreibung am 8. Januar 2027 · E-Vermietung leitet zur Anmeldung weiter",
-      "pages": 2,
-      "count": 0,
-      "group": "Weitere Wohnungsangebote",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Letzigarten",
-      "url": "https://letzigarten.ch/",
-      "count": 1,
-      "group": "Neubau",
-      "pages": 1,
-      "note": "Projektseite geprüft"
-    },
-    {
-      "name": "Altwiesen",
-      "url": "https://www.altwiesen-schwamendingen.ch/projekt/gebaeude",
-      "count": 4,
-      "group": "Neubau",
-      "pages": 1,
-      "note": "Projektseite geprüft"
-    },
-    {
-      "name": "FGZ Grossalbis",
-      "url": "https://fgzzh.ch/vermietung-grossalbis/",
-      "count": 1,
-      "group": "Neubau",
-      "pages": 1,
-      "note": "Projektseite geprüft"
-    },
-    {
-      "name": "ABZ Koch",
-      "url": "https://www.abz-koch.ch/vermietung/ablauf/",
-      "count": 1,
-      "group": "Neubau",
-      "pages": 1,
-      "note": "Projektseite geprüft"
-    },
-    {
-      "name": "Birch Seebach",
-      "url": "https://www.birch-seebach.ch/wohnen/projekt",
-      "count": 1,
-      "group": "Neubau",
-      "pages": 1,
-      "note": "Projektseite geprüft"
-    },
-    {
-      "name": "Erstbezug · Schwamendingen",
-      "url": "https://www.erstbezug.ch/immobilie/haus/mieten/zuerich/neubau-neubau-mietwohnungen-in-zuerich-schwamendingen/",
-      "count": 1,
-      "group": "Neubau",
-      "pages": 1,
-      "note": "Projektseite geprüft"
-    },
-    {
-      "name": "Erstbezug · Affoltern",
-      "url": "https://www.erstbezug.ch/immobilie/haus/mieten/zuerich/neubau-neubau-mietwohnungen-in-zuerich-affoltern/",
-      "count": 1,
-      "group": "Neubau",
-      "pages": 1,
-      "note": "Projektseite geprüft"
-    },
-    {
-      "name": "Wohnmaulwurf · Neubauprojekte",
-      "url": "https://www.wohnmaulwurf.ch/neubauprojekte",
-      "count": 5,
-      "group": "Neubau",
-      "pages": 1,
-      "note": "Projektseite geprüft"
-    },
-    {
-      "name": "Süd-Ost",
-      "url": "https://www.sued-ost.ch/siedlungen/freie-wohnungen",
-      "note": "Keine auswertbare Zürcher Wohnung erkannt",
-      "pages": 1,
-      "count": 0,
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "BG Alpenblick",
-      "url": "https://www.baugenossenschaft-alpenblick.ch/freiewohnungen",
-      "note": "Keine freien Wohnungen gemeldet",
-      "pages": 1,
-      "count": 0,
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Eigengrund",
-      "url": "https://www.eigengrund.ch/objekte-mieten",
-      "note": "Keine freien Wohnungen gemeldet",
-      "pages": 1,
-      "count": 0,
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "MBGZ",
-      "url": "https://www.mbgz.ch/vermietung/",
-      "note": "Vermietung über Flatfox",
-      "pages": 1,
-      "count": 0,
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Hofgarten",
-      "url": "https://www.geho.ch/vermietung/",
-      "note": "Digitale Warteliste · keine Inserate erkannt",
-      "pages": 1,
-      "count": 0,
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Bahoge",
-      "url": "https://bahoge.ch/vermietung/",
-      "note": "Unvollständig · HTTP 503",
-      "pages": 0,
-      "count": 0,
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Graphis",
-      "url": "https://www.graphis.ch/wohnungssuche/",
-      "note": "Eingebettet über ImmoScout24",
-      "pages": 1,
-      "count": 0,
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Mehr als wohnen",
-      "url": "https://www.mehralswohnen.ch/freie-objekte",
-      "note": "Verweis auf Homegate · keine direkten Treffer",
-      "pages": 1,
-      "count": 0,
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "BG Glattal",
-      "url": "https://www.bg-glattal.ch/vermietung",
-      "note": "Vermietung über Flatfox",
-      "pages": 1,
-      "count": 0,
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Schönheim",
-      "url": "https://schoenheim.ch/freie-wohnungen/",
-      "note": "Verweis auf Homegate · keine direkten Treffer",
-      "pages": 1,
-      "count": 0,
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Kraftwerk1",
-      "url": "https://kraftwerk1.ch/freie-objekte",
-      "note": "Wohnungen via Mitgliedernewsletter",
-      "pages": 1,
-      "count": 0,
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Rotach",
-      "url": "https://www.rotach.ch/portfolio/vermietung",
-      "note": "Keine freien Wohnungen gemeldet",
-      "pages": 1,
-      "count": 0,
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "GBMZ",
-      "url": "https://gbmz.ch/vermietungspraxis",
-      "note": "Anmeldung geschlossen",
-      "pages": 1,
-      "count": 0,
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "ASIG",
-      "url": "https://www.asig-wohnen.ch/",
-      "note": "Verweis auf Homegate · keine direkten Treffer",
-      "pages": 1,
-      "count": 0,
-      "group": "Genossenschaften",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Wincasa",
-      "url": "https://wincasa.ch/de-ch/mietinteressenten-innen/wohnen",
-      "note": "Eingebettet über Homegate",
-      "pages": 1,
-      "count": 0,
-      "group": "Verwaltungen",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Privera",
-      "url": "https://www.privera.ch/immobilienangebote/inserate",
-      "note": "Eingebettet über Homegate",
-      "pages": 1,
-      "count": 0,
-      "group": "Verwaltungen",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Apleona",
-      "url": "https://realestate-ch.apleona.com/angebot/mietangebote/",
-      "note": "Eingebettet über Homegate",
-      "pages": 1,
-      "count": 0,
-      "group": "Verwaltungen",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Livit",
-      "url": "https://www.livit.ch/de/search/residential",
-      "note": "Unvollständig · robots.txt",
-      "pages": 0,
-      "count": 0,
-      "group": "Verwaltungen",
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Tauschwohnung",
-      "url": "https://www.tauschwohnung.com/zuerich",
-      "note": "Stichprobe · 25 Inseratelinks",
-      "pages": 1,
-      "count": 0,
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Ron Orp",
-      "url": "https://ronorp.net/zurich/market/housing",
-      "note": "18 Inseratelinks · keine vollständigen passenden Angebote",
-      "pages": 1,
-      "count": 0,
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Tutti",
-      "url": "https://www.tutti.ch/de/q/immobilien-zuerich-wohnungen-mieten/Ak8CqcmVhbEVzdGF0ZZSSkqtsaXN0aW5nVHlwZalhcGFydG1lbnSSqXByaWNlVHlwZaRSRU5UwMCRk6hsb2NhdGlvbq9nZW8tY2l0eS16dXJpY2jA",
-      "note": "Stichprobe · 30 Inseratelinks · 3/5 Detailprüfungen",
-      "pages": 4,
-      "count": 2,
-      "hits": 0,
-      "exclusive": 0
-    },
-    {
-      "name": "Neubauprojekte.ch · Projektsuche",
-      "url": "https://www.neubauprojekte.ch/mieten/?alternate=true&exclusive=false&ignoreToplisting=false&mainCategory=apartment_and_house&numberOfRoomsFrom=5&numberOfRoomsTo=10&offerType=rent&orderBy=created&order=desc&page=1&priceFrom=0&priceTo=8000&radius=5&cities=Z%C3%BCrich&surfaceLivingFrom=0&surfaceLivingTo=300&type=all",
-      "count": 3,
-      "pages": 13,
-      "group": "Neubau",
-      "note": "13 Seiten · 5/5 Projektdetails geprüft"
-    },
-    {
-      "name": "Erstbezug · Projektsuche",
-      "url": "https://www.erstbezug.ch/suchen/?alternate=true&cities=Z%C3%BCrich&exclusive=false&ignoreToplisting=false&mainCategory=apartment_and_house&numberOfRoomsFrom=5&numberOfRoomsTo=10&offerType=rent&orderBy=created&order=desc&page=1&priceFrom=0&priceTo=8000&radius=5&surfaceLivingFrom=0&surfaceLivingTo=300&type=all",
-      "count": 0,
-      "pages": 11,
-      "group": "Neubau",
-      "note": "11 Seiten · 3/3 Projektdetails geprüft"
-    },
-    {
       "name": "Anibis",
-      "count": 3,
-      "pages": 4,
-      "note": "30 Inseratelinks · 3/4 Detailprüfungen",
+      "count": 0,
+      "pages": 0,
+      "note": "HTTP 403",
       "url": "https://www.anibis.ch/de/q/immobilien-zuerich-wohnungen-mieten/Ak8CqcmVhbEVzdGF0ZZSSkqtsaXN0aW5nVHlwZalhcGFydG1lbnSSqXByaWNlVHlwZaRSRU5UwMCRk6hsb2NhdGlvbq9nZW8tY2l0eS16dXJpY2jA",
       "overlap": 0,
       "hits": 0,
@@ -899,6 +372,46 @@
       "exclusive": 0
     },
     {
+      "name": "Wincasa",
+      "count": 0,
+      "pages": 1,
+      "note": "Eingebettet über Homegate",
+      "url": "https://wincasa.ch/de-ch/mietinteressenten-innen/wohnen",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Privera",
+      "count": 0,
+      "pages": 1,
+      "note": "Eingebettet über Homegate",
+      "url": "https://www.privera.ch/immobilienangebote/inserate",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Apleona",
+      "count": 0,
+      "pages": 1,
+      "note": "Eingebettet über Homegate",
+      "url": "https://realestate-ch.apleona.com/angebot/mietangebote/",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Livit",
+      "count": 0,
+      "pages": 0,
+      "note": "robots.txt",
+      "url": "https://www.livit.ch/de/search/residential",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
       "name": "BSH Höngg",
       "count": 0,
       "pages": 1,
@@ -1032,7 +545,7 @@
       "name": "BG Zurlinden",
       "count": 0,
       "pages": 1,
-      "note": "JavaScript erforderlich",
+      "note": "Verweis auf Homegate · keine direkten Treffer",
       "url": "https://www.bgzurlinden.ch/freie-mietobjekte",
       "group": "Genossenschaften",
       "hits": 0,
@@ -1131,8 +644,8 @@
     {
       "name": "GBZ 2",
       "count": 0,
-      "pages": 0,
-      "note": "HTTP 302",
+      "pages": 1,
+      "note": "Verweis auf Homegate · keine direkten Treffer",
       "url": "https://gbz2.ch/liegenschaften/vermietung/",
       "group": "Genossenschaften",
       "hits": 0,
@@ -1167,116 +680,499 @@
       "group": "Genossenschaften",
       "hits": 0,
       "exclusive": 0
+    },
+    {
+      "name": "Süd-Ost",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.sued-ost.ch/siedlungen/freie-wohnungen",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Alpenblick",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.baugenossenschaft-alpenblick.ch/freiewohnungen",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Eigengrund",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.eigengrund.ch/objekte-mieten",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "MBGZ",
+      "count": 0,
+      "pages": 1,
+      "note": "Vermietung über Flatfox",
+      "url": "https://www.mbgz.ch/vermietung/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Hofgarten",
+      "count": 0,
+      "pages": 1,
+      "note": "Digitale Warteliste · keine Inserate erkannt",
+      "url": "https://www.geho.ch/vermietung/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Bahoge",
+      "count": 0,
+      "pages": 1,
+      "note": "Verweis auf Homegate · keine direkten Treffer",
+      "url": "https://bahoge.ch/vermietung/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Graphis",
+      "count": 0,
+      "pages": 1,
+      "note": "Eingebettet über ImmoScout24",
+      "url": "https://www.graphis.ch/wohnungssuche/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Mehr als wohnen",
+      "count": 0,
+      "pages": 1,
+      "note": "Verweis auf Homegate · keine direkten Treffer",
+      "url": "https://www.mehralswohnen.ch/freie-objekte",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Glattal",
+      "count": 0,
+      "pages": 1,
+      "note": "Vermietung über Flatfox",
+      "url": "https://www.bg-glattal.ch/vermietung",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Schönheim",
+      "count": 0,
+      "pages": 1,
+      "note": "Verweis auf Homegate · keine direkten Treffer",
+      "url": "https://schoenheim.ch/freie-wohnungen/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Kraftwerk1",
+      "count": 0,
+      "pages": 1,
+      "note": "Wohnungen via Mitgliedernewsletter",
+      "url": "https://kraftwerk1.ch/freie-objekte",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Rotach",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.rotach.ch/portfolio/vermietung",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "GBMZ",
+      "count": 0,
+      "pages": 1,
+      "note": "Anmeldung geschlossen",
+      "url": "https://gbmz.ch/vermietungspraxis",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "ASIG",
+      "count": 0,
+      "pages": 1,
+      "note": "Verweis auf Homegate · keine direkten Treffer",
+      "url": "https://www.asig-wohnen.ch/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Denzlerstrasse",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://bdz.ch/vermietung/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Hagenbrünneli",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://hagenbruenneli.ch/freie-objekte/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Letten",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.bgl-zuerich.ch/vermietungen",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Kleeweid",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.kleeweid.ch/vermietung",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Waidberg",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://bg-waidberg.ch/wohnen-und-leben/freie-wohnungen/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Milchbuck",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.milchbuck.ch/freie-wohnungen/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Sonnengarten",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://bg-sonnengarten.ch/freie-wohnungen",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Freiblick",
+      "count": 0,
+      "pages": 1,
+      "note": "Warteliste oder Bewerbung direkt prüfen",
+      "url": "https://www.freiblick.ch/de/portrait/vermietung",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BSZ Schönau",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.bsz-schoenau.ch/vermietung/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Frohes Wohnen",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.bgwohnen.ch/freie-wohnungen/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Bonlieu",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.bonlieu.ch/der-bonlieuwohnbereich.html",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Brunnenhof",
+      "count": 0,
+      "pages": 1,
+      "note": "Eingebettet über Homegate · Unterseite nicht erreichbar",
+      "url": "https://www.bgbrunnenhof.ch/dienstleistungen/vermietung/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Zum Korn",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.zumkorn.ch/freie-objekte",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Vrenelisgärtli",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://vrenelisgaertli.ch/freie-wohnungen",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "ABZ",
+      "count": 0,
+      "pages": 1,
+      "note": "Bewerbung prüfen",
+      "url": "https://www.abz.ch/wohnen/mieten/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "FGZ",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://fgzzh.ch/freie-objekte/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Wogeno Zürich",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine auswertbare Zürcher Wohnung erkannt",
+      "url": "https://www.wogeno-zuerich.ch/genossenschaft/freie-wohnungen-und-objekte/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Sunnige Hof",
+      "count": 0,
+      "pages": 1,
+      "note": "Verweis auf Homegate · keine direkten Treffer",
+      "url": "https://sunnigehof.ch/siedlungen/freie-objekte/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BAGESTRA",
+      "count": 0,
+      "pages": 1,
+      "note": "Warteliste oder Bewerbung direkt prüfen",
+      "url": "https://www.bagestra.ch/objekte/index.php",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Oberstrass",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.bgoberstrass.ch/vermietung",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "BG Linth-Escher",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.linthescher.ch/vermietung/wohnungen",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Vitasana",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://www.vitasana.ch/wohnungen/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "GB Selbsthilfe",
+      "count": 0,
+      "pages": 1,
+      "note": "Keine freien Wohnungen gemeldet",
+      "url": "https://gb-selbsthilfe.ch/siedlungen/mietobjekte/",
+      "group": "Genossenschaften",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Wohnschaft",
+      "count": 0,
+      "pages": 1,
+      "note": "Öffentliche Karten der Stadt Zürich",
+      "url": "https://wohnschaft.ch/stadt/zuerich",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Genossenschaffen",
+      "count": 0,
+      "pages": 1,
+      "note": "Öffentliche Eckdaten · Direktlinks im Abo",
+      "url": "https://www.genossenschaffen.ch/wohnungen",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Stiftung PWG",
+      "count": 0,
+      "pages": 1,
+      "note": "Wohnungen ohne Nebenobjekte",
+      "url": "https://www.pwg.ch/liegenschaften/zu-vermieten",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Stadt Zürich",
+      "count": 0,
+      "pages": 0,
+      "note": "robots.txt",
+      "url": "https://www.stadt-zuerich.ch/de/lebenslagen/wohnen/freie-wohnungen.html",
+      "group": "Weitere Wohnungsangebote",
+      "hits": 0,
+      "exclusive": 0
+    },
+    {
+      "name": "Neubauprojekte.ch · Projektsuche",
+      "url": "https://www.neubauprojekte.ch/mieten/?alternate=true&exclusive=false&ignoreToplisting=false&mainCategory=apartment_and_house&numberOfRoomsFrom=5&numberOfRoomsTo=10&offerType=rent&orderBy=created&order=desc&page=1&priceFrom=0&priceTo=8000&radius=5&cities=Z%C3%BCrich&surfaceLivingFrom=0&surfaceLivingTo=300&type=all",
+      "count": 3,
+      "group": "Neubau",
+      "pages": 13,
+      "note": "13 Seiten · 5/5 Projektdetails geprüft"
+    },
+    {
+      "name": "Erstbezug · Projektsuche",
+      "url": "https://www.erstbezug.ch/suchen/?alternate=true&cities=Z%C3%BCrich&exclusive=false&ignoreToplisting=false&mainCategory=apartment_and_house&numberOfRoomsFrom=5&numberOfRoomsTo=10&offerType=rent&orderBy=created&order=desc&page=1&priceFrom=0&priceTo=8000&radius=5&surfaceLivingFrom=0&surfaceLivingTo=300&type=all",
+      "count": 0,
+      "group": "Neubau",
+      "pages": 11,
+      "note": "11 Seiten · 3/3 Projektdetails geprüft"
+    },
+    {
+      "name": "Letzigarten",
+      "url": "https://letzigarten.ch/",
+      "count": 1,
+      "group": "Neubau",
+      "pages": 1,
+      "note": "Projektseite geprüft"
+    },
+    {
+      "name": "Altwiesen",
+      "url": "https://www.altwiesen-schwamendingen.ch/projekt/gebaeude",
+      "count": 4,
+      "group": "Neubau",
+      "pages": 1,
+      "note": "Projektseite geprüft"
+    },
+    {
+      "name": "FGZ Grossalbis",
+      "url": "https://fgzzh.ch/vermietung-grossalbis/",
+      "count": 1,
+      "group": "Neubau",
+      "pages": 2,
+      "note": "Projektseite geprüft · 1/1 PDF lesbar"
+    },
+    {
+      "name": "ABZ Koch",
+      "url": "https://www.abz-koch.ch/vermietung/ablauf/",
+      "count": 1,
+      "group": "Neubau",
+      "pages": 1,
+      "note": "Projektseite geprüft"
+    },
+    {
+      "name": "Birch Seebach",
+      "url": "https://www.birch-seebach.ch/wohnen/projekt",
+      "count": 1,
+      "group": "Neubau",
+      "pages": 1,
+      "note": "Projektseite geprüft"
+    },
+    {
+      "name": "Erstbezug · Schwamendingen",
+      "url": "https://www.erstbezug.ch/immobilie/haus/mieten/zuerich/neubau-neubau-mietwohnungen-in-zuerich-schwamendingen/",
+      "count": 1,
+      "group": "Neubau",
+      "pages": 1,
+      "note": "Projektseite geprüft"
+    },
+    {
+      "name": "Erstbezug · Affoltern",
+      "url": "https://www.erstbezug.ch/immobilie/haus/mieten/zuerich/neubau-neubau-mietwohnungen-in-zuerich-affoltern/",
+      "count": 1,
+      "group": "Neubau",
+      "pages": 1,
+      "note": "Projektseite geprüft"
+    },
+    {
+      "name": "Wohnmaulwurf · Neubauprojekte",
+      "url": "https://www.wohnmaulwurf.ch/neubauprojekte",
+      "count": 5,
+      "group": "Neubau",
+      "pages": 1,
+      "note": "Projektseite geprüft"
     }
   ],
   "items": [
-    {
-      "url": "https://www.immoscout24.ch/mieten/4003717514",
-      "source": "ImmoScout24",
-      "providers": [
-        "ImmoScout24"
-      ],
-      "address": "Hagenholzstrasse 86, 8050 Zürich",
-      "rooms": 5.5,
-      "area": 133.0,
-      "price": 3503,
-      "note": "",
-      "leaseUnchecked": false,
-      "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-27T18:39:46+00:00",
-      "point": {
-        "lat": 47.414009,
-        "lon": 8.557575,
-        "kind": "address"
-      },
-      "kreis": 11,
-      "quartier": "Seebach",
-      "moveIn": "2027-02-01",
-      "flatId": "0b3172c02579031f2583d3b4"
-    },
-    {
-      "url": "https://www.homegate.ch/mieten/4003717514",
-      "source": "Home",
-      "providers": [
-        "Homegate",
-        "Home"
-      ],
-      "address": "Hagenholzstrasse 86",
-      "rooms": 5.5,
-      "area": 133.0,
-      "price": 3503,
-      "note": "Brutto prüfen",
-      "leaseUnchecked": false,
-      "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
-      "point": {
-        "lat": 47.414009,
-        "lon": 8.557575,
-        "kind": "address"
-      },
-      "kreis": 11,
-      "quartier": "Seebach",
-      "pictureCheck": {
-        "ab1f58cacda59754dd2a": [],
-        "65b4212c9e6ac19ad10d": []
-      },
-      "flatId": "0b3172c02579031f2583d3b4"
-    },
-    {
-      "url": "https://flatfox.ch/en/flat/8055-zurich/85946580/",
-      "source": "Flatfox",
-      "providers": [
-        "Flatfox"
-      ],
-      "address": "8055 Zürich",
-      "rooms": 5.5,
-      "area": 175.0,
-      "price": 3738,
-      "note": "Bedingungen prüfen",
-      "leaseUnchecked": false,
-      "first": "2026-12-28T18:41:31+00:00",
-      "seen": "2026-12-28T18:41:31+00:00",
-      "point": {
-        "lat": 47.364178,
-        "lon": 8.490266,
-        "kind": "zipcode"
-      },
-      "kreis": 9,
-      "quartier": "Albisrieden",
-      "moveIn": "sofort",
-      "published": "2026-04-11",
-      "swap": true,
-      "flatId": "196d22dff9111dbcc37b1b7e"
-    },
-    {
-      "url": "https://flatfox.ch/en/flat/8046-zurich/86057510/",
-      "source": "Flatfox",
-      "providers": [
-        "Flatfox"
-      ],
-      "address": "8046 Zürich",
-      "rooms": 5.5,
-      "area": 124.0,
-      "price": 3900,
-      "note": "Bedingungen prüfen",
-      "leaseUnchecked": false,
-      "first": "2026-12-29T06:47:41+00:00",
-      "seen": "2026-12-29T06:47:41+00:00",
-      "point": {
-        "lat": 47.419609,
-        "lon": 8.508303,
-        "kind": "zipcode"
-      },
-      "kreis": 11,
-      "quartier": "Affoltern",
-      "moveIn": "sofort",
-      "published": "2026-05-24",
-      "swap": true,
-      "swapWanted": [
-        "ab 3 Zi."
-      ],
-      "flatId": "536052bd369e0bae3804747d"
-    },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564961",
       "source": "Comparis",
@@ -1308,6 +1204,37 @@
       "flatId": "116e3e9aad299fea4b03ede6"
     },
     {
+      "url": "https://flatfox.ch/en/flat/8004-zurich/86419439/",
+      "source": "Flatfox",
+      "providers": [
+        "Flatfox"
+      ],
+      "address": "8004 Zürich",
+      "rooms": 5.5,
+      "area": 120.0,
+      "price": 3400,
+      "note": "Bedingungen prüfen",
+      "leaseUnchecked": false,
+      "first": "2026-12-26T12:41:49+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "point": {
+        "lat": 47.378006,
+        "lon": 8.52337,
+        "kind": "zipcode"
+      },
+      "kreis": 4,
+      "quartier": "Langstrasse",
+      "moveIn": "sofort",
+      "published": "2026-10-05",
+      "swap": true,
+      "swapWanted": [
+        "3–5 Zi.",
+        "mind. CHF 1’000 günstiger",
+        "Kreis 4"
+      ],
+      "flatId": "116e3e9aad299fea4b03ede6"
+    },
+    {
       "url": "https://flatfox.ch/en/flat/regulastrasse-21b-8046-zurich/86661661/",
       "source": "Flatfox",
       "providers": [
@@ -1320,7 +1247,7 @@
       "note": "",
       "leaseUnchecked": false,
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.415367,
         "lon": 8.511477,
@@ -1346,7 +1273,7 @@
       "note": "Brutto prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.415367,
         "lon": 8.511477,
@@ -1357,9 +1284,43 @@
       "netRent": 3600.0,
       "pictureCheck": {
         "7616b143acf4b73c7005": [],
-        "c7437a62a584854a67cd": []
+        "c7437a62a584854a67cd": [],
+        "cf55c38a892ad3f0a7f1": [],
+        "a178216df360ce390f5b": [],
+        "7ef56c0ef7f45249273f": [],
+        "ef3e2a05d97001f09f8e": [],
+        "9c7a1ac9cf3b9c867ec3": [],
+        "1758c79185ba0efc2355": [],
+        "2146c4bd5f1be7bce0bd": [],
+        "f591e12afbb06ecb09d1": [],
+        "4e1fcacbfc7406ae8d71": []
       },
       "flatId": "040dafed4bab3e85a233fe48"
+    },
+    {
+      "url": "https://flatfox.ch/en/flat/hagenholzstrasse-86-8050-zurich/86650831/",
+      "source": "Flatfox",
+      "providers": [
+        "Flatfox"
+      ],
+      "address": "Hagenholzstrasse 86, 8050 Zürich",
+      "rooms": 5.0,
+      "area": 125.0,
+      "price": 3503,
+      "note": "",
+      "leaseUnchecked": false,
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "point": {
+        "lat": 47.414009,
+        "lon": 8.557575,
+        "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "moveIn": "nach Vereinbarung",
+      "published": "2026-12-22",
+      "flatId": "25a85c013f6c21b20914e501"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003717749",
@@ -1375,7 +1336,7 @@
       "note": "Brutto prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.414009,
         "lon": 8.557575,
@@ -1385,7 +1346,16 @@
       "quartier": "Seebach",
       "pictureCheck": {
         "e42adfef6c74a2c0523b": [],
-        "6b293cb154c7ca4e39d9": []
+        "6b293cb154c7ca4e39d9": [],
+        "a4b36b6e5f732724dceb": [],
+        "dda25926d856de6411b3": [],
+        "951afa386134838260b7": [],
+        "eb01b674e12b0bc0d575": [],
+        "519c3f523ec5534c0131": [],
+        "f6348b848f300f757770": [],
+        "a9476cc2a426e775435f": [],
+        "22db8864d1248fb81754": [],
+        "11044a4e99fa3b901c9a": []
       },
       "flatId": "25a85c013f6c21b20914e501"
     },
@@ -1402,7 +1372,7 @@
       "note": "",
       "leaseUnchecked": false,
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.414009,
         "lon": 8.557575,
@@ -1425,7 +1395,7 @@
       "note": "Brutto prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.414009,
         "lon": 8.557575,
@@ -1435,6 +1405,31 @@
       "quartier": "Seebach",
       "portalSeen": "2026-12-22",
       "flatId": "25a85c013f6c21b20914e501"
+    },
+    {
+      "url": "https://flatfox.ch/en/flat/hagenholzstr-94-8050-zurich/86621709/",
+      "source": "Flatfox",
+      "providers": [
+        "Flatfox"
+      ],
+      "address": "Hagenholzstr. 94, 8050 Zürich",
+      "rooms": 5.5,
+      "area": 148.0,
+      "price": 3700,
+      "note": "",
+      "leaseUnchecked": false,
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "point": {
+        "lat": 47.413567,
+        "lon": 8.558337,
+        "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "moveIn": "nach Vereinbarung",
+      "published": "2026-12-09",
+      "flatId": "0243d5d6c8782c5eb8adb472"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003690387",
@@ -1450,7 +1445,7 @@
       "note": "Brutto prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.413567,
         "lon": 8.558337,
@@ -1461,7 +1456,14 @@
       "netRent": 3390.0,
       "pictureCheck": {
         "87b8b86c22941290663c": [],
-        "1e2e3dc6bac0422d8206": []
+        "1e2e3dc6bac0422d8206": [],
+        "7593d7fd85b6e4cb6898": [],
+        "233a22cd70ef9283d45d": [],
+        "b6457b53dea68f654e1f": [],
+        "957e706d7f40892fb408": [],
+        "5d6ebb1ac8f545585464": [],
+        "4525f097739871b48857": [],
+        "ada39f93d65883b6a35d": []
       },
       "flatId": "0243d5d6c8782c5eb8adb472"
     },
@@ -1478,7 +1480,7 @@
       "note": "",
       "leaseUnchecked": false,
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.413567,
         "lon": 8.558337,
@@ -1502,7 +1504,7 @@
       "note": "Brutto prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.413567,
         "lon": 8.558337,
@@ -1512,6 +1514,31 @@
       "quartier": "Seebach",
       "portalSeen": "2026-12-10",
       "flatId": "0243d5d6c8782c5eb8adb472"
+    },
+    {
+      "url": "https://flatfox.ch/en/flat/militarstr-105-8004-zurich/86586698/",
+      "source": "Flatfox",
+      "providers": [
+        "Flatfox"
+      ],
+      "address": "Militärstr. 105, 8004 Zürich",
+      "rooms": 5.5,
+      "area": 122.0,
+      "price": 3600,
+      "note": "",
+      "leaseUnchecked": false,
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "point": {
+        "lat": 47.378925,
+        "lon": 8.528816,
+        "kind": "address"
+      },
+      "kreis": 4,
+      "quartier": "Langstrasse",
+      "moveIn": "2027-01-16",
+      "published": "2026-11-27",
+      "flatId": "0792d574413f5efc00f3ce33"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003660179",
@@ -1527,7 +1554,7 @@
       "note": "Brutto prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.378925,
         "lon": 8.528816,
@@ -1538,7 +1565,15 @@
       "netRent": 3310.0,
       "pictureCheck": {
         "6f02c11ba8344adf258b": [],
-        "4852b3a9bba2f69530e0": []
+        "4852b3a9bba2f69530e0": [],
+        "f50d2961e7d26fa60671": [],
+        "6a0fdc76d3d9168c737a": [],
+        "7f19e53a150888c989e8": [],
+        "5bdd3f98ef126ac79707": [],
+        "69d9b57609171e9d9ce8": [],
+        "28f2fec562bfa86aba8b": [],
+        "03829b73d0a9fb84b8d7": [],
+        "592a8554f60e5dd24f8c": []
       },
       "flatId": "0792d574413f5efc00f3ce33"
     },
@@ -1555,7 +1590,7 @@
       "note": "",
       "leaseUnchecked": false,
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.378925,
         "lon": 8.528816,
@@ -1580,7 +1615,7 @@
       "note": "Brutto prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.378925,
         "lon": 8.528816,
@@ -1604,7 +1639,7 @@
       "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
       "leaseUnchecked": false,
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.378925,
         "lon": 8.528816,
@@ -1615,32 +1650,55 @@
       "flatId": "0792d574413f5efc00f3ce33"
     },
     {
-      "url": "https://www.homegate.ch/mieten/4003637687",
-      "source": "Home",
+      "url": "https://flatfox.ch/en/flat/8050-zurich/86552527/",
+      "source": "Flatfox",
       "providers": [
-        "Homegate",
-        "Home"
+        "Flatfox"
       ],
-      "address": "Hagenholzstrasse 94",
+      "address": "8050 Zürich",
       "rooms": 5.5,
       "area": 143.0,
-      "price": 3507,
-      "note": "Brutto prüfen",
+      "price": 3700,
+      "note": "",
       "leaseUnchecked": false,
-      "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "first": "2026-12-29T18:44:47+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
-        "lat": 47.413567,
-        "lon": 8.558337,
-        "kind": "address"
+        "lat": 47.41193,
+        "lon": 8.5508,
+        "kind": "zipcode"
       },
       "kreis": 11,
-      "quartier": "Seebach",
-      "pictureCheck": {
-        "0483876fe810006180f9": [],
-        "ed127ab7b8321ef23346": []
+      "quartier": "Oerlikon",
+      "moveIn": "nach Vereinbarung",
+      "published": "2026-11-17",
+      "flatId": "52287146428678ac819a8f88"
+    },
+    {
+      "url": "https://flatfox.ch/en/flat/rautihalde-28-8048-zurich/86521639/",
+      "source": "Flatfox",
+      "providers": [
+        "Flatfox",
+        "H&B Real Estate"
+      ],
+      "address": "Rautihalde 28, 8048 Zürich",
+      "rooms": 5.5,
+      "area": 142.0,
+      "price": 3490,
+      "note": "",
+      "leaseUnchecked": false,
+      "first": "2026-12-26T06:45:27+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "point": {
+        "lat": 47.386993,
+        "lon": 8.473866,
+        "kind": "address"
       },
-      "flatId": "1adf81a8d575618d65840228"
+      "kreis": 9,
+      "quartier": "Altstetten",
+      "moveIn": "2027-02-01",
+      "published": "2026-11-06",
+      "flatId": "2ffa885b7634e6fb08eb5534"
     },
     {
       "url": "https://www.homegate.ch/mieten/4003609473",
@@ -1656,7 +1714,7 @@
       "note": "Brutto prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.386993,
         "lon": 8.473866,
@@ -1668,7 +1726,13 @@
       "moveIn": "2027-02-01",
       "pictureCheck": {
         "82cb3046b3c78d40c093": [],
-        "a0c80d8407c44d9cf291": []
+        "a0c80d8407c44d9cf291": [],
+        "f0e3d13e3b1eb7ee172c": [],
+        "4e901d2e2efb0ffc0749": [],
+        "f3748162319b354f6848": [],
+        "189379aec8ebb6002bd6": [],
+        "bad205b4bc0bcc392f14": [],
+        "1d8f64b51f533bcd1757": []
       },
       "flatId": "2ffa885b7634e6fb08eb5534"
     },
@@ -1685,7 +1749,7 @@
       "note": "",
       "leaseUnchecked": false,
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.386993,
         "lon": 8.473866,
@@ -1701,7 +1765,8 @@
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38392074",
       "source": "Comparis",
       "providers": [
-        "Comparis"
+        "Comparis",
+        "H&B Real Estate"
       ],
       "address": "Rautihalde 28, 8048 Zürich",
       "rooms": 5.5,
@@ -1710,7 +1775,7 @@
       "note": "Brutto prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.386993,
         "lon": 8.473866,
@@ -1721,6 +1786,39 @@
       "moveIn": "2027-02-01",
       "portalSeen": "2026-11-07",
       "flatId": "2ffa885b7634e6fb08eb5534"
+    },
+    {
+      "url": "https://flatfox.ch/en/flat/8049-zurich/86505022/",
+      "source": "Flatfox",
+      "providers": [
+        "Flatfox"
+      ],
+      "address": "8049 Zürich",
+      "rooms": 5.5,
+      "area": 155.0,
+      "price": 3896,
+      "note": "Bedingungen prüfen",
+      "leaseUnchecked": false,
+      "first": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "point": {
+        "lat": 47.408718,
+        "lon": 8.50045,
+        "kind": "zipcode"
+      },
+      "kreis": 10,
+      "quartier": "Höngg",
+      "moveIn": "sofort",
+      "published": "2026-11-01",
+      "swap": true,
+      "swapWanted": [
+        "3.5 oder grosse 2.5 Zi.",
+        "ab 80 m²",
+        "bis ca. CHF 3’300",
+        "bevorzugt Kreis 2 (Enge)/3/4/5/6/7/8 (Nähe Kreuzplatz) · Wipkingen",
+        "grosser Balkon oder Terrasse"
+      ],
+      "flatId": "2d983431ed1dc8d8f80227a3"
     },
     {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564838",
@@ -1735,7 +1833,7 @@
       "note": "Brutto prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.408718,
         "lon": 8.50045,
@@ -1755,6 +1853,64 @@
       "flatId": "2d983431ed1dc8d8f80227a3"
     },
     {
+      "url": "https://www.tauschwohnung.com/expose/485850",
+      "source": "Tauschwohnung",
+      "providers": [
+        "Tauschwohnung"
+      ],
+      "address": "Zürich, Kreis 10",
+      "rooms": 5.5,
+      "area": 155.0,
+      "price": 3896,
+      "note": "",
+      "leaseUnchecked": false,
+      "first": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "kreis": 10,
+      "netRent": 3466,
+      "swap": true,
+      "swapWanted": [
+        "3.5 oder grosse 2.5 Zi.",
+        "ab 80 m²",
+        "bis ca. CHF 3’300",
+        "bevorzugt Kreis 2 (Enge)/3/4/5/6/7/8 (Nähe Kreuzplatz) · Wipkingen",
+        "grosser Balkon oder Terrasse"
+      ],
+      "flatId": "2d983431ed1dc8d8f80227a3"
+    },
+    {
+      "url": "https://flatfox.ch/en/flat/8038-zurich/86418756/",
+      "source": "Flatfox",
+      "providers": [
+        "Flatfox"
+      ],
+      "address": "8038 Zürich",
+      "rooms": 5.5,
+      "area": 160.0,
+      "price": 3950,
+      "note": "Bedingungen prüfen",
+      "leaseUnchecked": false,
+      "first": "2026-12-26T12:41:49+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "point": {
+        "lat": 47.340488,
+        "lon": 8.53752,
+        "kind": "zipcode"
+      },
+      "kreis": 2,
+      "quartier": "Wollishofen",
+      "moveIn": "sofort",
+      "published": "2026-10-04",
+      "swap": true,
+      "swapWanted": [
+        "ab 3 Zi.",
+        "bis CHF 4’000",
+        "bevorzugt Kreis 3/4/6/7",
+        "Haustiere erlaubt"
+      ],
+      "flatId": "a17434ea2d1ecad0f400eddf"
+    },
+    {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38564966",
       "source": "Comparis",
       "providers": [
@@ -1767,7 +1923,7 @@
       "note": "Brutto prüfen, Bedingungen prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-26T12:41:49+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.340488,
         "lon": 8.53752,
@@ -1786,6 +1942,62 @@
       "flatId": "a17434ea2d1ecad0f400eddf"
     },
     {
+      "url": "https://www.tauschwohnung.com/expose/492256",
+      "source": "Tauschwohnung",
+      "providers": [
+        "Tauschwohnung"
+      ],
+      "address": "Zürich, Kreis 2",
+      "rooms": 5.5,
+      "area": 160.0,
+      "price": 3950,
+      "note": "",
+      "leaseUnchecked": false,
+      "first": "2026-12-26T12:41:49+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "kreis": 2,
+      "netRent": 3300,
+      "swap": true,
+      "swapWanted": [
+        "ab 3 Zi.",
+        "bis CHF 4’000",
+        "bevorzugt Kreis 3/4/6/7",
+        "Haustiere erlaubt"
+      ],
+      "flatId": "a17434ea2d1ecad0f400eddf"
+    },
+    {
+      "url": "https://flatfox.ch/en/flat/8003-zurich/86374518/",
+      "source": "Flatfox",
+      "providers": [
+        "Flatfox"
+      ],
+      "address": "8003 Zürich",
+      "rooms": 5.0,
+      "area": 155.0,
+      "price": 3400,
+      "note": "Bedingungen prüfen",
+      "leaseUnchecked": false,
+      "first": "2026-12-28T18:41:31+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "point": {
+        "lat": 47.372574,
+        "lon": 8.516149,
+        "kind": "zipcode"
+      },
+      "kreis": 3,
+      "quartier": "Sihlfeld",
+      "moveIn": "sofort",
+      "published": "2026-09-18",
+      "swap": true,
+      "swapWanted": [
+        "ab 4.5 Zi.",
+        "ab 110 m²",
+        "bevorzugt Kreis 1/2/3 · Altstetten"
+      ],
+      "flatId": "3e68f9060d72d79c14541deb"
+    },
+    {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38565046",
       "source": "Comparis",
       "providers": [
@@ -1798,7 +2010,7 @@
       "note": "Brutto prüfen, Bedingungen prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-28T18:41:31+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.372574,
         "lon": 8.516149,
@@ -1816,6 +2028,59 @@
       "flatId": "3e68f9060d72d79c14541deb"
     },
     {
+      "url": "https://www.tauschwohnung.com/expose/486196",
+      "source": "Tauschwohnung",
+      "providers": [
+        "Tauschwohnung"
+      ],
+      "address": "Zürich, Kreis 3",
+      "rooms": 5.0,
+      "area": 155.0,
+      "price": 3400,
+      "note": "",
+      "leaseUnchecked": false,
+      "first": "2026-12-28T18:41:31+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "kreis": 3,
+      "netRent": 3200,
+      "swap": true,
+      "swapWanted": [
+        "ab 4.5 Zi.",
+        "ab 110 m²",
+        "bevorzugt Kreis 1/2/3 · Altstetten"
+      ],
+      "flatId": "3e68f9060d72d79c14541deb"
+    },
+    {
+      "url": "https://flatfox.ch/en/flat/8049-zurich/86360038/",
+      "source": "Flatfox",
+      "providers": [
+        "Flatfox"
+      ],
+      "address": "8049 Zürich",
+      "rooms": 5.5,
+      "area": 145.0,
+      "price": 3800,
+      "note": "Bedingungen prüfen",
+      "leaseUnchecked": false,
+      "first": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "point": {
+        "lat": 47.408718,
+        "lon": 8.50045,
+        "kind": "zipcode"
+      },
+      "kreis": 10,
+      "quartier": "Höngg",
+      "moveIn": "sofort",
+      "published": "2026-09-13",
+      "swap": true,
+      "swapWanted": [
+        "Höngg"
+      ],
+      "flatId": "09f06964527ff2b44bb94980"
+    },
+    {
       "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38565059",
       "source": "Comparis",
       "providers": [
@@ -1825,10 +2090,10 @@
       "rooms": 5.5,
       "area": 145.0,
       "price": 3800,
-      "note": "",
+      "note": "Brutto prüfen",
       "leaseUnchecked": false,
       "first": "2026-12-29T12:44:34+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.408718,
         "lon": 8.50045,
@@ -1836,8 +2101,16 @@
       },
       "kreis": 10,
       "quartier": "Höngg",
+      "netRent": 3500,
+      "moveIn": "sofort",
       "portalSeen": "2026-09-13",
-      "flatId": "09f06964527ff2b44bb94980",
+      "swap": true,
+      "swapWanted": [
+        "ab 4 Zi.",
+        "ab 80 m²",
+        "bis CHF 2’400",
+        "Höngg"
+      ],
       "pictureCheck": {
         "b50a282e3e02eedc98bc": [
           "swap",
@@ -1852,15 +2125,350 @@
           "swapConfirmed"
         ]
       },
+      "flatId": "09f06964527ff2b44bb94980"
+    },
+    {
+      "url": "https://www.tauschwohnung.com/expose/484314",
+      "source": "Tauschwohnung",
+      "providers": [
+        "Tauschwohnung"
+      ],
+      "address": "Zürich, Kreis 10",
+      "rooms": 5.5,
+      "area": 145.0,
+      "price": 3800,
+      "note": "",
+      "leaseUnchecked": false,
+      "first": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "kreis": 10,
+      "netRent": 3500,
       "swap": true,
       "swapWanted": [
+        "Zürich",
         "ab 4 Zi.",
         "ab 80 m²",
-        "bis CHF 2’400",
-        "Höngg"
+        "bis CHF 2'400"
       ],
+      "flatId": "09f06964527ff2b44bb94980"
+    },
+    {
+      "url": "https://flatfox.ch/en/flat/8046-zurich/86057510/",
+      "source": "Flatfox",
+      "providers": [
+        "Flatfox"
+      ],
+      "address": "8046 Zürich",
+      "rooms": 5.5,
+      "area": 124.0,
+      "price": 3900,
+      "note": "Bedingungen prüfen",
+      "leaseUnchecked": false,
+      "first": "2026-12-29T06:47:41+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "point": {
+        "lat": 47.419609,
+        "lon": 8.508303,
+        "kind": "zipcode"
+      },
+      "kreis": 11,
+      "quartier": "Affoltern",
       "moveIn": "sofort",
-      "netRent": 3500
+      "published": "2026-05-24",
+      "swap": true,
+      "swapWanted": [
+        "ab 3 Zi."
+      ],
+      "flatId": "536052bd369e0bae3804747d"
+    },
+    {
+      "url": "https://www.tauschwohnung.com/expose/450022",
+      "source": "Tauschwohnung",
+      "providers": [
+        "Tauschwohnung"
+      ],
+      "address": "Zürich, Kreis 11",
+      "rooms": 5.5,
+      "area": 124.0,
+      "price": 3900,
+      "note": "",
+      "leaseUnchecked": false,
+      "first": "2026-12-29T06:47:41+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "kreis": 11,
+      "netRent": 3480,
+      "swap": true,
+      "swapWanted": [
+        "ab 3 Zi."
+      ],
+      "flatId": "536052bd369e0bae3804747d"
+    },
+    {
+      "url": "https://flatfox.ch/en/flat/8055-zurich/85946580/",
+      "source": "Flatfox",
+      "providers": [
+        "Flatfox"
+      ],
+      "address": "8055 Zürich",
+      "rooms": 5.5,
+      "area": 175.0,
+      "price": 3738,
+      "note": "Bedingungen prüfen",
+      "leaseUnchecked": false,
+      "first": "2026-12-28T18:41:31+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "point": {
+        "lat": 47.364178,
+        "lon": 8.490266,
+        "kind": "zipcode"
+      },
+      "kreis": 9,
+      "quartier": "Albisrieden",
+      "moveIn": "sofort",
+      "published": "2026-04-11",
+      "swap": true,
+      "flatId": "196d22dff9111dbcc37b1b7e"
+    },
+    {
+      "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38565217",
+      "source": "Comparis",
+      "providers": [
+        "Comparis"
+      ],
+      "address": "8055 Zürich",
+      "rooms": 5.5,
+      "area": 175.0,
+      "price": 3738,
+      "note": "Brutto prüfen, Bedingungen prüfen",
+      "leaseUnchecked": false,
+      "first": "2026-12-28T18:41:31+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "point": {
+        "lat": 47.364178,
+        "lon": 8.490266,
+        "kind": "zipcode"
+      },
+      "kreis": 9,
+      "quartier": "Albisrieden",
+      "portalSeen": "2026-04-11",
+      "swap": true,
+      "flatId": "196d22dff9111dbcc37b1b7e"
+    },
+    {
+      "url": "https://flatfox.ch/en/flat/8032-zurich/85765152/",
+      "source": "Flatfox",
+      "providers": [
+        "Flatfox"
+      ],
+      "address": "8032 Zürich",
+      "rooms": 5.0,
+      "area": 160.0,
+      "price": 3550,
+      "note": "Bedingungen prüfen",
+      "leaseUnchecked": false,
+      "first": "2026-12-29T18:44:47+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "point": {
+        "lat": 47.366711,
+        "lon": 8.564458,
+        "kind": "zipcode"
+      },
+      "kreis": 7,
+      "quartier": "Hottingen",
+      "moveIn": "sofort",
+      "published": "2026-02-08",
+      "swap": true,
+      "flatId": "1068c5b048ebd0e80a02e4c1"
+    },
+    {
+      "url": "https://www.comparis.ch/immobilien/marktplatz/details/show/38565296",
+      "source": "Comparis",
+      "providers": [
+        "Comparis"
+      ],
+      "address": "8032 Zürich",
+      "rooms": 5.0,
+      "area": 160.0,
+      "price": 3550,
+      "note": "Brutto prüfen",
+      "leaseUnchecked": false,
+      "first": "2026-12-29T18:44:47+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "point": {
+        "lat": 47.366711,
+        "lon": 8.564458,
+        "kind": "zipcode"
+      },
+      "kreis": 7,
+      "quartier": "Hottingen",
+      "portalSeen": "2026-02-08",
+      "swap": true,
+      "flatId": "1068c5b048ebd0e80a02e4c1"
+    },
+    {
+      "url": "https://www.tauschwohnung.com/expose/182134",
+      "source": "Tauschwohnung",
+      "providers": [
+        "Tauschwohnung"
+      ],
+      "address": "Zürich, Kreis 7",
+      "rooms": 5.0,
+      "area": 160.0,
+      "price": 3550,
+      "note": "",
+      "leaseUnchecked": false,
+      "first": "2026-12-29T18:44:47+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "kreis": 7,
+      "netRent": 2950,
+      "swap": true,
+      "swapWanted": [
+        "Zürich +8",
+        "ab 3 Zi.",
+        "ab 90 m²",
+        "bis CHF 2'600"
+      ],
+      "flatId": "1068c5b048ebd0e80a02e4c1"
+    },
+    {
+      "url": "https://flatfox.ch/en/flat/8050-zurich/85721849/",
+      "source": "Flatfox",
+      "providers": [
+        "Flatfox"
+      ],
+      "address": "8050 Zürich",
+      "rooms": 5.5,
+      "area": 160.0,
+      "price": 3160,
+      "note": "Bedingungen prüfen",
+      "leaseUnchecked": false,
+      "first": "2026-12-29T18:44:47+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "point": {
+        "lat": 47.41193,
+        "lon": 8.5508,
+        "kind": "zipcode"
+      },
+      "kreis": 11,
+      "quartier": "Oerlikon",
+      "moveIn": "sofort",
+      "published": "2026-01-26",
+      "swap": true,
+      "flatId": "1843db59fa44c3fbcf83c06d"
+    },
+    {
+      "url": "https://www.homegate.ch/mieten/4003717514",
+      "source": "Home",
+      "providers": [
+        "Homegate",
+        "Home"
+      ],
+      "address": "Hagenholzstrasse 86",
+      "rooms": 5.5,
+      "area": 133.0,
+      "price": 3503,
+      "note": "Brutto prüfen",
+      "leaseUnchecked": false,
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "point": {
+        "lat": 47.414009,
+        "lon": 8.557575,
+        "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "pictureCheck": {
+        "ab1f58cacda59754dd2a": [],
+        "65b4212c9e6ac19ad10d": [],
+        "5544ad096159a0edad24": [],
+        "b7f027e709faaebd913f": [],
+        "060224f73a31ff72004b": [],
+        "52f09b4c1e673780ff10": []
+      },
+      "flatId": "0b3172c02579031f2583d3b4"
+    },
+    {
+      "url": "https://www.homegate.ch/mieten/4003637687",
+      "source": "Home",
+      "providers": [
+        "Homegate",
+        "Home"
+      ],
+      "address": "Hagenholzstrasse 94",
+      "rooms": 5.5,
+      "area": 143.0,
+      "price": 3507,
+      "note": "Brutto prüfen",
+      "leaseUnchecked": false,
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "point": {
+        "lat": 47.413567,
+        "lon": 8.558337,
+        "kind": "address"
+      },
+      "kreis": 11,
+      "quartier": "Seebach",
+      "pictureCheck": {
+        "0483876fe810006180f9": [],
+        "ed127ab7b8321ef23346": [],
+        "f177b4075389ff2b7701": [],
+        "94fd5ba36e3f31429bcf": [],
+        "dd3ad08157b9f88ef1f8": [],
+        "6625bfb56195184b4a0e": []
+      },
+      "flatId": "1adf81a8d575618d65840228"
+    },
+    {
+      "url": "https://www.tauschwohnung.com/expose/10085",
+      "source": "Tauschwohnung",
+      "providers": [
+        "Tauschwohnung"
+      ],
+      "address": "Zürich, Kreis 3",
+      "rooms": 5.5,
+      "area": 175.0,
+      "price": 3738,
+      "note": "",
+      "leaseUnchecked": false,
+      "first": "2026-12-29T18:44:47+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "kreis": 3,
+      "netRent": 3388,
+      "swap": true,
+      "swapWanted": [
+        "Zürich +2",
+        "ab 4,5 Zi.",
+        "ab 120 m²",
+        "bis CHF 5'000"
+      ],
+      "flatId": "4ac2eea030251ceac82380f6"
+    },
+    {
+      "url": "https://www.tauschwohnung.com/expose/15248",
+      "source": "Tauschwohnung",
+      "providers": [
+        "Tauschwohnung"
+      ],
+      "address": "Zürich, Kreis 3",
+      "rooms": 5.5,
+      "area": 125.0,
+      "price": 2950,
+      "note": "",
+      "leaseUnchecked": false,
+      "first": "2026-12-29T18:44:47+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "kreis": 3,
+      "netRent": 2600,
+      "swap": true,
+      "swapWanted": [
+        "Basel +1",
+        "ab 5 Zi.",
+        "ab 110 m²",
+        "bis CHF 4'000"
+      ],
+      "flatId": "9978e11ed89c26b1a7a70e10"
     },
     {
       "url": "https://rentumo.ch/inserate/5-zimmer-130-m-untergeschoss-689484",
@@ -1875,7 +2483,7 @@
       "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
       "leaseUnchecked": false,
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.370224,
         "lon": 8.563405,
@@ -1899,7 +2507,7 @@
       "note": "Brutto prüfen · Anbieterangaben prüfen, evtl. Abo",
       "leaseUnchecked": false,
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "point": {
         "lat": 47.370224,
         "lon": 8.563405,
@@ -1916,333 +2524,554 @@
     "f5e166f88b9751e3af053ae4": {
       "id": "a17434ea2d1ecad0f400eddf",
       "first": "2026-12-26T12:41:49+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "b2168ae65aabe6d42ea53d92": {
       "id": "a17434ea2d1ecad0f400eddf",
       "first": "2026-12-26T12:41:49+00:00",
-      "seen": "2026-12-28T06:46:20+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "a17434ea2d1ecad0f400eddf": {
       "id": "a17434ea2d1ecad0f400eddf",
       "first": "2026-12-26T12:41:49+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "57df198050a46d1de7d8b94e": {
       "id": "116e3e9aad299fea4b03ede6",
       "first": "2026-12-26T12:41:49+00:00",
-      "seen": "2026-12-28T06:46:20+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "116e3e9aad299fea4b03ede6": {
       "id": "116e3e9aad299fea4b03ede6",
       "first": "2026-12-26T12:41:49+00:00",
-      "seen": "2026-12-29T06:47:41+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "5a4f51f2e4969d19afebdb8a": {
       "id": "116e3e9aad299fea4b03ede6",
       "first": "2026-12-26T12:41:49+00:00",
-      "seen": "2026-12-29T06:47:41+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "9a7f9e4ef604f1b09406560b": {
       "id": "0243d5d6c8782c5eb8adb472",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-28T12:45:54+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "street": "0243d5d6c8782c5eb8adb472"
     },
     "562a20d48af7bfca693c67f7": {
       "id": "0243d5d6c8782c5eb8adb472",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "street": "0243d5d6c8782c5eb8adb472"
     },
     "ea6d1a08289cf6f778e779d0": {
       "id": "0243d5d6c8782c5eb8adb472",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "63c63403f3e3eac0e990a8fc": {
       "id": "0243d5d6c8782c5eb8adb472",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "0243d5d6c8782c5eb8adb472": {
       "id": "0243d5d6c8782c5eb8adb472",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "413b3732dec49b1d0460cfe5": {
       "id": "0243d5d6c8782c5eb8adb472",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "a657727c3b610c5b3c1e48ae": {
       "id": "0243d5d6c8782c5eb8adb472",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-28T12:45:54+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "c817216200c1950e0f9778a1": {
       "id": "3189596047a22c6bf448b567",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "partial": true
     },
     "3189596047a22c6bf448b567": {
       "id": "3189596047a22c6bf448b567",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "partial": true
     },
     "37d9a3d8e4500f2b2a298286": {
       "id": "3189596047a22c6bf448b567",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-27T06:44:58+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "partial": true
     },
     "ee1b3a9735a93c47250198e7": {
       "id": "25a85c013f6c21b20914e501",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "ed56afda10675574679a7042": {
       "id": "25a85c013f6c21b20914e501",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "27576cb928bfc0751f8c819d": {
       "id": "25a85c013f6c21b20914e501",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "25a85c013f6c21b20914e501": {
       "id": "25a85c013f6c21b20914e501",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "street": "27576cb928bfc0751f8c819d"
     },
     "f966450c24f289dfb7c0bc04": {
       "id": "25a85c013f6c21b20914e501",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "0b3172c02579031f2583d3b4": {
       "id": "0b3172c02579031f2583d3b4",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "0b54c2a8c4efb97e2a8d1b38": {
       "id": "0b3172c02579031f2583d3b4",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "d337c763b08d75f1b203dbf3": {
       "id": "0b3172c02579031f2583d3b4",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "26393a5d4a7d9c562b3a5210": {
       "id": "040dafed4bab3e85a233fe48",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "040dafed4bab3e85a233fe48": {
       "id": "040dafed4bab3e85a233fe48",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "f81db6a86f1503911adba093": {
       "id": "040dafed4bab3e85a233fe48",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "377677349d89ebb5490937ea": {
       "id": "0792d574413f5efc00f3ce33",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "0792d574413f5efc00f3ce33": {
       "id": "0792d574413f5efc00f3ce33",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "f07c058eb466b1f1030f162c": {
       "id": "0792d574413f5efc00f3ce33",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "bd1dd2b4d8b043bc18be559e": {
       "id": "0792d574413f5efc00f3ce33",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "7e5ad858f57cfd0a626e41cf": {
       "id": "0792d574413f5efc00f3ce33",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "e5da44508bef1f6219972df9": {
       "id": "0792d574413f5efc00f3ce33",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "street": "7695aa70fb87b307727a296a"
     },
     "fe9b4688e952466f4e0741f9": {
       "id": "0792d574413f5efc00f3ce33",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "7695aa70fb87b307727a296a": {
       "id": "0792d574413f5efc00f3ce33",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "fc3052ccba6ff90ea1c42af8": {
       "id": "1adf81a8d575618d65840228",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "e911b11a3ac326666fc059cf": {
       "id": "1adf81a8d575618d65840228",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "1adf81a8d575618d65840228": {
       "id": "1adf81a8d575618d65840228",
       "first": "2026-12-25T22:54:29+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "d0ce72e6b0629a54fbc0e444": {
       "id": "2ffa885b7634e6fb08eb5534",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "street": "328a8ee187d300c6f73ebb22"
     },
     "2ffa885b7634e6fb08eb5534": {
       "id": "2ffa885b7634e6fb08eb5534",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "e0cddaff38d9c613317daddd": {
       "id": "2ffa885b7634e6fb08eb5534",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "d9df8147b49c0438730ad7fb": {
       "id": "2ffa885b7634e6fb08eb5534",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "328a8ee187d300c6f73ebb22": {
       "id": "2ffa885b7634e6fb08eb5534",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "4af46b7c14c81a1dceaf3f4f": {
       "id": "2d983431ed1dc8d8f80227a3",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "2d983431ed1dc8d8f80227a3": {
       "id": "2d983431ed1dc8d8f80227a3",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "a005587ea2873f07a61b4cfe": {
       "id": "6330ffb4d585fe9927cc9aba",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "97cfbc3854ac2d2a154c479e": {
       "id": "6330ffb4d585fe9927cc9aba",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "6330ffb4d585fe9927cc9aba": {
       "id": "6330ffb4d585fe9927cc9aba",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "9b651689d6c8547fc88d6909": {
       "id": "6330ffb4d585fe9927cc9aba",
       "first": "2026-12-26T18:39:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "8419e88e670250c040d9e90f": {
       "id": "0243d5d6c8782c5eb8adb472",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "957f1f846bd67c3b754a284f": {
       "id": "2ffa885b7634e6fb08eb5534",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "c2b0ac038e1a5e8da4772c5c": {
       "id": "2ffa885b7634e6fb08eb5534",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T06:47:41+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "e9d6c180622bdb3b103d3d5c": {
       "id": "2ffa885b7634e6fb08eb5534",
       "first": "2026-12-26T06:45:27+00:00",
-      "seen": "2026-12-29T06:47:41+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "street": "328a8ee187d300c6f73ebb22"
     },
     "b8c42225becb2e4a1b64bea9": {
       "id": "040dafed4bab3e85a233fe48",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "196d22dff9111dbcc37b1b7e": {
       "id": "196d22dff9111dbcc37b1b7e",
       "first": "2026-12-28T18:41:31+00:00",
-      "seen": "2026-12-28T18:41:31+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "eef79c1d0dc49132ddfa8d3b": {
       "id": "196d22dff9111dbcc37b1b7e",
       "first": "2026-12-28T18:41:31+00:00",
-      "seen": "2026-12-28T18:41:31+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "3e68f9060d72d79c14541deb": {
       "id": "3e68f9060d72d79c14541deb",
       "first": "2026-12-28T18:41:31+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "64a0b20f7ef48a7d5bae4ef1": {
       "id": "3e68f9060d72d79c14541deb",
       "first": "2026-12-28T18:41:31+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "6421d75c539d5fec10c7fff8": {
       "id": "040dafed4bab3e85a233fe48",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "97b2326f6c9093ec0177db22": {
       "id": "040dafed4bab3e85a233fe48",
       "first": "2026-12-25T22:49:55+00:00",
-      "seen": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
       "street": "f81db6a86f1503911adba093"
     },
     "536052bd369e0bae3804747d": {
       "id": "536052bd369e0bae3804747d",
       "first": "2026-12-29T06:47:41+00:00",
-      "seen": "2026-12-29T06:47:41+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "dbaf5086c2d9361b9eb522a7": {
       "id": "536052bd369e0bae3804747d",
       "first": "2026-12-29T06:47:41+00:00",
-      "seen": "2026-12-29T06:47:41+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "09f06964527ff2b44bb94980": {
       "id": "09f06964527ff2b44bb94980",
       "first": "2026-12-29T12:44:34+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
     },
     "abfa346fb476b067dbe9b03a": {
       "id": "09f06964527ff2b44bb94980",
       "first": "2026-12-29T12:44:34+00:00",
-      "seen": "2026-12-29T12:44:34+00:00"
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "a1eb47a127e3c62932c3fb51": {
+      "id": "25a85c013f6c21b20914e501",
+      "first": "2026-12-25T22:54:29+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "1719b371927358601128b385": {
+      "id": "3189596047a22c6bf448b567",
+      "first": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "partial": true
+    },
+    "29e0deeeb37cd89d38262b74": {
+      "id": "0792d574413f5efc00f3ce33",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "2161609c7d8ddad2ca704c19": {
+      "id": "0792d574413f5efc00f3ce33",
+      "first": "2026-12-25T22:49:55+00:00",
+      "seen": "2026-12-29T18:44:47+00:00",
+      "street": "7695aa70fb87b307727a296a"
+    },
+    "7f472d2e85a06b9aac5c9a5a": {
+      "id": "52287146428678ac819a8f88",
+      "first": "2026-12-29T18:44:47+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "52287146428678ac819a8f88": {
+      "id": "52287146428678ac819a8f88",
+      "first": "2026-12-29T18:44:47+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "b11e18c0bd7724904cbd66fc": {
+      "id": "2d983431ed1dc8d8f80227a3",
+      "first": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "be46038d2aee58fd63fe2779": {
+      "id": "2d983431ed1dc8d8f80227a3",
+      "first": "2026-12-26T18:39:27+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "895a6a2a83a0821eedff7b7c": {
+      "id": "a17434ea2d1ecad0f400eddf",
+      "first": "2026-12-26T12:41:49+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "ca28e01d8a8068e3516324ac": {
+      "id": "3e68f9060d72d79c14541deb",
+      "first": "2026-12-28T18:41:31+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "bd192ff7fd4aede13e02836d": {
+      "id": "3e68f9060d72d79c14541deb",
+      "first": "2026-12-28T18:41:31+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "2924ba6479b6d8d0fa535af9": {
+      "id": "09f06964527ff2b44bb94980",
+      "first": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "916e33418fde3be77888b7d6": {
+      "id": "09f06964527ff2b44bb94980",
+      "first": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "a317614eb600edd826b6748b": {
+      "id": "09f06964527ff2b44bb94980",
+      "first": "2026-12-29T12:44:34+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "de384f026cbb60191036a916": {
+      "id": "536052bd369e0bae3804747d",
+      "first": "2026-12-29T06:47:41+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "bcf89e4102ad419a7efb05a4": {
+      "id": "196d22dff9111dbcc37b1b7e",
+      "first": "2026-12-28T18:41:31+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "21b69af447c7c2d71af17a3f": {
+      "id": "1068c5b048ebd0e80a02e4c1",
+      "first": "2026-12-29T18:44:47+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "b53c0c40c29a93ad1a43473f": {
+      "id": "1068c5b048ebd0e80a02e4c1",
+      "first": "2026-12-29T18:44:47+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "1068c5b048ebd0e80a02e4c1": {
+      "id": "1068c5b048ebd0e80a02e4c1",
+      "first": "2026-12-29T18:44:47+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "9cbfde27106c0015220bdcc6": {
+      "id": "1068c5b048ebd0e80a02e4c1",
+      "first": "2026-12-29T18:44:47+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "6129c092bce964d7ab871ab4": {
+      "id": "1843db59fa44c3fbcf83c06d",
+      "first": "2026-12-29T18:44:47+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "1843db59fa44c3fbcf83c06d": {
+      "id": "1843db59fa44c3fbcf83c06d",
+      "first": "2026-12-29T18:44:47+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "4ac2eea030251ceac82380f6": {
+      "id": "4ac2eea030251ceac82380f6",
+      "first": "2026-12-29T18:44:47+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
+    },
+    "9978e11ed89c26b1a7a70e10": {
+      "id": "9978e11ed89c26b1a7a70e10",
+      "first": "2026-12-29T18:44:47+00:00",
+      "seen": "2026-12-29T18:44:47+00:00"
     }
+  },
+  "directory": {
+    "total": 321,
+    "local": 143,
+    "candidates": [
+      {
+        "name": "Bau- & Wohngenossenschaft NeNa1",
+        "url": "https://www.nena1.ch/"
+      },
+      {
+        "name": "Baugenossenschaft Graphika Zürich",
+        "url": "https://www.graphika.ch/"
+      },
+      {
+        "name": "Baugenossenschaft Waidmatt",
+        "url": "https://www.waidmatt.ch/"
+      },
+      {
+        "name": "Baugenossenschaft Zentralstrasse",
+        "url": "https://www.bg-zentral.ch/"
+      },
+      {
+        "name": "Baugenossenschaft Zürich 2",
+        "url": "https://www.bgz2.ch/"
+      },
+      {
+        "name": "Baugenossenschaft des Kaufm. Verbandes ZH",
+        "url": "https://www.bgkvz.ch/"
+      },
+      {
+        "name": "Baugenossenschaft homelab",
+        "url": "https://www.homelab.ch/"
+      },
+      {
+        "name": "Evangelischer Frauenbund Zürich efz",
+        "url": "https://www.vefz.ch/"
+      },
+      {
+        "name": "Gemeinnützige Baugenossenschaft InVia",
+        "url": "https://www.gbinvia.ch/"
+      },
+      {
+        "name": "Gemeinnützige Baugenossenschaft Zürich 7",
+        "url": "https://www.gbz7.ch/"
+      },
+      {
+        "name": "Gemeinnützige Wohnbau Meilen AG GEWOMAG",
+        "url": "https://www.gewomag.ch/"
+      },
+      {
+        "name": "Genossenschaft SEWOP",
+        "url": "https://www.sewop.ch/"
+      },
+      {
+        "name": "Liberale Baugenossenschaft Höngg",
+        "url": "https://www.lbg-hoengg.ch/"
+      },
+      {
+        "name": "Logis Suisse AG",
+        "url": "https://www.logis.ch/"
+      },
+      {
+        "name": "Stiftung Evang.-reformierte Kirchgemeinde Zürich",
+        "url": "https://www.kirche-zh.ch/"
+      },
+      {
+        "name": "Stiftung PONTE Projektfonds",
+        "url": "https://www.ponteprojektfonds.ch/"
+      },
+      {
+        "name": "Stiftung Renggergut",
+        "url": "https://www.renggergut.ch/"
+      },
+      {
+        "name": "Verein Arche Zürich",
+        "url": "https://www.archezuerich.ch/"
+      },
+      {
+        "name": "Wohnbaugenossenschaft Gesundes Wohnen MCS",
+        "url": "https://www.gesundes-wohnen-mcs.ch/"
+      },
+      {
+        "name": "Wohnbaugenossenschaft Rüegg",
+        "url": "https://www.genossenschaft-rueegg.ch/"
+      },
+      {
+        "name": "Wohngenossenschaft Puravida",
+        "url": "https://puravida-wohnen.ch/"
+      },
+      {
+        "name": "Zürcher Bau- und Wohngenossenschaft (ZBWG)",
+        "url": "https://www.zbwg.ch/"
+      },
+      {
+        "name": "trift Bewirtschaftung von Grundstücken AG",
+        "url": "https://www.trift-horgen.ch/"
+      }
+    ],
+    "date": "2026-12-29"
   },
   "projects": [
     {
@@ -2638,119 +3467,24 @@
       "checked": "2026-12-29"
     }
   ],
-  "directory": {
-    "total": 321,
-    "local": 143,
-    "candidates": [
-      {
-        "name": "Bau- & Wohngenossenschaft NeNa1",
-        "url": "https://www.nena1.ch/"
-      },
-      {
-        "name": "Baugenossenschaft Graphika Zürich",
-        "url": "https://www.graphika.ch/"
-      },
-      {
-        "name": "Baugenossenschaft Waidmatt",
-        "url": "https://www.waidmatt.ch/"
-      },
-      {
-        "name": "Baugenossenschaft Zentralstrasse",
-        "url": "https://www.bg-zentral.ch/"
-      },
-      {
-        "name": "Baugenossenschaft Zürich 2",
-        "url": "https://www.bgz2.ch/"
-      },
-      {
-        "name": "Baugenossenschaft des Kaufm. Verbandes ZH",
-        "url": "https://www.bgkvz.ch/"
-      },
-      {
-        "name": "Baugenossenschaft homelab",
-        "url": "https://www.homelab.ch/"
-      },
-      {
-        "name": "Evangelischer Frauenbund Zürich efz",
-        "url": "https://www.vefz.ch/"
-      },
-      {
-        "name": "Gemeinnützige Baugenossenschaft InVia",
-        "url": "https://www.gbinvia.ch/"
-      },
-      {
-        "name": "Gemeinnützige Baugenossenschaft Zürich 7",
-        "url": "https://www.gbz7.ch/"
-      },
-      {
-        "name": "Gemeinnützige Wohnbau Meilen AG GEWOMAG",
-        "url": "https://www.gewomag.ch/"
-      },
-      {
-        "name": "Genossenschaft SEWOP",
-        "url": "https://www.sewop.ch/"
-      },
-      {
-        "name": "Liberale Baugenossenschaft Höngg",
-        "url": "https://www.lbg-hoengg.ch/"
-      },
-      {
-        "name": "Logis Suisse AG",
-        "url": "https://www.logis.ch/"
-      },
-      {
-        "name": "Stiftung Evang.-reformierte Kirchgemeinde Zürich",
-        "url": "https://www.kirche-zh.ch/"
-      },
-      {
-        "name": "Stiftung PONTE Projektfonds",
-        "url": "https://www.ponteprojektfonds.ch/"
-      },
-      {
-        "name": "Stiftung Renggergut",
-        "url": "https://www.renggergut.ch/"
-      },
-      {
-        "name": "Verein Arche Zürich",
-        "url": "https://www.archezuerich.ch/"
-      },
-      {
-        "name": "Wohnbaugenossenschaft Gesundes Wohnen MCS",
-        "url": "https://www.gesundes-wohnen-mcs.ch/"
-      },
-      {
-        "name": "Wohnbaugenossenschaft Rüegg",
-        "url": "https://www.genossenschaft-rueegg.ch/"
-      },
-      {
-        "name": "Wohngenossenschaft Puravida",
-        "url": "https://puravida-wohnen.ch/"
-      },
-      {
-        "name": "Zürcher Bau- und Wohngenossenschaft (ZBWG)",
-        "url": "https://www.zbwg.ch/"
-      },
-      {
-        "name": "trift Bewirtschaftung von Grundstücken AG",
-        "url": "https://www.trift-horgen.ch/"
-      }
-    ],
-    "date": "2026-12-29"
-  },
   "knownProjects": [
     "new:1700e0f4d6e3831e",
     "new:545106dd98f00367",
     "new:5d77c48ffb1e5bb2",
+    "new:abz",
     "new:alt:1",
     "new:alt:4",
     "new:alt:5",
     "new:alt:7",
+    "new:birch",
     "new:erst1",
     "new:erst3",
     "new:fgz",
     "new:letzi",
+    "new:wohn:projekt-1b19a8fb-3818-4758-aeaf-e50d28cfe62f",
     "new:wohn:projekt-3bd160eb-922b-4951-9e22-733354c10ce5",
     "new:wohn:projekt-43e92c20-41f0-47cf-9592-31e0a447cf3c",
+    "new:wohn:projekt-8ee48ce0-defa-4b2e-8cd0-316ddcd088ca",
     "new:wohn:projekt-cc226c21-25d1-436b-abf7-092b086994fa"
   ]
 }
